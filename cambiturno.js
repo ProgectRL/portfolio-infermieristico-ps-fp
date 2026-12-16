@@ -41,6 +41,15 @@ function meseDi(r) {
 const NOMI_MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 const nomeMese = (k) => { const [a, m] = k.split("-"); return `${NOMI_MESI[Number(m) - 1]} ${a}`; };
 // Le date del cambio sono "AAAA-MM-GG" oppure "GG/MM/AAAA": chiave ordinabile
+// Regola della vecchia app: la data minima del cambio e' il martedi' successivo al prossimo
+// mercoledi' (se oggi e' mercoledi', si conta quello della settimana dopo)
+export function dataMinimaCambio(oggi = new Date()) {
+  const d = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
+  let alMercoledi = (3 - d.getDay() + 7) % 7;
+  if (alMercoledi === 0) alMercoledi = 7;
+  d.setDate(d.getDate() + alMercoledi + 6);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 const ordData = (r) => { const s = String(r.dataCambio || ""); const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : s; };
 
 // =====================================================================
@@ -160,12 +169,19 @@ export async function apriCambiTurno({ demo, url, token, profilo }) {
   const opz = `<option value="">Seleziona...</option>` + io.turni.map((t) => `<option>${esc(t)}</option>`).join("");
   $("#ct-form [name=turnoCeduto]").innerHTML = opz;
   $("#ct-form [name=turnoAcquisito]").innerHTML = opz;
-  $("#ct-form [name=dataCambio]").min = new Date().toISOString().slice(0, 10);
+  impostaDataMinima();
   cambiaSotto(io.coordinatore && sotto === "nuova" ? "gestione" : sotto);
   caricaColleghi();
 }
 
 export function chiudiCambiTurno() { motore = null; io = null; tutte = []; mie = { inviate: [], ricevute: [] }; sotto = "nuova"; }
+
+function impostaDataMinima() {
+  const campo = $("#ct-form [name=dataCambio]"), min = dataMinimaCambio();
+  campo.min = min;
+  if (!campo.value || campo.value < min) campo.value = min;
+  $("#ct-nota-data").textContent = `Si può chiedere un cambio dal ${fmt(min)} in poi.`;
+}
 
 function cambiaSotto(n) {
   sotto = n;
@@ -293,6 +309,7 @@ function collegaEventi() {
     e.preventDefault();
     const f = e.target, err = $("#ct-errore-form"), ok = $("#ct-ok-form");
     err.textContent = ""; ok.textContent = "";
+    if (f.dataCambio.value < dataMinimaCambio()) { err.textContent = `Data non valida: scegli dal ${fmt(dataMinimaCambio())} in poi.`; return; }
     if (f.turnoCeduto.value === f.turnoAcquisito.value) { err.textContent = "Il turno ceduto e quello acquisito sono uguali."; return; }
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Invio...";
     try {
@@ -300,7 +317,7 @@ function collegaEventi() {
         turnoCeduto: f.turnoCeduto.value, turnoAcquisito: f.turnoAcquisito.value, note: f.note.value.trim() });
       if (r.status !== "ok") throw new Error(r.message || "Richiesta non inviata.");
       const nome = f.collegaCodice.selectedOptions[0].textContent;
-      f.reset();
+      f.reset(); impostaDataMinima();
       ok.textContent = r.emailSent ? `Richiesta inviata. ${nome} riceverà un'email per accordare o rifiutare.`
         : "Richiesta registrata, ma l'email al collega non è partita (limite giornaliero). Il coordinatore può reinviarla.";
     } catch (x) { err.textContent = x.message; }
