@@ -523,3 +523,14 @@ revoke execute on function public.gp_reimposta_password(uuid, text) from public,
 grant execute on function public.gp_crea_persona(text, text, text, text, text) to authenticated;
 grant execute on function public.gp_imposta_attivo(uuid, boolean) to authenticated;
 grant execute on function public.gp_reimposta_password(uuid, text) to authenticated;
+
+-- ---------- Consenso al primo accesso (vedi anche 06_consenso.sql) ----------
+alter table public.profili add column if not exists consenso_il timestamptz;
+
+-- Ognuno puo' registrare solo il proprio consenso (la prima data resta)
+create or replace function public.accetta_condizioni() returns void
+language sql security definer set search_path = public as $$
+  update public.profili set consenso_il = coalesce(consenso_il, now()) where id = auth.uid();
+$$;
+revoke execute on function public.accetta_condizioni() from public, anon;
+grant execute on function public.accetta_condizioni() to authenticated;
