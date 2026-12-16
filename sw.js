@@ -1,6 +1,6 @@
 // Service worker: permette l'installazione e apre l'app anche con rete lenta.
 // I dati (Supabase) non vengono mai salvati in cache: si leggono sempre aggiornati.
-const VERSIONE = "portfolio-v8";
+const VERSIONE = "portfolio-v9";
 const FILE = ["./", "index.html", "style.css", "app.js", "avatars.js", "config.js",
   "manifest.webmanifest", "icone/icona-180.png", "icone/icona-192.png", "icone/icona-512.png"];
 

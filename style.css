@@ -168,3 +168,16 @@ td.altri { min-width: 160px; }
 
 button.tessera { background: #fff; color: inherit; text-align: left; font: inherit; cursor: pointer; display: block; width: 100%; }
 button.tessera:hover { filter: none; border-color: var(--blu); background: var(--blu-chiaro); }
+
+/* Riepilogo anonimo */
+.icone-anonime { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.icona-anonima { position: relative; display: inline-block; }
+.puntino { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; vertical-align: middle; }
+.icona-anonima .puntino { position: absolute; right: -2px; bottom: -2px; }
+.puntino.stato-valido { background: #2f9e5b; }
+.puntino.stato-in-scadenza { background: #e0a400; }
+.puntino.stato-scaduto { background: #d64545; }
+.puntino.stato-nessuna { background: #9aa3ad; }
+.legenda { margin-top: 12px; }
+.legenda .puntino { margin: 0 2px 0 8px; border-color: transparent; }
+.popup h3 small { font-weight: 400; }

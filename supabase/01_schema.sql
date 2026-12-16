@@ -232,6 +232,39 @@ grant execute on function public.password_cambiata() to authenticated;
 revoke execute on function public.imposta_avatar(text) from public, anon;
 grant execute on function public.imposta_avatar(text) to authenticated;
 
+-- ---------- Riepilogo anonimo (per tutti, anche gli infermieri) ----------
+-- Restituisce per ogni corso solo l'icona (avatar) e lo stato di chi lo ha:
+-- niente nomi, codici, anni o date. Ordine casuale per non rivelare chi e' chi.
+create or replace function public.riepilogo_anonimo() returns json
+language sql stable security definer set search_path = public as $$
+  with attivi as (select id, avatar from public.profili where attivo),
+  ultimi as (
+    select distinct on (a.utente_id, a.corso_id) a.utente_id, a.corso_id, a.data_scadenza
+    from public.attestati a join public.corsi c on c.id = a.corso_id
+    where not c.e_jolly
+    order by a.utente_id, a.corso_id, a.anno desc, a.data_scadenza desc nulls last
+  ),
+  voci as (
+    select u.corso_id, null::text as altro, p.avatar, u.data_scadenza
+    from ultimi u join attivi p on p.id = u.utente_id
+    union all
+    select a.corso_id, a.descrizione_altro, p.avatar, a.data_scadenza
+    from public.attestati a join public.corsi c on c.id = a.corso_id and c.e_jolly
+    join attivi p on p.id = a.utente_id
+  )
+  select json_build_object(
+    'totale', (select count(*) from attivi),
+    'voci', coalesce((select json_agg(json_build_object(
+        'corso_id', corso_id, 'altro', altro, 'avatar', avatar,
+        'stato', case when data_scadenza is null then 'nessuna'
+                      when data_scadenza < current_date then 'scaduto'
+                      when data_scadenza <= current_date + 90 then 'in-scadenza'
+                      else 'valido' end) order by random()) from voci), '[]'::json))
+  where public.mio_ruolo() is not null;
+$$;
+revoke execute on function public.riepilogo_anonimo() from public, anon;
+grant execute on function public.riepilogo_anonimo() to authenticated;
+
 -- ---------- Importazione personale dallo SQL Editor ----------
 -- Crea un account (email fittizia codice@portfolio.local) e il relativo profilo.
 -- Utilizzabile solo dall'amministratore nello SQL Editor, non dall'app.
