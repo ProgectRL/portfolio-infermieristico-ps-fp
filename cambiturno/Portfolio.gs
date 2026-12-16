@@ -118,6 +118,8 @@ function pfEsegui_(chi, fn, a) {
 
     case 'invia': {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.dataCambio || ''))) throw new Error('Data del cambio non valida.');
+      var min = pfDataMinima_();
+      if (a.dataCambio < min) throw new Error('Data non valida: scegli dal ' + min.split('-').reverse().join('/') + ' in poi.');
       if (PF.TURNI.indexOf(a.turnoCeduto) < 0 || PF.TURNI.indexOf(a.turnoAcquisito) < 0) throw new Error('Turno non valido.');
       if (String(a.collegaCodice) === chi.codice) throw new Error('Non puoi chiedere un cambio a te stesso.');
       if (!chi.email) throw new Error('Prima imposta la tua email, cosi\' ricevi le risposte.');
@@ -159,6 +161,17 @@ function pfEsegui_(chi, fn, a) {
     default:
       throw new Error('Funzione non disponibile: ' + fn);
   }
+}
+
+// Stessa regola della vecchia app: data minima = martedi' successivo al prossimo mercoledi'
+// (se oggi e' mercoledi', si conta quello della settimana dopo). Calcolata sull'ora italiana.
+function pfDataMinima_() {
+  var p = Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyy-MM-dd').split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  var alMercoledi = (3 - d.getUTCDay() + 7) % 7;
+  if (alMercoledi === 0) alMercoledi = 7;
+  d.setUTCDate(d.getUTCDate() + alMercoledi + 6);
+  return d.toISOString().slice(0, 10);
 }
 
 function pfMaschera_(email) {
