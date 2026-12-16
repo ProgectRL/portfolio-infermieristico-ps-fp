@@ -146,7 +146,7 @@ const fmtData = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 // Cella con etichetta: sul telefono le tabelle diventano schede
 const cella = (etichetta, valore) => `<td data-label="${etichetta}"${valore === "" || valore == null ? ' class="vuota"' : ""}>${valore ?? ""}</td>`;
 const persona = (p, dim = 26) => `<span class="persona">${svgAvatar(p.avatar, dim)}${esc(p.cognome)} ${esc(p.nome)}</span>`;
-const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza" };
+const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza", rinnovato: "Rinnovato" };
 const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
 
 function stato(a) {
@@ -155,6 +155,14 @@ function stato(a) {
   if (a.data_scadenza < oggi) return "scaduto";
   if (a.data_scadenza <= dataTra(PREAVVISO)) return "in-scadenza";
   return "valido";
+}
+// Un attestato e' "rinnovato" se la stessa persona ha un attestato piu' recente dello stesso corso
+function statoIn(a, lista) {
+  if (!mappaCorsi[a.corso_id]?.e_jolly && lista.some((b) => b !== a && b.id !== a.id && b.utente_id === a.utente_id &&
+      b.corso_id === a.corso_id && (b.anno > a.anno || (b.anno === a.anno && String(b.data_scadenza) > String(a.data_scadenza))))) {
+    return "rinnovato";
+  }
+  return stato(a);
 }
 const badge = (s) => `<span class="badge stato-${s}">${ETICHETTE_STATO[s]}</span>`;
 const mostra = (el, si) => { el.hidden = !si; };
@@ -224,8 +232,9 @@ async function caricaMiei() {
     <tr><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th><th></th></tr>
     ${miei.map((a) => `<tr>
       <td class="titolo-scheda">${esc(nomeCorso(a))}${a.note ? `<br><small class="nota">${esc(a.note)}</small>` : ""}</td>
-      ${cella("Anno", a.anno)}${cella("Ente", esc(a.ente))}${cella("Scadenza", fmtData(a.data_scadenza))}${cella("Stato", badge(stato(a)))}
+      ${cella("Anno", a.anno)}${cella("Ente", esc(a.ente))}${cella("Scadenza", fmtData(a.data_scadenza))}${cella("Stato", badge(statoIn(a, miei)))}
       <td class="azioni-riga">
+        ${mappaCorsi[a.corso_id]?.validita_anni && statoIn(a, miei) !== "rinnovato" ? `<button class="piccolo" data-rinnova="${a.id}">Rinnova</button>` : ""}
         <button class="piccolo secondario" data-modifica="${a.id}">Modifica</button>
         <button class="piccolo pericolo" data-elimina="${a.id}">Elimina</button>
       </td></tr>`).join("")}
@@ -261,6 +270,18 @@ function resetForm() {
   mostra($("#btn-annulla"), false);
   $("#errore-attestato").textContent = "";
   aggiornaCampoAltro();
+}
+
+// Rinnovo: nuovo attestato dello stesso corso; quello vecchio resta come storico
+function rinnova(id) {
+  const a = miei.find((x) => x.id === id); if (!a) return;
+  resetForm();
+  const f = $("#form-attestato");
+  const anno = new Date().getFullYear();
+  f.corso_id.value = a.corso_id; f.anno.value = anno; f.ente.value = a.ente || "";
+  aggiornaCampoAltro(); suggerisciScadenza();
+  $("#titolo-form").textContent = `Rinnovo ${nomeCorso(a)}: controlla anno e scadenza`;
+  f.scrollIntoView({ behavior: "smooth" });
 }
 
 function modifica(id) {
@@ -308,15 +329,17 @@ function disegnaRiepilogo() {
 function disegnaMatrice() {
   const cols = corsi.filter((c) => !c.e_jolly);
   $("#matrice").innerHTML = `<table class="matrice">
-    <tr><th>Persona</th><th>Cod.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th class="centro">Altro</th></tr>
-    ${persone.map((p) => `<tr><td>${persona(p)}</td><td>${esc(p.codice)}</td>
+    <tr><th>Persona</th><th>Cod.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th>Altri corsi</th></tr>
+    ${persone.map((p) => `<tr><td><button class="link-persona" data-persona="${p.id}">${persona(p)}</button></td><td>${esc(p.codice)}</td>
       ${cols.map((c) => {
         const a = piuRecente(p.id, c.id);
         if (!a) return `<td class="centro vuoto">—</td>`;
         const s = stato(a);
         return `<td class="centro"><span class="badge stato-${s === "nessuna" ? "valido" : s}" title="${ETICHETTE_STATO[s]}${a.data_scadenza ? " · scade " + fmtData(a.data_scadenza) : ""}">${a.anno}</span></td>`;
       }).join("")}
-      <td class="centro">${tutti.filter((a) => a.utente_id === p.id && mappaCorsi[a.corso_id]?.e_jolly).length || "—"}</td></tr>`).join("")}
+      <td class="altri">${tutti.filter((a) => a.utente_id === p.id && mappaCorsi[a.corso_id]?.e_jolly)
+        .sort((x, y) => y.anno - x.anno)
+        .map((a) => `<span class="chip">${esc(a.descrizione_altro)} ${a.anno}</span>`).join("") || "—"}</td></tr>`).join("")}
   </table>`;
 }
 
@@ -326,7 +349,7 @@ function righeFiltrate() {
   const pmap = Object.fromEntries(persone.map((p) => [p.id, p]));
   return tutti
     .filter((a) => pmap[a.utente_id])
-    .map((a) => ({ ...a, p: pmap[a.utente_id], s: stato(a) }))
+    .map((a) => ({ ...a, p: pmap[a.utente_id], s: statoIn(a, tutti) }))
     .filter((r) => !testo || `${r.p.cognome} ${r.p.nome} ${r.p.codice}`.toLowerCase().includes(testo))
     .filter((r) => !corso || (corso === "altro" ? mappaCorsi[r.corso_id]?.e_jolly : String(r.corso_id) === corso))
     .filter((r) => !st || r.s === st)
@@ -338,7 +361,7 @@ function disegnaLista() {
   const righe = righeFiltrate();
   $("#lista-tutti").innerHTML = !righe.length ? `<p class="vuoto">Nessun attestato con questi filtri.</p>` : `<table class="schede-mobile">
     <tr><th>Cognome e nome</th><th>Cod.</th><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
-    ${righe.map((r) => `<tr><td class="titolo-scheda">${persona(r.p, 22)}</td>${cella("Codice", esc(r.p.codice))}
+    ${righe.map((r) => `<tr><td class="titolo-scheda"><button class="link-persona" data-persona="${r.p.id}">${persona(r.p, 22)}</button></td>${cella("Codice", esc(r.p.codice))}
       ${cella("Corso", esc(nomeCorso(r)))}${cella("Anno", r.anno)}${cella("Ente", esc(r.ente))}${cella("Scadenza", fmtData(r.data_scadenza))}${cella("Stato", badge(r.s))}</tr>`).join("")}
   </table><p class="nota">${righe.length} attestati</p>`;
 }
@@ -354,6 +377,31 @@ function esportaCsv() {
   const link = Object.assign(document.createElement("a"), { href: url, download: `portfolio_corsi_${new Date().toISOString().slice(0, 10)}.csv` });
   link.click(); URL.revokeObjectURL(url);
 }
+
+// =====================================================================
+// Scheda personale (sola lettura, per coordinatore e referenti)
+// =====================================================================
+function apriScheda(uid) {
+  const p = persone.find((x) => x.id === uid); if (!p) return;
+  const suoi = tutti.filter((a) => a.utente_id === uid)
+    .sort((a, b) => (mappaCorsi[a.corso_id]?.ordine ?? 0) - (mappaCorsi[b.corso_id]?.ordine ?? 0) || b.anno - a.anno);
+  $("#scheda-contenuto").innerHTML = `
+    <div class="scheda-testa">${svgAvatar(p.avatar, 64)}
+      <div><h2>${esc(p.cognome)} ${esc(p.nome)}</h2>
+      <div class="nota">Codice ${esc(p.codice)} · ${ETICHETTE_RUOLO[p.ruolo]}</div></div></div>
+    ${!suoi.length ? `<p class="vuoto">Nessun corso inserito.</p>` : `<table class="schede-mobile">
+      <tr><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
+      ${suoi.map((a) => `<tr><td class="titolo-scheda">${esc(nomeCorso(a))}${a.note ? `<br><small class="nota">${esc(a.note)}</small>` : ""}</td>
+        ${cella("Anno", a.anno)}${cella("Ente", esc(a.ente))}${cella("Scadenza", fmtData(a.data_scadenza))}${cella("Stato", badge(statoIn(a, suoi)))}</tr>`).join("")}
+    </table>`}
+    <p class="nota">Sola consultazione: i dati li inserisce e modifica solo l'interessato.</p>`;
+  mostra($("#popup-scheda"), true);
+}
+$("#scheda-panoramica-contenuto").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-persona]"); if (b) apriScheda(b.dataset.persona);
+});
+$("#btn-chiudi-scheda").addEventListener("click", () => mostra($("#popup-scheda"), false));
+$("#popup-scheda").addEventListener("click", (e) => { if (e.target.id === "popup-scheda") mostra($("#popup-scheda"), false); });
 
 // =====================================================================
 // Scelta dell'avatar
@@ -437,8 +485,9 @@ form.addEventListener("submit", async (e) => {
 });
 
 $("#lista-miei").addEventListener("click", async (e) => {
-  const mod = e.target.dataset.modifica, eli = e.target.dataset.elimina;
+  const mod = e.target.dataset.modifica, eli = e.target.dataset.elimina, rin = e.target.dataset.rinnova;
   if (mod) modifica(Number(mod));
+  if (rin) rinnova(Number(rin));
   if (eli) {
     const a = miei.find((x) => x.id === Number(eli));
     // Conferma in due tempi sul pulsante, senza finestre di dialogo

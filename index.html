@@ -127,7 +127,7 @@
           <div class="intestazione">
             <h2>Quadro per persona</h2>
           </div>
-          <p class="nota">Per ogni persona l'anno più recente di ciascun corso. Rosso = scaduto, giallo = in scadenza.</p>
+          <p class="nota">Per ogni persona l'anno più recente di ciascun corso. Rosso = scaduto, giallo = in scadenza. Tocca un nome per aprire la sua scheda.</p>
           <div id="matrice" class="scorri"></div>
         </div>
         <div class="card">
@@ -144,6 +144,7 @@
               <option value="in-scadenza">In scadenza</option>
               <option value="scaduto">Scaduto</option>
               <option value="nessuna">Senza scadenza</option>
+              <option value="rinnovato">Rinnovato</option>
             </select>
             <input id="f-anno" type="number" placeholder="Anno" min="1970" max="2100">
           </div>
@@ -152,6 +153,14 @@
       </div>
     </section>
   </main>
+
+  <!-- Scheda personale in sola lettura -->
+  <div id="popup-scheda" class="sfondo-popup" hidden>
+    <div class="popup popup-scheda" role="dialog" aria-modal="true">
+      <div id="scheda-contenuto"></div>
+      <button id="btn-chiudi-scheda" class="secondario">Chiudi</button>
+    </div>
+  </div>
 
   <!-- Istruzioni per installare l'app (prima apertura) -->
   <div id="popup-installa" class="sfondo-popup" hidden>

@@ -155,3 +155,13 @@ svg.avatar { display: block; flex: none; }
 .popup li { margin-bottom: 4px; }
 .popup > button { width: 100%; margin-top: 14px; }
 .simbolo { display: inline-block; border: 1px solid var(--bordo); border-radius: 4px; padding: 0 4px; }
+
+/* Scheda personale, corsi "Altro", rinnovo */
+.link-persona { background: none; color: var(--blu); padding: 0; text-align: left; font: inherit; }
+.link-persona:hover { filter: none; text-decoration: underline; }
+td.altri { min-width: 160px; }
+.chip { display: inline-block; background: #eef2f7; border-radius: 999px; padding: 2px 8px; margin: 2px 4px 2px 0; font-size: .78rem; white-space: nowrap; }
+.stato-rinnovato { background: #eef0f3; color: var(--grigio); }
+.popup-scheda { text-align: left; max-width: 560px; }
+.scheda-testa { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.scheda-testa h2 { margin: 0; }
