@@ -137,6 +137,7 @@ Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un 
 - Bollino rosso con i messaggi da leggere, controllato ogni minuto ad app aperta. Spunta "✓ Letto" sui propri messaggi.
 - Periodo di prova: la vede solo il coordinatore. Si apre a tutti con il pulsante **Apri a tutti** in cima alla scheda.
 - Freno anti-raffica: massimo 30 messaggi in 24 ore per persona (non vale per il coordinatore).
+- Avviso email al coordinatore a ogni nuovo messaggio (tramite lo script del cambiturno, `Portfolio.gs`, funzione `segnalazione`; massimo uno ogni 10 minuti per conversazione).
 
 ## Privacy
 

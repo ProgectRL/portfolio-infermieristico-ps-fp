@@ -23,14 +23,22 @@ var PF = {
   // Periodo di prova: true = solo il coordinatore puo' usare il cambiturno dal portfolio.
   // Quando presenterai la nuova app a tutti, metti false (e "Nuova versione" del deployment).
   SOLO_COORDINATORE: false,
-  TURNI: ['D', 'D9', 'V', 'Riposo', 'Ferie']
+  TURNI: ['D', 'D9', 'V', 'Riposo', 'Ferie'],
+  // Segnalazioni e proposte: a chi arriva l'email di avviso (codice del coordinatore nel foglio Utenti).
+  // In alternativa scrivi direttamente un indirizzo in EMAIL_SEGNALAZIONI.
+  CODICE_COORDINATORE: '1043',
+  EMAIL_SEGNALAZIONI: '',
+  APP_URL: 'https://progectrl.github.io/portfolio-infermieristico-ps-fp/'
 };
+
+var PF_TOKEN_ = '';
 
 function doPost(e) {
   var out;
   try {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     var chi = pfVerifica_(req.token);
+    PF_TOKEN_ = req.token; // serve per leggere da Supabase a nome di chi chiama (mai salvato)
     out = { ok: true, dati: pfEsegui_(chi, String(req.fn || ''), req.args || {}) };
   } catch (err) {
     out = { ok: false, errore: String(err && err.message ? err.message : err) };
@@ -83,8 +91,8 @@ function pfCoordinatore_(chi) {
 // ---- Funzioni disponibili per il portfolio ----
 
 function pfEsegui_(chi, fn, a) {
-  // "io" e "impostaEmail" servono al primo accesso di ognuno: sempre disponibili
-  if (PF.SOLO_COORDINATORE && chi.ruolo !== 'coordinatore' && fn !== 'io' && fn !== 'impostaEmail')
+  // "io" e "impostaEmail" servono al primo accesso di ognuno, "segnalazione" avvisa il coordinatore: sempre disponibili
+  if (PF.SOLO_COORDINATORE && chi.ruolo !== 'coordinatore' && fn !== 'io' && fn !== 'impostaEmail' && fn !== 'segnalazione')
     throw new Error('Il cambiturno nel portfolio e\' in prova: per ora continua a usare l\'app Cambi Turno.');
 
   switch (fn) {
@@ -208,9 +216,49 @@ function pfEsegui_(chi, fn, a) {
       pfImpostaDisattivato_(String(a.codice || '').trim(), a.si !== false);
       return { ok: true };
 
+    // ---- Segnalazioni e proposte: email di avviso al coordinatore ----
+    // Il testo NON arriva dall'app: lo script lo legge da Supabase con il lasciapassare di chi scrive,
+    // quindi ognuno puo' far partire l'avviso solo per una propria conversazione.
+    case 'segnalazione':
+      return pfAvvisaSegnalazione_(chi, Number(a.id));
+
     default:
       throw new Error('Funzione non disponibile: ' + fn);
   }
+}
+
+function pfAvvisaSegnalazione_(chi, id) {
+  if (!id) throw new Error('Conversazione non indicata.');
+  var opz = { method: 'post', contentType: 'application/json', payload: '{}', muteHttpExceptions: true,
+              headers: { apikey: PF.SUPABASE_KEY, Authorization: 'Bearer ' + PF_TOKEN_ } };
+  var r = UrlFetchApp.fetch(PF.SUPABASE_URL + '/rest/v1/rpc/seg_elenco', opz);
+  if (r.getResponseCode() !== 200) throw new Error('Segnalazioni non raggiungibili.');
+  var c = JSON.parse(r.getContentText()).filter(function (x) { return x.id === id && x.mia; })[0];
+  if (!c) return { inviata: false }; // non e' sua: e' il coordinatore che risponde, nessun avviso
+
+  // Al massimo un'email ogni 10 minuti per la stessa conversazione (piu' messaggi di fila = un avviso)
+  var cache = CacheService.getScriptCache(), k = 'pf_seg_' + id;
+  if (cache.get(k)) return { inviata: false, giaAvvisato: true };
+
+  var dest = PF.EMAIL_SEGNALAZIONI || (pfRigaUtente_(PF.CODICE_COORDINATORE) || {}).email;
+  if (!dest) throw new Error('Manca l\'email del coordinatore nel foglio Utenti.');
+  var tipo = c.tipo === 'proposta' ? 'Proposta' : 'Segnalazione';
+  var nuova = c.n_messaggi <= 1;
+  var chiE = (c.persona.cognome + ' ' + c.persona.nome + ' (' + c.persona.codice + ')');
+  var esc = function (t) { return String(t || '').replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); };
+  MailApp.sendEmail({
+    to: dest,
+    subject: (nuova ? 'Nuova ' : 'Nuovo messaggio - ') + tipo.toLowerCase() + ': ' + c.oggetto,
+    body: chiE + ' ha scritto nel portfolio.\n\n' + tipo + ': ' + c.oggetto + '\n\n' + c.ultimo +
+          '\n\nRispondi dall\'app, scheda Segnalazioni: ' + PF.APP_URL,
+    htmlBody: '<p><b>' + esc(chiE) + '</b> ha scritto nel portfolio.</p>' +
+              '<p><b>' + tipo + ':</b> ' + esc(c.oggetto) + '</p>' +
+              '<blockquote style="border-left:3px solid #1f4e79;margin:0;padding:4px 12px;color:#333">' + esc(c.ultimo) + '</blockquote>' +
+              '<p><a href="' + PF.APP_URL + '">Apri il portfolio</a> e rispondi dalla scheda <b>Segnalazioni</b>.</p>',
+    name: 'Portfolio infermieristico'
+  });
+  cache.put(k, '1', 600);
+  return { inviata: true };
 }
 
 // Stessa regola della vecchia app: data minima = martedi' successivo al prossimo mercoledi'
