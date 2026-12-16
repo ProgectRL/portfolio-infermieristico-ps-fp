@@ -74,7 +74,7 @@ function creaApiDemo() {
       { id: 11, nome: "Master Pronto Soccorso", validita_anni: null, ordine: 45, e_jolly: false },
       { id: 12, nome: "Istruttore IRC ALS", validita_anni: null, ordine: 65, e_jolly: false },
       { id: 13, nome: "Trauma Bay", validita_anni: null, ordine: 26, e_jolly: false },
-      { id: 14, nome: "Master in Ecografia", validita_anni: null, ordine: 52, e_jolly: false, nota_guida: "Specifica l'ambito del master" },
+      { id: 14, nome: "Master in Ecografia", validita_anni: null, ordine: 52, e_jolly: false, nota_guida: "Specifica l'ambito ecografico" },
       { id: 15, nome: "Istruttore scuola ecografica infermieristica", validita_anni: null, ordine: 75, e_jolly: false, nota_guida: "Indica la Società scientifica" },
       { id: 6, nome: "Altro", validita_anni: null, ordine: 999, e_jolly: true },
     ],

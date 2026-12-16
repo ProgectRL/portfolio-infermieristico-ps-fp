@@ -79,7 +79,7 @@ on conflict (nome) do nothing;
 
 -- Indicazione da mostrare nel campo Note (e note obbligatorie per quei corsi)
 alter table public.corsi add column if not exists nota_guida text;
-update public.corsi set nota_guida = 'Specifica l''ambito del master' where nome = 'Master in Ecografia';
+update public.corsi set nota_guida = 'Specifica l''ambito ecografico' where nome = 'Master in Ecografia';
 update public.corsi set nota_guida = 'Indica la Società scientifica' where nome = 'Istruttore scuola ecografica infermieristica';
 
 -- ---------- Attestati (piu' righe per ogni infermiere) ----------
