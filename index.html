@@ -16,7 +16,7 @@
 </head>
 <body>
   <header id="barra" hidden>
-    <div class="titolo">Portfolio infermieristico <span id="struttura"></span></div>
+    <div class="titolo"><span id="icona-periodo" aria-hidden="true"></span>Portfolio infermieristico <span id="struttura"></span></div>
     <div class="utente">
       <button id="btn-avatar" class="btn-avatar" title="Cambia il tuo animale" aria-label="Cambia il tuo animale"></button>
       <span id="utente-nome"></span>
@@ -84,6 +84,7 @@
         <p class="errore" id="errore-avatar"></p>
       </div>
       <nav class="schede">
+        <button data-scheda="home" id="scheda-home" hidden>Home</button>
         <button data-scheda="miei" class="attiva">I miei corsi</button>
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
         <button data-scheda="biblioteca">Biblioteca</button>
@@ -91,6 +92,8 @@
         <button data-scheda="cambi" id="scheda-cambi" hidden>Cambi turno <span id="ct-bollino" class="bollino" hidden></span></button>
         <button data-scheda="personale" id="scheda-personale" hidden>Personale</button>
       </nav>
+
+      <div id="home-contenuto" hidden></div>
 
       <div id="scheda-miei">
         <div class="card">

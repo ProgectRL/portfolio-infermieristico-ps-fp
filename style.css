@@ -271,3 +271,43 @@ button.qz-opzione.spenta { opacity: .6; }
 .qz-rev-opzioni li.giusta { color: var(--verde); font-weight: 600; }
 label.qz-check { flex-direction: row; align-items: center; gap: 6px; margin: 0; }
 label.qz-check input { width: auto; margin: 0; }
+
+/* Home a tema stagionale */
+.home-banner { position: relative; overflow: hidden; border-radius: 14px; color: #fff; padding: 22px 22px 18px; margin-bottom: 16px;
+  min-height: 190px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.home-banner.scuro { color: #1f2937; }
+.home-testo { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.home-banner.scuro .home-testo { text-shadow: 0 1px 2px rgba(255,255,255,.7); }
+.home-data { font-size: .85rem; opacity: .9; text-transform: capitalize; }
+.home-saluto { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; margin: 8px 0 6px; }
+.home-saluto svg { background: rgba(255,255,255,.85); border-radius: 50%; padding: 2px; }
+.home-titolo { font-size: 1.6rem; font-weight: 800; letter-spacing: .2px; }
+.home-messaggio { margin: 6px 0 8px; max-width: 640px; line-height: 1.35; }
+.home-ornamenti { font-size: 1.6rem; letter-spacing: 6px; }
+.home-particelle { position: absolute; inset: 0; pointer-events: none; }
+.particella { position: absolute; top: -2rem; opacity: .6; animation-timing-function: linear; animation-iteration-count: infinite; }
+.particella.cade { animation-name: home-cade; }
+.particella.sale { top: auto; bottom: -2rem; animation-name: home-sale; }
+.particella.brilla { animation-name: home-brilla; animation-timing-function: ease-in-out; }
+@keyframes home-cade { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(14px, 120px) rotate(160deg); } 100% { transform: translate(-6px, 260px) rotate(340deg); } }
+@keyframes home-sale { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .6; } 100% { transform: translate(10px, -260px); opacity: 0; } }
+@keyframes home-brilla { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1.3); opacity: 1; } }
+.home-tessere { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.home-tessera { background: #fff; color: #1f2937; border: 1px solid var(--bordo); border-radius: 12px; padding: 14px; text-align: left;
+  display: flex; flex-direction: column; gap: 4px; }
+.home-tessera:hover { filter: none; border-color: var(--blu); box-shadow: 0 2px 8px rgba(31,78,121,.15); }
+.home-tessera.allerta { border-left: 5px solid var(--rosso); }
+.home-icona { font-size: 1.6rem; }
+.home-nome { font-weight: 700; color: var(--blu); }
+.home-dettaglio { font-size: .85rem; color: var(--grigio); }
+.home-scadenze { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.home-prova select { width: 100%; max-width: 360px; }
+#icona-periodo { margin-right: 2px; }
+@media (max-width: 600px) {
+  .home-banner { padding: 16px; min-height: 170px; }
+  .home-titolo { font-size: 1.3rem; }
+  .home-saluto { font-size: 1.1rem; }
+  .home-tessere { grid-template-columns: 1fr 1fr; }
+  .home-tessera { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .particella { animation: none; display: none; } }
