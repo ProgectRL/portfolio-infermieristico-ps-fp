@@ -22,7 +22,7 @@ var PF = {
   DOMINIO: 'portfolio.local',
   // Periodo di prova: true = solo il coordinatore puo' usare il cambiturno dal portfolio.
   // Quando presenterai la nuova app a tutti, metti false (e "Nuova versione" del deployment).
-  SOLO_COORDINATORE: true,
+  SOLO_COORDINATORE: false,
   TURNI: ['D', 'D9', 'V', 'Riposo', 'Ferie']
 };
 
