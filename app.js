@@ -14,7 +14,8 @@ const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
 // =====================================================================
 
 async function creaApiSupabase() {
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  // Versione fissata: un aggiornamento esterno della libreria non puo' cambiare l'app da solo.
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/+esm");
   const sb = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
   const ok = ({ data, error }) => { if (error) throw new Error(traduciErrore(error.message)); return data; };
   const email = (m) => `${m.trim().toLowerCase()}@${CFG.DOMINIO_EMAIL || "portfolio.local"}`;
