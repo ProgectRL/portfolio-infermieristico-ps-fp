@@ -11,7 +11,7 @@ ruolo = infermiere | referente | coordinatore  (vuoto = infermiere)
 
 Servono due variabili d'ambiente, prese da Supabase > Project Settings > API:
     SUPABASE_URL           es. https://abcd1234.supabase.co
-    SUPABASE_SERVICE_KEY   la chiave "service_role" (SEGRETA: non condividerla)
+    SUPABASE_SERVICE_KEY   la chiave "secret" (sb_secret_...) o "service_role" (SEGRETA)
 
 Lo script usa solo la libreria standard di Python.
 Se una matricola esiste gia', la riga viene saltata.
@@ -50,6 +50,15 @@ def leggi_csv(percorso):
     return risultato, errori
 
 
+def intestazioni(chiave):
+    h = {"apikey": chiave, "Content-Type": "application/json"}
+    # Le chiavi vecchie (JWT "service_role") vanno anche come Bearer;
+    # le nuove "sb_secret_..." bastano nell'intestazione apikey.
+    if not chiave.startswith("sb_"):
+        h["Authorization"] = f"Bearer {chiave}"
+    return h
+
+
 def crea_utente(url, chiave, p):
     corpo = {
         "email": f"{p['matricola'].lower()}@{DOMINIO_EMAIL}",
@@ -66,11 +75,7 @@ def crea_utente(url, chiave, p):
         f"{url.rstrip('/')}/auth/v1/admin/users",
         data=json.dumps(corpo).encode(),
         method="POST",
-        headers={
-            "apikey": chiave,
-            "Authorization": f"Bearer {chiave}",
-            "Content-Type": "application/json",
-        },
+        headers=intestazioni(chiave),
     )
     try:
         with urllib.request.urlopen(req) as r:
