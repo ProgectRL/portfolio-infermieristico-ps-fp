@@ -127,6 +127,17 @@ Si risponde una sola volta; la scheda "Le mie risposte" serve per ripassare.
   `update public.quiz_impostazioni set aperto_a = '{infermiere,referente,coordinatore}';`
 - Modificare le domande: `quiz/domande.py` → `python3 quiz/domande.py quiz/domande.json` → `python3 quiz/genera_sql.py` → rieseguire `04_quiz.sql` (le approvazioni restano).
 
+## Segnalazioni e proposte
+
+Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un problema o proposta di miglioramento) e il coordinatore risponde nella stessa conversazione, come in una chat.
+
+- Ognuno vede **solo le proprie** conversazioni; il coordinatore le vede tutte. I referenti non vedono quelle degli altri.
+- Controlli nel database: tabelle senza accesso diretto, solo funzioni `seg_*` ([`supabase/05_segnalazioni.sql`](supabase/05_segnalazioni.sql), rieseguibile).
+- Stati: *Nuova*, *In lavorazione* (automatico alla prima risposta), *Chiusa* (la sceglie il coordinatore; se l'utente riscrive si riapre).
+- Bollino rosso con i messaggi da leggere, controllato ogni minuto ad app aperta. Spunta "✓ Letto" sui propri messaggi.
+- Periodo di prova: la vede solo il coordinatore. Si apre a tutti con il pulsante **Apri a tutti** in cima alla scheda.
+- Freno anti-raffica: massimo 30 messaggi in 24 ore per persona (non vale per il coordinatore).
+
 ## Privacy
 
 - I dati sono in un database UE; ogni infermiere vede solo i propri, i permessi sono applicati dal database (Row Level Security) e non dalla pagina.

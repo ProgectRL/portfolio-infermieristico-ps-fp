@@ -3,6 +3,7 @@ import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
 import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from "./cambiturno.js";
 import { statoQuiz, apriQuiz } from "./quiz.js";
 import { apriPersonale } from "./personale.js";
+import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -336,12 +337,17 @@ async function instrada() {
   mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
   mostra($("#scheda-personale"), io.ruolo === "coordinatore");
   mostra($("#scheda-quiz"), false);
+  mostra($("#scheda-segnalazioni"), false);
   mostra($("#vista-principale"), true);
   cambiaScheda("miei");
   // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
   statoQuiz({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((q) => {
     mostra($("#scheda-quiz"), q.visibile);
     mostra($("#qz-bollino"), q.daFare);
+  });
+  // Segnalazioni e proposte: anche qui decide il database (in prova: coordinatore)
+  statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((s) => {
+    mostra($("#scheda-segnalazioni"), s.visibile);
   });
   await caricaMiei();
 }
@@ -356,6 +362,8 @@ function cambiaScheda(nome) {
   if (nome === "personale") apriPersonale({ api, io, demo: DEMO, cfg: CFG, token: () => api.token?.() });
   mostra($("#scheda-quiz-contenuto"), nome === "quiz");
   if (nome === "quiz") apriQuiz();
+  mostra($("#scheda-segnalazioni-contenuto"), nome === "segnalazioni");
+  if (nome === "segnalazioni") apriSegnalazioni();
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();
@@ -733,7 +741,7 @@ $("#btn-password").addEventListener("click", () => {
 $("#btn-annulla-password").addEventListener("click", () => {
   $("#form-password").reset(); mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
 });
-$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; chiudiCambiTurno(); resetForm(); instrada(); });
+$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; chiudiCambiTurno(); fermaSegnalazioni(); resetForm(); instrada(); });
 $("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); localStorage.removeItem("portfolio-demo-cambiturno-v1"); chiudiCambiTurno(); io = null; instrada(); });
 document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));
 
