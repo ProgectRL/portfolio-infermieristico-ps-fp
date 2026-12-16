@@ -18,7 +18,7 @@ window.APP_CONFIG = {
   // Chi vede la scheda "Cambi turno". Periodo di prova: solo il coordinatore.
   // Per aprirla a tutti: ["infermiere", "referente", "coordinatore"]
   CAMBI_TURNO_VISIBILE_A: ["coordinatore"],
-  // Chi vede la Home a tema stagionale. Periodo di prova: solo il coordinatore.
+  // Chi vede la Home a tema stagionale (aperta a tutti dal 16/12/2026).
   // Per aprirla a tutti: ["infermiere", "referente", "coordinatore"]
-  HOME_VISIBILE_A: ["coordinatore"],
+  HOME_VISIBILE_A: ["infermiere", "referente", "coordinatore"],
 };
