@@ -6,7 +6,8 @@ App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emerg
 - **Referente** e **Coordinatore**: oltre ai propri, vedono il quadro di tutto il reparto, con filtri, avvisi di scadenza ed esportazione in CSV per Excel.
 - Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, **Altro** (nome libero).
 - Per ogni attestato: anno, ente (facoltativo), scadenza (facoltativa, proposta in automatico per ALS e ILS: 2 anni), note.
-- Primo accesso con matricola e password iniziale, con **cambio password obbligatorio**.
+- Primo accesso con codice e password iniziale, con **cambio password obbligatorio**.
+- Ognuno ha un **avatar animale** (gatti, cani, orsi, panda, giraffa, leone...), assegnato a caso e modificabile cliccandoci sopra in alto a destra.
 
 L'interfaccia è pubblicata su **GitHub Pages**; i dati stanno su **Supabase** (database con permessi applicati lato server, server in Europa).
 
@@ -41,7 +42,7 @@ Gli account li crei solo tu con l'importazione, nessuno deve potersi registrare 
 
 1. **Authentication** → **Sign In / Providers** (o **Providers**) → **Email**:
    - disattiva **Allow new users to sign up**
-   - disattiva **Confirm email** (le email sono fittizie, si accede con la matricola)
+   - disattiva **Confirm email** (le email sono fittizie, si accede con il codice)
 2. Salva.
 
 ### 4. Collegare l'app al database
@@ -60,26 +61,33 @@ La chiave *anon* può stare su GitHub: da sola non permette di leggere nulla, i 
 
 ### 5. Importare l'elenco del personale
 
-1. Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonne, come in [`import/elenco_esempio.csv`](import/elenco_esempio.csv):
+Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonne, come in [`import/elenco_esempio.csv`](import/elenco_esempio.csv):
 
-   | matricola | cognome | nome | ruolo | password |
-   |---|---|---|---|---|
-   | 12345 | Rossi | Giulia | infermiere | PasswordIniziale1 |
+| codice | cognome | nome | ruolo | password |
+|---|---|---|---|---|
+| 12345 | Rossi | Giulia | infermiere | PasswordIniziale1 |
 
-   - `ruolo`: `infermiere`, `referente` oppure `coordinatore` (vuoto = infermiere)
-   - `password`: la password iniziale, almeno 6 caratteri. Al primo accesso ognuno la cambia.
-   - **Tieni questo file sul tuo PC**, non caricarlo su GitHub.
-2. Da **Project Settings → API** copia la chiave **service_role** (o *secret*).
-3. Apri il Prompt dei comandi (Windows) nella cartella `import` e lancia:
+- `ruolo`: `infermiere`, `referente` oppure `coordinatore` (vuoto = infermiere)
+- `password`: la password iniziale, almeno 6 caratteri. Al primo accesso ognuno la cambia.
+- **Tieni questo file sul tuo PC**, non caricarlo su GitHub.
+
+**Metodo A, senza chiavi (consigliato).** Trasforma il CSV in comandi SQL e incollali nello SQL Editor:
+
+```bat
+python import\csv_a_sql.py C:\percorso\elenco.csv > importa.sql
+```
+
+Apri `importa.sql`, copia tutto in **SQL Editor → New query → Run**. Per ogni riga vedi l'esito: `CREATO`, `GIA PRESENTE` o `SCARTATO` con il motivo.
+
+**Metodo B, con la chiave segreta.** Da **Project Settings → API Keys** copia la chiave *secret* (`sb_secret_...`), poi:
 
 ```bat
 set SUPABASE_URL=https://xxxxxxxx.supabase.co
-set SUPABASE_SERVICE_KEY=la-chiave-service-role
-python importa_utenti.py C:\percorso\elenco.csv
+set SUPABASE_SERVICE_KEY=la-chiave-secret
+python import\importa_utenti.py C:\percorso\elenco.csv
 ```
 
-Su Mac/Linux usa `export` al posto di `set`.
-Lo script crea un account per riga e salta le matricole già presenti, quindi puoi rilanciarlo quando arrivano nuovi colleghi.
+In entrambi i casi chi è già presente viene saltato: puoi rilanciare quando arrivano nuovi colleghi.
 
 ### 6. Pubblicare su GitHub Pages
 
@@ -93,7 +101,7 @@ Lo script crea un account per riga e salta le matricole già presenti, quindi pu
 
 ### 7. Prova finale
 
-1. Entra con una matricola di prova: deve chiederti di cambiare password.
+1. Entra con un codice di prova: deve chiederti di cambiare password.
 2. Entra come infermiere: devi vedere solo i tuoi corsi e nessuna scheda "Panoramica".
 3. Entra come coordinatore: devi vedere la scheda "Panoramica reparto" con tutti.
 
@@ -104,7 +112,7 @@ Lo script crea un account per riga e salta le matricole già presenti, quindi pu
 Comandi pronti in [`supabase/02_comandi_utili.sql`](supabase/02_comandi_utili.sql) (da lanciare nello SQL Editor):
 cambiare ruolo a una persona, disattivare chi lascia il reparto, aggiungere un corso al catalogo.
 
-**Password dimenticata**: in Supabase → **Authentication** → **Users**, cerca `matricola@portfolio.local`, menu `…` → imposta una nuova password e comunicala alla persona.
+**Password dimenticata**: in Supabase → **Authentication** → **Users**, cerca `codice@portfolio.local`, menu `…` → imposta una nuova password e comunicala alla persona.
 
 ## Privacy
 
@@ -115,10 +123,12 @@ cambiare ruolo a una persona, disattivare chi lascia il reparto, aggiungere un c
 ## Struttura
 
 ```
-index.html, style.css, app.js   interfaccia (nessuna installazione richiesta)
+index.html, style.css, app.js   interfaccia
+avatars.js                      disegni degli animali (nessuna installazione richiesta)
 config.js                       indirizzo e chiave pubblica di Supabase
 supabase/01_schema.sql          tabelle, catalogo corsi, permessi
 supabase/02_comandi_utili.sql   comandi di gestione
-import/importa_utenti.py        importazione personale da CSV (solo Python standard)
+import/csv_a_sql.py             CSV del personale -> comandi SQL (metodo senza chiavi)
+import/importa_utenti.py        importazione con chiave segreta (solo Python standard)
 import/elenco_esempio.csv       esempio di file da importare
 ```

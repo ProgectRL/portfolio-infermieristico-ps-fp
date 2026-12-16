@@ -9,10 +9,35 @@ do $$ begin
   create type ruolo_utente as enum ('infermiere', 'referente', 'coordinatore');
 exception when duplicate_object then null; end $$;
 
+-- ---------- Avatar animali ----------
+-- Elenco degli avatar disponibili (deve coincidere con avatars.js)
+create or replace function public.avatar_validi() returns text[]
+language sql immutable as $$
+  select array[
+    'gatto-rosso','gatto-nero','gatto-grigio','gatto-siamese','gatto-bianco','gatto-tricolore',
+    'cane-beagle','cane-dalmata','cane-golden','cane-carlino','cane-husky',
+    'orso','orso-polare','panda','koala','giraffa','leone','pantera','tigre',
+    'elefante','volpe','coniglio','scimmia','pinguino'
+  ];
+$$;
+
+create or replace function public.avatar_casuale() returns text
+language sql volatile as $$
+  select (public.avatar_validi())[1 + floor(random() * array_length(public.avatar_validi(), 1))::int];
+$$;
+
+-- Aggiornamento da versioni precedenti: "matricola" diventa "codice"
+do $$ begin
+  if exists (select 1 from information_schema.columns
+             where table_schema = 'public' and table_name = 'profili' and column_name = 'matricola') then
+    alter table public.profili rename column matricola to codice;
+  end if;
+end $$;
+
 -- ---------- Profili (uno per ogni utente) ----------
 create table if not exists public.profili (
   id                      uuid primary key references auth.users(id) on delete cascade,
-  matricola               text not null unique,
+  codice               text not null unique,
   cognome                 text not null,
   nome                    text not null,
   ruolo                   ruolo_utente not null default 'infermiere',
@@ -20,6 +45,7 @@ create table if not exists public.profili (
   deve_cambiare_password  boolean not null default true,
   creato_il               timestamptz not null default now()
 );
+alter table public.profili add column if not exists avatar text not null default public.avatar_casuale();
 
 -- ---------- Catalogo corsi ----------
 create table if not exists public.corsi (
@@ -87,15 +113,25 @@ language sql security definer set search_path = public as $$
   update public.profili set deve_cambiare_password = false where id = auth.uid();
 $$;
 
+-- Ognuno puo' cambiare solo il proprio avatar
+create or replace function public.imposta_avatar(p_avatar text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not (p_avatar = any(public.avatar_validi())) then
+    raise exception 'Avatar non valido';
+  end if;
+  update public.profili set avatar = p_avatar where id = auth.uid();
+end $$;
+
 -- Crea il profilo quando l'amministratore crea un utente (script di importazione).
 -- Il ruolo arriva da app_metadata, che solo l'amministratore puo' impostare.
 create or replace function public.nuovo_utente() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profili (id, matricola, cognome, nome, ruolo)
+  insert into public.profili (id, codice, cognome, nome, ruolo)
   values (
     new.id,
-    coalesce(new.raw_app_meta_data->>'matricola', split_part(new.email, '@', 1)),
+    coalesce(new.raw_app_meta_data->>'codice', new.raw_app_meta_data->>'matricola', split_part(new.email, '@', 1)),
     coalesce(new.raw_app_meta_data->>'cognome', ''),
     coalesce(new.raw_app_meta_data->>'nome', ''),
     coalesce((new.raw_app_meta_data->>'ruolo')::ruolo_utente, 'infermiere')
@@ -147,5 +183,44 @@ revoke all on public.profili, public.corsi, public.attestati from anon;
 revoke insert, update, delete on public.profili, public.corsi from authenticated;
 grant select on public.profili, public.corsi to authenticated;
 grant select, insert, update, delete on public.attestati to authenticated;
+revoke execute on function public.password_cambiata() from public, anon;
 grant execute on function public.password_cambiata() to authenticated;
-revoke execute on function public.password_cambiata() from anon;
+revoke execute on function public.imposta_avatar(text) from public, anon;
+grant execute on function public.imposta_avatar(text) to authenticated;
+
+-- ---------- Importazione personale dallo SQL Editor ----------
+-- Crea un account (email fittizia codice@portfolio.local) e il relativo profilo.
+-- Utilizzabile solo dall'amministratore nello SQL Editor, non dall'app.
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.crea_utente(
+  p_codice text, p_cognome text, p_nome text, p_ruolo text, p_password text
+) returns text
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare
+  v_id uuid := gen_random_uuid();
+  v_email text := lower(trim(p_codice)) || '@portfolio.local';
+  v_ruolo text := coalesce(nullif(lower(trim(p_ruolo)), ''), 'infermiere');
+begin
+  if coalesce(trim(p_codice), '') = '' then return 'SCARTATO: codice mancante'; end if;
+  if length(coalesce(p_password, '')) < 6 then return 'SCARTATO ' || p_codice || ': password sotto i 6 caratteri'; end if;
+  if v_ruolo not in ('infermiere', 'referente', 'coordinatore') then return 'SCARTATO ' || p_codice || ': ruolo non valido'; end if;
+  if exists (select 1 from auth.users where email = v_email) then return 'GIA PRESENTE ' || p_codice; end if;
+
+  insert into auth.users (
+    instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, recovery_token, email_change_token_new, email_change
+  ) values (
+    '00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', v_email,
+    crypt(p_password, gen_salt('bf')), now(),
+    jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email'),
+                       'codice', trim(p_codice), 'cognome', trim(p_cognome), 'nome', trim(p_nome), 'ruolo', v_ruolo),
+    '{}'::jsonb, now(), now(), '', '', '', ''
+  );
+  insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+  values (v_id::text, v_id, jsonb_build_object('sub', v_id::text, 'email', v_email, 'email_verified', true),
+          'email', now(), now(), now());
+  return 'CREATO ' || p_codice || ' ' || p_cognome || ' ' || p_nome || ' (' || v_ruolo || ')';
+end $$;
+revoke execute on function public.crea_utente(text, text, text, text, text) from public, anon, authenticated;

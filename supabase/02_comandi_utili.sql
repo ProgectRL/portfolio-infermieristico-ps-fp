@@ -4,10 +4,13 @@
 -- =====================================================================
 
 -- Cambiare il ruolo di una persona
--- update public.profili set ruolo = 'referente' where matricola = '12345';
+-- Aggiungere una persona
+-- select public.crea_utente('12345', 'Rossi', 'Giulia', 'infermiere', 'PasswordIniziale1');
+
+-- update public.profili set ruolo = 'referente' where codice = '12345';
 
 -- Disattivare una persona che ha lasciato il reparto (non vedra' piu' i dati degli altri)
--- update public.profili set attivo = false where matricola = '12345';
+-- update public.profili set attivo = false where codice = '12345';
 
 -- Aggiungere un corso al catalogo (validita_anni null = non scade)
 -- insert into public.corsi (nome, validita_anni, ordine) values ('PBLS', 2, 25);

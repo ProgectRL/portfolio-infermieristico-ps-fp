@@ -6,7 +6,7 @@ Uso (sul proprio PC, mai su GitHub):
     python importa_utenti.py elenco.csv
 
 Il CSV deve avere le colonne (separatore ; oppure ,):
-    matricola;cognome;nome;ruolo;password
+    codice;cognome;nome;ruolo;password
 ruolo = infermiere | referente | coordinatore  (vuoto = infermiere)
 
 Servono due variabili d'ambiente, prese da Supabase > Project Settings > API:
@@ -14,7 +14,7 @@ Servono due variabili d'ambiente, prese da Supabase > Project Settings > API:
     SUPABASE_SERVICE_KEY   la chiave "secret" (sb_secret_...) o "service_role" (SEGRETA)
 
 Lo script usa solo la libreria standard di Python.
-Se una matricola esiste gia', la riga viene saltata.
+Se un codice esiste gia', la riga viene saltata.
 """
 import csv
 import json
@@ -23,7 +23,7 @@ import sys
 import urllib.error
 import urllib.request
 
-DOMINIO_EMAIL = "portfolio.local"   # le email sono fittizie: si accede con la matricola
+DOMINIO_EMAIL = "portfolio.local"   # le email sono fittizie: si accede con il codice
 RUOLI = {"infermiere", "referente", "coordinatore"}
 
 
@@ -37,8 +37,8 @@ def leggi_csv(percorso):
     for n, r in enumerate(righe, start=2):
         r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items()}
         ruolo = (r.get("ruolo") or "infermiere").lower()
-        if not r.get("matricola") or not r.get("password"):
-            errori.append(f"riga {n}: matricola o password mancante")
+        if not r.get("codice") or not r.get("password"):
+            errori.append(f"riga {n}: codice o password mancante")
             continue
         if ruolo not in RUOLI:
             errori.append(f"riga {n}: ruolo '{ruolo}' non valido")
@@ -61,11 +61,11 @@ def intestazioni(chiave):
 
 def crea_utente(url, chiave, p):
     corpo = {
-        "email": f"{p['matricola'].lower()}@{DOMINIO_EMAIL}",
+        "email": f"{p['codice'].lower()}@{DOMINIO_EMAIL}",
         "password": p["password"],
         "email_confirm": True,
         "app_metadata": {
-            "matricola": p["matricola"],
+            "codice": p["codice"],
             "cognome": p.get("cognome", ""),
             "nome": p.get("nome", ""),
             "ruolo": p["ruolo"],
@@ -103,7 +103,7 @@ def main():
     creati = saltati = falliti = 0
     for p in persone:
         ok, info = crea_utente(url, chiave, p)
-        nome = f"{p['matricola']} {p.get('cognome', '')} {p.get('nome', '')}".strip()
+        nome = f"{p['codice']} {p.get('cognome', '')} {p.get('nome', '')}".strip()
         if ok:
             creati += 1
             print("CREATO   ", nome, f"({p['ruolo']})")

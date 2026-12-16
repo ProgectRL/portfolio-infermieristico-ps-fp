@@ -83,7 +83,7 @@ button.pericolo { background: #fff; color: var(--rosso); border: 1px solid var(-
 .filtri input, .filtri select { flex: 1 1 160px; }
 .scorri { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bordo); vertical-align: top; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bordo); vertical-align: middle; }
 th { background: var(--blu-chiaro); font-weight: 600; white-space: nowrap; }
 td.centro, th.centro { text-align: center; }
 .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
@@ -101,3 +101,13 @@ td.centro, th.centro { text-align: center; }
   main { padding: 8px; }
   .card { padding: 14px; }
 }
+
+/* Avatar */
+svg.avatar { display: block; flex: none; }
+.btn-avatar { background: none; padding: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); line-height: 0; }
+.btn-avatar:hover { border-color: #fff; filter: none; transform: scale(1.05); }
+.griglia-avatar { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
+.griglia-avatar button { background: #fff; color: #374151; border: 2px solid var(--bordo); border-radius: 10px;
+  padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .75rem; }
+.griglia-avatar button.scelto { border-color: var(--blu); background: var(--blu-chiaro); }
+.persona { display: flex; align-items: center; gap: 8px; white-space: nowrap; }

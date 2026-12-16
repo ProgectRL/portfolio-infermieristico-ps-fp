@@ -1,4 +1,5 @@
 // Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
+import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -20,8 +21,8 @@ async function creaApiSupabase() {
   }
   return {
     profilo,
-    async accedi(matricola, password) {
-      ok(await sb.auth.signInWithPassword({ email: email(matricola), password }));
+    async accedi(codice, password) {
+      ok(await sb.auth.signInWithPassword({ email: email(codice), password }));
       const p = await profilo();
       if (!p.attivo) { await sb.auth.signOut(); throw new Error("Utente disattivato. Rivolgiti al coordinatore."); }
       return p;
@@ -31,6 +32,7 @@ async function creaApiSupabase() {
       ok(await sb.auth.updateUser({ password: pw }));
       ok(await sb.rpc("password_cambiata"));
     },
+    async impostaAvatar(id) { ok(await sb.rpc("imposta_avatar", { p_avatar: id })); },
     async corsi() { return ok(await sb.from("corsi").select("*").order("ordine")); },
     async mieiAttestati(uid) {
       return ok(await sb.from("attestati").select("*").eq("utente_id", uid).order("anno", { ascending: false }));
@@ -47,16 +49,16 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v1";
+  const CHIAVE = "portfolio-demo-v2";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
     profili: [
-      { id: "c001", matricola: "C001", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
-      { id: "r001", matricola: "R001", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
-      { id: "i001", matricola: "I001", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: true },
-      { id: "i002", matricola: "I002", cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
-      { id: "i003", matricola: "I003", cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "c001", codice: "C001", avatar: "cane-husky", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
+      { id: "r001", codice: "R001", avatar: "orso", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
+      { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: true },
+      { id: "i002", codice: "I002", avatar: "giraffa", cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "i003", codice: "I003", avatar: "panda", cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
     ],
     password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo" },
     corsi: [
@@ -86,14 +88,15 @@ function creaApiDemo() {
   const responsabile = () => ["referente", "coordinatore"].includes(io()?.ruolo);
   return {
     async profilo() { return copia(io()); },
-    async accedi(matricola, password) {
-      const m = matricola.trim().toUpperCase();
-      if (db.password[m] !== password) throw new Error("Matricola o password errata.");
-      db.sessione = db.profili.find((p) => p.matricola === m).id; salva();
+    async accedi(codice, password) {
+      const m = codice.trim().toUpperCase();
+      if (db.password[m] !== password) throw new Error("Codice o password errata.");
+      db.sessione = db.profili.find((p) => p.codice === m).id; salva();
       return copia(io());
     },
     async esci() { db.sessione = null; salva(); },
-    async cambiaPassword(pw) { const p = io(); db.password[p.matricola] = pw; p.deve_cambiare_password = false; salva(); },
+    async cambiaPassword(pw) { const p = io(); db.password[p.codice] = pw; p.deve_cambiare_password = false; salva(); },
+    async impostaAvatar(id) { if (!AVATAR.includes(id)) throw new Error("Avatar non valido"); io().avatar = id; salva(); },
     async corsi() { return copia(db.corsi); },
     async mieiAttestati(uid) { return copia(db.attestati.filter((a) => a.utente_id === uid)); },
     async salvaAttestato(a) {
@@ -116,7 +119,7 @@ function creaApiDemo() {
 }
 
 function traduciErrore(msg) {
-  if (/Invalid login credentials/i.test(msg)) return "Matricola o password errata.";
+  if (/Invalid login credentials/i.test(msg)) return "Codice o password errata.";
   if (/should be at least/i.test(msg)) return "La password è troppo corta.";
   if (/same.*password|different from the old/i.test(msg)) return "La nuova password deve essere diversa da quella iniziale.";
   if (/row-level security/i.test(msg)) return "Operazione non consentita.";
@@ -130,6 +133,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function dataTra(giorni) { const d = new Date(); d.setDate(d.getDate() + giorni); return d.toISOString().slice(0, 10); }
 const fmtData = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+const persona = (p, dim = 26) => `<span class="persona">${svgAvatar(p.avatar, dim)}${esc(p.cognome)} ${esc(p.nome)}</span>`;
 const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza" };
 const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
 
@@ -170,6 +174,7 @@ async function instrada() {
   mostra($("#barra"), !!io);
   if (!io) return mostra($("#vista-login"), true);
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
+  $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
   if (io.deve_cambiare_password) return mostra($("#vista-password"), true);
 
@@ -285,8 +290,8 @@ function disegnaRiepilogo() {
 function disegnaMatrice() {
   const cols = corsi.filter((c) => !c.e_jolly);
   $("#matrice").innerHTML = `<table>
-    <tr><th>Persona</th><th>Matr.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th class="centro">Altro</th></tr>
-    ${persone.map((p) => `<tr><td>${esc(p.cognome)} ${esc(p.nome)}</td><td>${esc(p.matricola)}</td>
+    <tr><th>Persona</th><th>Cod.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th class="centro">Altro</th></tr>
+    ${persone.map((p) => `<tr><td>${persona(p)}</td><td>${esc(p.codice)}</td>
       ${cols.map((c) => {
         const a = piuRecente(p.id, c.id);
         if (!a) return `<td class="centro vuoto">—</td>`;
@@ -304,7 +309,7 @@ function righeFiltrate() {
   return tutti
     .filter((a) => pmap[a.utente_id])
     .map((a) => ({ ...a, p: pmap[a.utente_id], s: stato(a) }))
-    .filter((r) => !testo || `${r.p.cognome} ${r.p.nome} ${r.p.matricola}`.toLowerCase().includes(testo))
+    .filter((r) => !testo || `${r.p.cognome} ${r.p.nome} ${r.p.codice}`.toLowerCase().includes(testo))
     .filter((r) => !corso || (corso === "altro" ? mappaCorsi[r.corso_id]?.e_jolly : String(r.corso_id) === corso))
     .filter((r) => !st || r.s === st)
     .filter((r) => !anno || String(r.anno) === anno)
@@ -314,16 +319,16 @@ function righeFiltrate() {
 function disegnaLista() {
   const righe = righeFiltrate();
   $("#lista-tutti").innerHTML = !righe.length ? `<p class="vuoto">Nessun attestato con questi filtri.</p>` : `<table>
-    <tr><th>Cognome e nome</th><th>Matr.</th><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
-    ${righe.map((r) => `<tr><td>${esc(r.p.cognome)} ${esc(r.p.nome)}</td><td>${esc(r.p.matricola)}</td>
+    <tr><th>Cognome e nome</th><th>Cod.</th><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
+    ${righe.map((r) => `<tr><td>${persona(r.p, 22)}</td><td>${esc(r.p.codice)}</td>
       <td>${esc(nomeCorso(r))}</td><td>${r.anno}</td><td>${esc(r.ente)}</td><td>${fmtData(r.data_scadenza)}</td><td>${badge(r.s)}</td></tr>`).join("")}
   </table><p class="nota">${righe.length} attestati</p>`;
 }
 
 function esportaCsv() {
   const cella = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const intest = ["Matricola", "Cognome", "Nome", "Ruolo", "Corso", "Anno", "Ente", "Scadenza", "Stato", "Note"];
-  const righe = righeFiltrate().map((r) => [r.p.matricola, r.p.cognome, r.p.nome, ETICHETTE_RUOLO[r.p.ruolo], nomeCorso(r),
+  const intest = ["Codice", "Cognome", "Nome", "Ruolo", "Corso", "Anno", "Ente", "Scadenza", "Stato", "Note"];
+  const righe = righeFiltrate().map((r) => [r.p.codice, r.p.cognome, r.p.nome, ETICHETTE_RUOLO[r.p.ruolo], nomeCorso(r),
     r.anno, r.ente, fmtData(r.data_scadenza), ETICHETTE_STATO[r.s], r.note]);
   // Separatore ; e BOM: Excel in italiano lo apre correttamente
   const csv = "﻿" + [intest, ...righe].map((r) => r.map(cella).join(";")).join("\r\n");
@@ -333,12 +338,39 @@ function esportaCsv() {
 }
 
 // =====================================================================
+// Scelta dell'avatar
+// =====================================================================
+function apriSceltaAvatar() {
+  $("#griglia-avatar").innerHTML = AVATAR.map((id) =>
+    `<button data-avatar="${id}" class="${id === io.avatar ? "scelto" : ""}">${svgAvatar(id, 56)}${esc(nomeAvatar(id))}</button>`).join("");
+  $("#errore-avatar").textContent = "";
+  mostra($("#scelta-avatar"), true);
+  $("#scelta-avatar").scrollIntoView({ behavior: "smooth" });
+}
+
+$("#btn-avatar").addEventListener("click", () => {
+  if (!io || io.deve_cambiare_password) return;
+  $("#scelta-avatar").hidden ? apriSceltaAvatar() : mostra($("#scelta-avatar"), false);
+});
+$("#btn-chiudi-avatar").addEventListener("click", () => mostra($("#scelta-avatar"), false));
+$("#griglia-avatar").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-avatar]"); if (!b) return;
+  try {
+    await api.impostaAvatar(b.dataset.avatar);
+    io.avatar = b.dataset.avatar;
+    $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
+    mostra($("#scelta-avatar"), false);
+    if (!$("#scheda-panoramica-contenuto").hidden) caricaPanoramica();
+  } catch (x) { $("#errore-avatar").textContent = x.message; }
+});
+
+// =====================================================================
 // Eventi
 // =====================================================================
 $("#form-login").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target; $("#errore-login").textContent = "";
-  try { io = await api.accedi(f.matricola.value, f.password.value); f.reset(); instrada(); }
+  try { io = await api.accedi(f.codice.value, f.password.value); f.reset(); instrada(); }
   catch (err) { $("#errore-login").textContent = err.message; }
 });
 
