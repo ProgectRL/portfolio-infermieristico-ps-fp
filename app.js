@@ -49,7 +49,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v2";
+  const CHIAVE = "portfolio-demo-v3";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -67,6 +67,8 @@ function creaApiDemo() {
       { id: 3, nome: "Master coordinamento", validita_anni: null, ordine: 30, e_jolly: false },
       { id: 4, nome: "Master Area Critica", validita_anni: null, ordine: 40, e_jolly: false },
       { id: 5, nome: "Corso perfezionamento ecografico", validita_anni: null, ordine: 50, e_jolly: false },
+      { id: 7, nome: "Istruttore IRC BLSD", validita_anni: null, ordine: 60, e_jolly: false },
+      { id: 8, nome: "Istruttore Triage Regione Lombardia", validita_anni: null, ordine: 70, e_jolly: false },
       { id: 6, nome: "Altro", validita_anni: null, ordine: 999, e_jolly: true },
     ],
     attestati: [

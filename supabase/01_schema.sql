@@ -65,6 +65,8 @@ insert into public.corsi (nome, validita_anni, ordine, e_jolly) values
   ('Master coordinamento', null, 30, false),
   ('Master Area Critica', null, 40, false),
   ('Corso perfezionamento ecografico', null, 50, false),
+  ('Istruttore IRC BLSD', null, 60, false),
+  ('Istruttore Triage Regione Lombardia', null, 70, false),
   ('Altro', null, 999, true)
 on conflict (nome) do nothing;
 
