@@ -722,7 +722,7 @@ function disegnaBiblioteca() {
   voci.forEach((v) => (gruppi[v.categoria || "Generale"] ||= []).push(v));
   $("#lista-biblioteca").innerHTML = Object.keys(gruppi).sort((a, b) => a.localeCompare(b)).map((g) => `
     <h3 class="categoria-biblioteca">${esc(g)}</h3>
-    <ul class="voci-biblioteca">${gruppi[g].sort((a, b) => a.titolo.localeCompare(b.titolo)).map((v) => `
+    <ul class="voci-biblioteca">${gruppi[g].sort((a, b) => a.titolo.localeCompare(b.titolo, "it", { numeric: true })).map((v) => `
       <li>
         <span class="icona-doc">${v.tipo === "link" ? "🔗" : ICONA_FILE(v.nome_file)}</span>
         <div class="testo-doc"><strong>${esc(v.titolo)}</strong>
