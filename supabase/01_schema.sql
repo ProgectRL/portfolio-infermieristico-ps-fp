@@ -203,7 +203,7 @@ declare
   v_ruolo text := coalesce(nullif(lower(trim(p_ruolo)), ''), 'infermiere');
 begin
   if coalesce(trim(p_codice), '') = '' then return 'SCARTATO: codice mancante'; end if;
-  if length(coalesce(p_password, '')) < 6 then return 'SCARTATO ' || p_codice || ': password sotto i 6 caratteri'; end if;
+  if length(coalesce(p_password, '')) < 3 then return 'SCARTATO ' || p_codice || ': password sotto i 3 caratteri'; end if;
   if v_ruolo not in ('infermiere', 'referente', 'coordinatore') then return 'SCARTATO ' || p_codice || ': ruolo non valido'; end if;
   if exists (select 1 from auth.users where email = v_email) then return 'GIA PRESENTE ' || p_codice; end if;
 

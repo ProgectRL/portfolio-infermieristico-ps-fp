@@ -68,7 +68,7 @@ Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonn
 | 12345 | Rossi | Giulia | infermiere | PasswordIniziale1 |
 
 - `ruolo`: `infermiere`, `referente` oppure `coordinatore` (vuoto = infermiere)
-- `password`: la password iniziale, almeno 6 caratteri. Al primo accesso ognuno la cambia.
+- `password`: la password iniziale, almeno 3 caratteri. Al primo accesso ognuno è obbligato a sceglierne una nuova di almeno 8.
 - **Tieni questo file sul tuo PC**, non caricarlo su GitHub.
 
 **Metodo A, senza chiavi (consigliato).** Trasforma il CSV in comandi SQL e incollali nello SQL Editor:
