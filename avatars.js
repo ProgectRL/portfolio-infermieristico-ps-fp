@@ -192,9 +192,12 @@ const DISEGNI = {
 
 const OCCHI = {"gatto-rosso": [52, 12], "gatto-nero": [52, 12], "gatto-grigio": [52, 12], "gatto-siamese": [52, 12], "gatto-bianco": [52, 12], "gatto-tricolore": [52, 12], "cane-beagle": [50, 11], "cane-dalmata": [50, 11], "cane-golden": [50, 11], "cane-carlino": [50, 11], "cane-husky": [50, 11], "orso": [51, 12], "orso-polare": [51, 12], "panda": [50, 12], "koala": [50, 12], "giraffa": [46, 11], "leone": [51, 10], "pantera": [52, 12], "tigre": [52, 12], "elefante": [46, 11], "volpe": [48, 11], "coniglio": [54, 11], "scimmia": [50, 9], "pinguino": [52, 10]};
 
+// Animali scuri: occhiali rossi per renderli visibili
+const SCURI = ["gatto-nero", "pantera"];
+
 // ---------- Accessori: ogni animale esiste in 5 versioni (base + 4 accessori) ----------
 const ACCESSORI = {
-  occhiali: { nome: "con occhiali", disegna: ([y, d]) => `<g fill="none" stroke="#1d4e89" stroke-width="2.6">
+  occhiali: { nome: "con occhiali", disegna: ([y, d], base) => `<g fill="none" stroke="${SCURI.includes(base) ? "#e53935" : "#1d4e89"}" stroke-width="2.6">
       <circle cx="${50 - d}" cy="${y}" r="8.5" fill="#ffffff" fill-opacity=".25"/><circle cx="${50 + d}" cy="${y}" r="8.5" fill="#ffffff" fill-opacity=".25"/>
       <path d="M${50 - d + 8.5} ${y} q${d - 8.5} -4 ${2 * (d - 8.5)} 0"/></g>` },
   fiocco: { nome: "con fiocco", disegna: () => `<g transform="translate(72 22) rotate(15)">
@@ -213,7 +216,7 @@ for (const [base, d] of Object.entries(DISEGNI)) {
   CATALOGO[base] = { nome: d.nome, sfondo: d.sfondo, svg: d.svg };
   for (const [k, acc] of Object.entries(ACCESSORI)) {
     CATALOGO[`${base}--${k}`] = { nome: `${d.nome} ${acc.nome}`, sfondo: d.sfondo,
-      svg: () => d.svg() + acc.disegna(OCCHI[base] || [51, 11]) };
+      svg: () => d.svg() + acc.disegna(OCCHI[base] || [51, 11], base) };
   }
 }
 
