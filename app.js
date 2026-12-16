@@ -172,9 +172,10 @@ async function avvio() {
 }
 
 async function instrada() {
-  ["#vista-login", "#vista-password", "#vista-principale"].forEach((s) => mostra($(s), false));
+  ["#vista-login", "#vista-password", "#vista-principale", "#avviso-uso"].forEach((s) => mostra($(s), false));
   mostra($("#barra"), !!io);
-  if (!io) return mostra($("#vista-login"), true);
+  if (!io) { mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); return; }
+  mostra($("#avviso-uso"), false);
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
@@ -432,5 +433,36 @@ $("#lista-miei").addEventListener("click", async (e) => {
 
 ["#f-testo", "#f-corso", "#f-stato", "#f-anno"].forEach((s) => $(s).addEventListener("input", disegnaLista));
 $("#btn-export").addEventListener("click", esportaCsv);
+
+// =====================================================================
+// Installazione come app (PWA)
+// =====================================================================
+const CHIAVE_POPUP = "portfolio-popup-installa-visto";
+const installata = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+let richiestaInstallazione = null;
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+// Android/Chrome: permette un pulsante "Installa ora" diretto
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  richiestaInstallazione = e;
+  mostra($("#btn-installa-ora"), true);
+});
+$("#btn-installa-ora").addEventListener("click", async () => {
+  if (!richiestaInstallazione) return;
+  richiestaInstallazione.prompt();
+  await richiestaInstallazione.userChoice;
+  richiestaInstallazione = null;
+  mostra($("#btn-installa-ora"), false);
+  chiudiPopupInstalla();
+});
+function apriPopupInstalla() { mostra($("#popup-installa"), true); }
+function chiudiPopupInstalla() { mostra($("#popup-installa"), false); localStorage.setItem(CHIAVE_POPUP, "1"); }
+$("#btn-chiudi-installa").addEventListener("click", chiudiPopupInstalla);
+$("#btn-come-installare").addEventListener("click", apriPopupInstalla);
+$("#popup-installa").addEventListener("click", (e) => { if (e.target.id === "popup-installa") chiudiPopupInstalla(); });
+mostra($("#btn-come-installare"), !installata());
+if (!installata() && !localStorage.getItem(CHIAVE_POPUP)) apriPopupInstalla();
 
 avvio();

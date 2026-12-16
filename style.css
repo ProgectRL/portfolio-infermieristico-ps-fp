@@ -139,3 +139,19 @@ svg.avatar { display: block; flex: none; }
   .matrice { font-size: .8rem; }
   .matrice th, .matrice td { padding: 6px; }
 }
+
+/* Avviso d'uso e popup di installazione */
+.card.stretta.informativa { font-size: .9rem; line-height: 1.45; margin-top: 0; }
+#vista-login.card.stretta { margin-bottom: 16px; }
+.informativa p { margin: 0 0 8px; }
+#btn-come-installare { display: block; margin: 12px auto 0; font-size: .85rem; color: var(--blu); }
+.sfondo-popup { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.popup { background: #fff; border-radius: 14px; padding: 20px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; text-align: center; }
+.popup .icona-popup { border-radius: 14px; }
+.popup h2 { margin: 10px 0 6px; }
+.popup h3 { font-size: .95rem; margin: 14px 0 4px; color: var(--blu); }
+.popup .istruzioni { text-align: left; font-size: .9rem; }
+.popup ol { margin: 0; padding-left: 20px; }
+.popup li { margin-bottom: 4px; }
+.popup > button { width: 100%; margin-top: 14px; }
+.simbolo { display: inline-block; border: 1px solid var(--bordo); border-radius: 4px; padding: 0 4px; }

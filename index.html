@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio infermieristico</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="apple-touch-icon" href="icone/icona-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Portfolio PS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,6 +43,14 @@
         <button type="submit">Entra</button>
         <p class="errore" id="errore-login"></p>
       </form>
+      <button type="button" id="btn-come-installare" class="link piccolo">Come installare l'app sul telefono</button>
+    </section>
+
+    <section id="avviso-uso" class="card stretta informativa" hidden>
+      <h2>A cosa serve questa app</h2>
+      <p>È uno strumento del <b>Coordinamento infermieristico</b> per organizzare le iscrizioni ai corsi (come il BLSD) e conoscere in tempo reale il livello di formazione del gruppo.</p>
+      <p>Inserire i propri corsi <b>non è obbligatorio</b>, ma aiuta il reparto a pianificare la formazione e a prendere decisioni migliori.</p>
+      <p><b>Attenzione:</b> l'app non sostituisce la consegna degli attestati. Una copia va sempre consegnata all'<b>Ufficio personale</b> o al <b>Centro formazione</b>, secondo l'ufficio competente.</p>
     </section>
 
     <!-- Cambio password -->
@@ -137,6 +152,31 @@
       </div>
     </section>
   </main>
+
+  <!-- Istruzioni per installare l'app (prima apertura) -->
+  <div id="popup-installa" class="sfondo-popup" hidden>
+    <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titolo-installa">
+      <img src="icone/icona-192.png" alt="" width="64" height="64" class="icona-popup">
+      <h2 id="titolo-installa">Installa l'app sul telefono</h2>
+      <p>Così la trovi tra le tue app e la apri con un tocco, senza cercare il link.</p>
+      <button id="btn-installa-ora" hidden>Installa ora</button>
+      <div class="istruzioni">
+        <h3>iPhone (Safari)</h3>
+        <ol>
+          <li>Tocca il pulsante <b>Condividi</b> <span class="simbolo">⬆︎</span> in basso.</li>
+          <li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li>
+          <li>Tocca <b>Aggiungi</b>.</li>
+        </ol>
+        <h3>Android (Chrome)</h3>
+        <ol>
+          <li>Tocca il menu <b>⋮</b> in alto a destra.</li>
+          <li>Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</li>
+          <li>Conferma con <b>Installa</b>.</li>
+        </ol>
+      </div>
+      <button id="btn-chiudi-installa" class="secondario">Ho capito</button>
+    </div>
+  </div>
 
   <footer>Ognuno vede solo i propri dati; referenti e coordinatore vedono il quadro del reparto.</footer>
 

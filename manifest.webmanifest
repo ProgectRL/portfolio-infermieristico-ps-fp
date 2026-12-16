@@ -1,0 +1,16 @@
+{
+  "name": "Portfolio infermieristico PS FP",
+  "short_name": "Portfolio PS",
+  "description": "Corsi e attestati di emergenza-urgenza degli infermieri",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1f4e79",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
