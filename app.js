@@ -127,18 +127,15 @@ function creaApiDemo() {
     async tuttiAttestati() { if (!responsabile()) throw new Error("Non autorizzato."); return copia(db.attestati); },
     async riepilogoAnonimo() {
       const attivi = db.profili.filter((p) => p.attivo);
-      const voci = [];
-      for (const p of attivi) {
-        const suoi = db.attestati.filter((a) => a.utente_id === p.id);
-        const perCorso = {};
-        for (const a of suoi) {
-          const c = db.corsi.find((x) => x.id === a.corso_id);
-          if (c?.e_jolly) { voci.push({ corso_id: a.corso_id, altro: a.descrizione_altro, avatar: p.avatar, stato: stato(a) }); continue; }
-          if (!perCorso[a.corso_id] || a.anno > perCorso[a.corso_id].anno) perCorso[a.corso_id] = a;
-        }
-        Object.values(perCorso).forEach((a) => voci.push({ corso_id: a.corso_id, altro: null, avatar: p.avatar, stato: stato(a) }));
+      const corsiOut = [];
+      for (const c of db.corsi.filter((x) => !x.e_jolly)) {
+        const ultimi = attivi.map((p) => db.attestati.filter((a) => a.utente_id === p.id && a.corso_id === c.id).sort((x, y) => y.anno - x.anno)[0]).filter(Boolean);
+        if (ultimi.length) corsiOut.push({ corso_id: c.id, n: ultimi.length,
+          scaduti: ultimi.filter((a) => stato(a) === "scaduto").length,
+          in_scadenza: ultimi.filter((a) => stato(a) === "in-scadenza").length });
       }
-      return { totale: attivi.length, voci: voci.sort(() => Math.random() - 0.5) };
+      const altri = db.attestati.filter((a) => db.corsi.find((c) => c.id === a.corso_id)?.e_jolly && attivi.some((p) => p.id === a.utente_id)).length;
+      return { totale: attivi.length, corsi: corsiOut, altri };
     },
     reset() { localStorage.removeItem(CHIAVE); db = carica(); },
   };
@@ -323,7 +320,7 @@ async function caricaPanoramica() {
   mostra($("#lista-tutti").closest(".card"), resp);
   $("#nota-riepilogo").textContent = resp
     ? "Tocca un riquadro per vedere chi ha quel corso."
-    : "Riepilogo anonimo del reparto: tocca un riquadro per vedere quanti colleghi hanno il corso (ognuno è indicato solo dal suo animale).";
+    : "Riepilogo anonimo del reparto: solo il numero di colleghi per ogni corso.";
   if (!resp) { anonimo = await api.riepilogoAnonimo(); return disegnaRiepilogoAnonimo(); }
   [persone, tutti] = await Promise.all([api.tuttiProfili(), api.tuttiAttestati()]);
   persone = persone.filter((p) => p.attivo);
@@ -353,41 +350,16 @@ function disegnaRiepilogo() {
 
 // ----- Versione anonima (infermieri) -----
 function disegnaRiepilogoAnonimo() {
-  const { totale, voci } = anonimo || { totale: 0, voci: [] };
+  const { totale = 0, corsi: conteggi = [], altri = 0 } = anonimo || {};
   const tessere = corsi.filter((c) => !c.e_jolly).map((c) => {
-    const v = voci.filter((x) => x.corso_id === c.id);
-    const scaduti = v.filter((x) => x.stato === "scaduto").length, inScad = v.filter((x) => x.stato === "in-scadenza").length;
-    const dett = c.validita_anni ? `${scaduti} scaduti · ${inScad} in scadenza` : "nessuna scadenza";
-    return `<button class="tessera" data-anonimo="${c.id}"><div class="nome">${esc(c.nome)}</div>
-      <div class="numero">${v.length}<small style="font-size:.9rem;color:var(--grigio)"> / ${totale}</small></div>
-      <div class="dettaglio">${dett}</div></button>`;
+    const v = conteggi.find((x) => x.corso_id === c.id) || { n: 0, scaduti: 0, in_scadenza: 0 };
+    const dett = c.validita_anni ? `${v.scaduti} scaduti · ${v.in_scadenza} in scadenza` : "nessuna scadenza";
+    return `<div class="tessera"><div class="nome">${esc(c.nome)}</div>
+      <div class="numero">${v.n}<small style="font-size:.9rem;color:var(--grigio)"> / ${totale}</small></div>
+      <div class="dettaglio">${dett}</div></div>`;
   });
-  const altri = voci.filter((x) => mappaCorsi[x.corso_id]?.e_jolly).length;
-  tessere.push(`<button class="tessera" data-anonimo="altro"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></button>`);
+  tessere.push(`<div class="tessera"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></div>`);
   $("#riepilogo").innerHTML = tessere.join("");
-}
-
-function apriElencoAnonimo(chiave) {
-  const voci = anonimo?.voci || [];
-  const icone = (lista) => `<div class="icone-anonime">${lista.map((x) =>
-    `<span class="icona-anonima" title="${ETICHETTE_STATO[x.stato]}">${svgAvatar(x.avatar, 44)}<span class="puntino stato-${x.stato}"></span></span>`).join("")}</div>`;
-  let corpo, titolo, n;
-  if (chiave === "altro") {
-    titolo = "Altri corsi";
-    const v = voci.filter((x) => mappaCorsi[x.corso_id]?.e_jolly); n = v.length;
-    const gruppi = {};
-    v.forEach((x) => { const k = (x.altro || "").trim() || "Senza nome"; (gruppi[k] ||= []).push(x); });
-    corpo = Object.keys(gruppi).sort((a, b) => a.localeCompare(b)).map((k) => `<h3>${esc(k)} <small class="nota">(${gruppi[k].length})</small></h3>${icone(gruppi[k])}`).join("");
-  } else {
-    const c = mappaCorsi[chiave]; titolo = c.nome;
-    const v = voci.filter((x) => x.corso_id === c.id); n = v.length;
-    corpo = icone(v);
-  }
-  $("#scheda-contenuto").innerHTML = `<h2>${esc(titolo)}</h2>
-    <p class="nota">${n} ${n === 1 ? "collega" : "colleghi"}. Per riservatezza ognuno è indicato solo dal suo animale.</p>
-    ${n ? corpo : `<p class="vuoto">Nessuno ha ancora inserito questo corso.</p>`}
-    <p class="nota legenda"><span class="puntino stato-valido"></span> valido <span class="puntino stato-in-scadenza"></span> in scadenza <span class="puntino stato-scaduto"></span> scaduto <span class="puntino stato-nessuna"></span> senza scadenza</p>`;
-  mostra($("#popup-scheda"), true);
 }
 
 // Elenco delle persone che hanno un certo corso (tocco su un riquadro del riepilogo)
@@ -489,7 +461,6 @@ function apriScheda(uid) {
 $("#scheda-panoramica-contenuto").addEventListener("click", (e) => {
   const b = e.target.closest("[data-persona]"); if (b) return apriScheda(b.dataset.persona);
   const t = e.target.closest("[data-tessera]"); if (t) return apriElencoCorso(t.dataset.tessera);
-  const an = e.target.closest("[data-anonimo]"); if (an) apriElencoAnonimo(an.dataset.anonimo);
 });
 // Dall'elenco di un corso si passa alla scheda della persona
 $("#scheda-contenuto").addEventListener("click", (e) => {

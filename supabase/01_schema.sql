@@ -237,29 +237,27 @@ grant execute on function public.imposta_avatar(text) to authenticated;
 -- niente nomi, codici, anni o date. Ordine casuale per non rivelare chi e' chi.
 create or replace function public.riepilogo_anonimo() returns json
 language sql stable security definer set search_path = public as $$
-  with attivi as (select id, avatar from public.profili where attivo),
+  -- Solo numeri aggregati: nessun nome, codice, avatar, data o descrizione.
+  with attivi as (select id from public.profili where attivo),
   ultimi as (
-    select distinct on (a.utente_id, a.corso_id) a.utente_id, a.corso_id, a.data_scadenza
+    select distinct on (a.utente_id, a.corso_id) a.corso_id, a.data_scadenza
     from public.attestati a join public.corsi c on c.id = a.corso_id
-    where not c.e_jolly
+    where not c.e_jolly and a.utente_id in (select id from attivi)
     order by a.utente_id, a.corso_id, a.anno desc, a.data_scadenza desc nulls last
   ),
-  voci as (
-    select u.corso_id, null::text as altro, p.avatar, u.data_scadenza
-    from ultimi u join attivi p on p.id = u.utente_id
-    union all
-    select a.corso_id, a.descrizione_altro, p.avatar, a.data_scadenza
-    from public.attestati a join public.corsi c on c.id = a.corso_id and c.e_jolly
-    join attivi p on p.id = a.utente_id
+  conteggi as (
+    select corso_id,
+      count(*) as n,
+      count(*) filter (where data_scadenza < current_date) as scaduti,
+      count(*) filter (where data_scadenza >= current_date and data_scadenza <= current_date + 90) as in_scadenza
+    from ultimi group by corso_id
   )
   select json_build_object(
     'totale', (select count(*) from attivi),
-    'voci', coalesce((select json_agg(json_build_object(
-        'corso_id', corso_id, 'altro', altro, 'avatar', avatar,
-        'stato', case when data_scadenza is null then 'nessuna'
-                      when data_scadenza < current_date then 'scaduto'
-                      when data_scadenza <= current_date + 90 then 'in-scadenza'
-                      else 'valido' end) order by random()) from voci), '[]'::json))
+    'corsi', coalesce((select json_agg(json_build_object('corso_id', corso_id, 'n', n,
+                 'scaduti', scaduti, 'in_scadenza', in_scadenza)) from conteggi), '[]'::json),
+    'altri', (select count(*) from public.attestati a join public.corsi c on c.id = a.corso_id and c.e_jolly
+              where a.utente_id in (select id from attivi)))
   where public.mio_ruolo() is not null;
 $$;
 revoke execute on function public.riepilogo_anonimo() from public, anon;
