@@ -13,18 +13,29 @@ exception when duplicate_object then null; end $$;
 -- Elenco degli avatar disponibili (deve coincidere con avatars.js)
 create or replace function public.avatar_validi() returns text[]
 language sql immutable as $$
-  select array[
-    'gatto-rosso','gatto-nero','gatto-grigio','gatto-siamese','gatto-bianco','gatto-tricolore',
-    'cane-beagle','cane-dalmata','cane-golden','cane-carlino','cane-husky',
-    'orso','orso-polare','panda','koala','giraffa','leone','pantera','tigre',
-    'elefante','volpe','coniglio','scimmia','pinguino'
-  ];
+  -- 24 animali x 5 versioni (base + occhiali, fiocco, cuffietta, stetoscopio) = 120
+  select array_agg(b || v order by ob, ov) from
+    unnest(array[
+      'gatto-rosso','gatto-nero','gatto-grigio','gatto-siamese','gatto-bianco','gatto-tricolore',
+      'cane-beagle','cane-dalmata','cane-golden','cane-carlino','cane-husky',
+      'orso','orso-polare','panda','koala','giraffa','leone','pantera','tigre',
+      'elefante','volpe','coniglio','scimmia','pinguino'
+    ]) with ordinality as x(b, ob),
+    unnest(array['', '--occhiali', '--fiocco', '--cuffietta', '--stetoscopio']) with ordinality as y(v, ov);
 $$;
 
+-- Avatar casuale, preferendo quelli non ancora usati
 create or replace function public.avatar_casuale() returns text
-language sql volatile as $$
-  select (public.avatar_validi())[1 + floor(random() * array_length(public.avatar_validi(), 1))::int];
-$$;
+language plpgsql volatile security definer set search_path = public as $$
+declare v text;
+begin
+  if to_regclass('public.profili') is not null then
+    select a into v from unnest(public.avatar_validi()) a
+      where not exists (select 1 from public.profili p where p.avatar = a)
+      order by random() limit 1;
+  end if;
+  return coalesce(v, (public.avatar_validi())[1 + floor(random() * array_length(public.avatar_validi(), 1))::int]);
+end $$;
 
 -- Aggiornamento da versioni precedenti: "matricola" diventa "codice"
 do $$ begin
@@ -46,6 +57,11 @@ create table if not exists public.profili (
   creato_il               timestamptz not null default now()
 );
 alter table public.profili add column if not exists avatar text not null default public.avatar_casuale();
+-- Consenso a mostrare la propria icona (mai il nome) nel riepilogo dei colleghi: spento di base
+alter table public.profili add column if not exists mostra_avatar boolean not null default false;
+
+-- I doppioni sono ammessi (scelta utente 16/12): il catalogo e' abbastanza ampio perche' ognuno ne abbia uno suo
+drop index if exists public.profili_avatar_unico;
 
 -- Il cambio password e' facoltativo (scelta dell'utente, 16/12/2026)
 alter table public.profili alter column deve_cambiare_password set default false;
@@ -167,6 +183,19 @@ begin
   update public.profili set avatar = p_avatar where id = auth.uid();
 end $$;
 
+-- Animali gia' scelti da altri (senza dire da chi): la griglia li segnala, ma si possono scegliere
+create or replace function public.avatar_occupati() returns text[]
+language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(avatar), '{}') from public.profili
+  where id <> auth.uid() and public.mio_ruolo() is not null;
+$$;
+
+-- Ognuno decide se mostrare la propria icona ai colleghi
+create or replace function public.imposta_mostra_avatar(p_mostra boolean) returns void
+language sql security definer set search_path = public as $$
+  update public.profili set mostra_avatar = coalesce(p_mostra, false) where id = auth.uid();
+$$;
+
 -- Crea il profilo quando l'amministratore crea un utente (script di importazione).
 -- Il ruolo arriva da app_metadata, che solo l'amministratore puo' impostare.
 create or replace function public.nuovo_utente() returns trigger
@@ -231,33 +260,47 @@ revoke execute on function public.password_cambiata() from public, anon;
 grant execute on function public.password_cambiata() to authenticated;
 revoke execute on function public.imposta_avatar(text) from public, anon;
 grant execute on function public.imposta_avatar(text) to authenticated;
+revoke execute on function public.avatar_occupati() from public, anon;
+grant execute on function public.avatar_occupati() to authenticated;
+revoke execute on function public.imposta_mostra_avatar(boolean) from public, anon;
+grant execute on function public.imposta_mostra_avatar(boolean) to authenticated;
+revoke execute on function public.avatar_casuale() from public, anon, authenticated;
 
 -- ---------- Riepilogo anonimo (per tutti, anche gli infermieri) ----------
 -- Restituisce per ogni corso solo l'icona (avatar) e lo stato di chi lo ha:
 -- niente nomi, codici, anni o date. Ordine casuale per non rivelare chi e' chi.
 create or replace function public.riepilogo_anonimo() returns json
 language sql stable security definer set search_path = public as $$
-  -- Solo numeri aggregati: nessun nome, codice, avatar, data o descrizione.
-  with attivi as (select id from public.profili where attivo),
+  -- Numeri aggregati per corso + le sole icone di chi ha acconsentito (mostra_avatar).
+  -- Nessun nome, codice, data o descrizione.
+  with attivi as (select id, avatar, mostra_avatar from public.profili where attivo),
   ultimi as (
-    select distinct on (a.utente_id, a.corso_id) a.corso_id, a.data_scadenza
+    select distinct on (a.utente_id, a.corso_id) a.utente_id, a.corso_id, a.data_scadenza
     from public.attestati a join public.corsi c on c.id = a.corso_id
     where not c.e_jolly and a.utente_id in (select id from attivi)
     order by a.utente_id, a.corso_id, a.anno desc, a.data_scadenza desc nulls last
   ),
   conteggi as (
-    select corso_id,
+    select u.corso_id,
       count(*) as n,
-      count(*) filter (where data_scadenza < current_date) as scaduti,
-      count(*) filter (where data_scadenza >= current_date and data_scadenza <= current_date + 90) as in_scadenza
-    from ultimi group by corso_id
+      count(*) filter (where u.data_scadenza < current_date) as scaduti,
+      count(*) filter (where u.data_scadenza >= current_date and u.data_scadenza <= current_date + 90) as in_scadenza,
+      coalesce(json_agg(p.avatar order by random()) filter (where p.mostra_avatar), '[]'::json) as icone
+    from ultimi u join attivi p on p.id = u.utente_id group by u.corso_id
+  ),
+  altri as (
+    select distinct a.utente_id from public.attestati a join public.corsi c on c.id = a.corso_id and c.e_jolly
+    where a.utente_id in (select id from attivi)
   )
   select json_build_object(
     'totale', (select count(*) from attivi),
     'corsi', coalesce((select json_agg(json_build_object('corso_id', corso_id, 'n', n,
-                 'scaduti', scaduti, 'in_scadenza', in_scadenza)) from conteggi), '[]'::json),
+                 'scaduti', scaduti, 'in_scadenza', in_scadenza, 'icone', icone)) from conteggi), '[]'::json),
     'altri', (select count(*) from public.attestati a join public.corsi c on c.id = a.corso_id and c.e_jolly
-              where a.utente_id in (select id from attivi)))
+              where a.utente_id in (select id from attivi)),
+    'altri_persone', (select count(*) from altri),
+    'altri_icone', coalesce((select json_agg(p.avatar order by random()) from altri x join attivi p on p.id = x.utente_id
+                             where p.mostra_avatar), '[]'::json))
   where public.mio_ruolo() is not null;
 $$;
 revoke execute on function public.riepilogo_anonimo() from public, anon;

@@ -33,6 +33,8 @@ async function creaApiSupabase() {
       ok(await sb.rpc("password_cambiata"));
     },
     async impostaAvatar(id) { ok(await sb.rpc("imposta_avatar", { p_avatar: id })); },
+    async avatarOccupati() { return ok(await sb.rpc("avatar_occupati")) || []; },
+    async impostaMostraAvatar(v) { ok(await sb.rpc("imposta_mostra_avatar", { p_mostra: v })); },
     async corsi() { return ok(await sb.from("corsi").select("*").order("ordine")); },
     async mieiAttestati(uid) {
       return ok(await sb.from("attestati").select("*").eq("utente_id", uid).order("anno", { ascending: false }));
@@ -50,7 +52,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v5";
+  const CHIAVE = "portfolio-demo-v6";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -58,8 +60,8 @@ function creaApiDemo() {
       { id: "c001", codice: "C001", avatar: "cane-husky", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
       { id: "r001", codice: "R001", avatar: "orso", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
       { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
-      { id: "i002", codice: "I002", avatar: "giraffa", cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
-      { id: "i003", codice: "I003", avatar: "panda", cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "i002", codice: "I002", avatar: "giraffa", mostra_avatar: true, cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "i003", codice: "I003", avatar: "panda--occhiali", mostra_avatar: true, cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
     ],
     password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo" },
     corsi: [
@@ -106,7 +108,12 @@ function creaApiDemo() {
     },
     async esci() { db.sessione = null; salva(); },
     async cambiaPassword(pw) { const p = io(); db.password[p.codice] = pw; p.deve_cambiare_password = false; salva(); },
-    async impostaAvatar(id) { if (!AVATAR.includes(id)) throw new Error("Avatar non valido"); io().avatar = id; salva(); },
+    async impostaAvatar(id) {
+      if (!AVATAR.includes(id)) throw new Error("Avatar non valido");
+      io().avatar = id; salva();
+    },
+    async avatarOccupati() { return db.profili.filter((p) => p.id !== io().id).map((p) => p.avatar); },
+    async impostaMostraAvatar(v) { io().mostra_avatar = !!v; salva(); },
     async corsi() { return copia(db.corsi); },
     async mieiAttestati(uid) { return copia(db.attestati.filter((a) => a.utente_id === uid)); },
     async salvaAttestato(a) {
@@ -129,13 +136,16 @@ function creaApiDemo() {
       const attivi = db.profili.filter((p) => p.attivo);
       const corsiOut = [];
       for (const c of db.corsi.filter((x) => !x.e_jolly)) {
-        const ultimi = attivi.map((p) => db.attestati.filter((a) => a.utente_id === p.id && a.corso_id === c.id).sort((x, y) => y.anno - x.anno)[0]).filter(Boolean);
+        const ultimi = attivi.map((p) => ({ p, a: db.attestati.filter((a) => a.utente_id === p.id && a.corso_id === c.id).sort((x, y) => y.anno - x.anno)[0] })).filter((x) => x.a);
         if (ultimi.length) corsiOut.push({ corso_id: c.id, n: ultimi.length,
-          scaduti: ultimi.filter((a) => stato(a) === "scaduto").length,
-          in_scadenza: ultimi.filter((a) => stato(a) === "in-scadenza").length });
+          scaduti: ultimi.filter((x) => stato(x.a) === "scaduto").length,
+          in_scadenza: ultimi.filter((x) => stato(x.a) === "in-scadenza").length,
+          icone: ultimi.filter((x) => x.p.mostra_avatar).map((x) => x.p.avatar) });
       }
-      const altri = db.attestati.filter((a) => db.corsi.find((c) => c.id === a.corso_id)?.e_jolly && attivi.some((p) => p.id === a.utente_id)).length;
-      return { totale: attivi.length, corsi: corsiOut, altri };
+      const jolly = db.attestati.filter((a) => db.corsi.find((c) => c.id === a.corso_id)?.e_jolly && attivi.some((p) => p.id === a.utente_id));
+      const chi = attivi.filter((p) => jolly.some((a) => a.utente_id === p.id));
+      return { totale: attivi.length, corsi: corsiOut, altri: jolly.length, altri_persone: chi.length,
+        altri_icone: chi.filter((p) => p.mostra_avatar).map((p) => p.avatar) };
     },
     reset() { localStorage.removeItem(CHIAVE); db = carica(); },
   };
@@ -320,7 +330,7 @@ async function caricaPanoramica() {
   mostra($("#lista-tutti").closest(".card"), resp);
   $("#nota-riepilogo").textContent = resp
     ? "Tocca un riquadro per vedere chi ha quel corso."
-    : "Riepilogo anonimo del reparto: solo il numero di colleghi per ogni corso.";
+    : "Riepilogo anonimo del reparto. Tocca un riquadro: vedrai le icone dei colleghi che hanno scelto di mostrarla, mai i nomi.";
   if (!resp) { anonimo = await api.riepilogoAnonimo(); return disegnaRiepilogoAnonimo(); }
   [persone, tutti] = await Promise.all([api.tuttiProfili(), api.tuttiAttestati()]);
   persone = persone.filter((p) => p.attivo);
@@ -354,12 +364,31 @@ function disegnaRiepilogoAnonimo() {
   const tessere = corsi.filter((c) => !c.e_jolly).map((c) => {
     const v = conteggi.find((x) => x.corso_id === c.id) || { n: 0, scaduti: 0, in_scadenza: 0 };
     const dett = c.validita_anni ? `${v.scaduti} scaduti · ${v.in_scadenza} in scadenza` : "nessuna scadenza";
-    return `<div class="tessera"><div class="nome">${esc(c.nome)}</div>
+    return `<button class="tessera" data-anonimo="${c.id}"><div class="nome">${esc(c.nome)}</div>
       <div class="numero">${v.n}<small style="font-size:.9rem;color:var(--grigio)"> / ${totale}</small></div>
-      <div class="dettaglio">${dett}</div></div>`;
+      <div class="dettaglio">${dett}</div></button>`;
   });
-  tessere.push(`<div class="tessera"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></div>`);
+  tessere.push(`<button class="tessera" data-anonimo="altro"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></button>`);
   $("#riepilogo").innerHTML = tessere.join("");
+}
+
+// Popup anonimo: solo le icone di chi ha acconsentito, gli altri sono solo contati
+function apriElencoAnonimo(chiave) {
+  const r = anonimo || {};
+  let titolo, n, icone;
+  if (chiave === "altro") { titolo = "Altri corsi"; n = r.altri_persone || 0; icone = r.altri_icone || []; }
+  else {
+    const v = (r.corsi || []).find((x) => String(x.corso_id) === String(chiave)) || { n: 0, icone: [] };
+    titolo = mappaCorsi[chiave]?.nome || ""; n = v.n; icone = v.icone || [];
+  }
+  const nascosti = n - icone.length;
+  $("#scheda-contenuto").innerHTML = `<h2>${esc(titolo)}</h2>
+    <p class="nota">${n} ${n === 1 ? "collega" : "colleghi"} in tutto.</p>
+    ${n === 0 ? `<p class="vuoto">Nessuno ha ancora inserito questo corso.</p>` : ""}
+    ${icone.length ? `<div class="icone-anonime">${icone.map((a) => `<span class="icona-anonima" title="${esc(nomeAvatar(a))}">${svgAvatar(a, 48)}</span>`).join("")}</div>` : ""}
+    ${nascosti > 0 ? `<p class="nota">${nascosti === 1 ? "1 collega preferisce" : nascosti + " colleghi preferiscono"} non mostrare la propria icona.</p>` : ""}
+    <p class="nota">Ognuno decide se mostrare la propria icona toccando il suo animale in alto. I nomi non sono mai visibili.</p>`;
+  mostra($("#popup-scheda"), true);
 }
 
 // Elenco delle persone che hanno un certo corso (tocco su un riquadro del riepilogo)
@@ -460,6 +489,7 @@ function apriScheda(uid) {
 }
 $("#scheda-panoramica-contenuto").addEventListener("click", (e) => {
   const b = e.target.closest("[data-persona]"); if (b) return apriScheda(b.dataset.persona);
+  const an = e.target.closest("[data-anonimo]"); if (an) return apriElencoAnonimo(an.dataset.anonimo);
   const t = e.target.closest("[data-tessera]"); if (t) return apriElencoCorso(t.dataset.tessera);
 });
 // Dall'elenco di un corso si passa alla scheda della persona
@@ -472,13 +502,25 @@ $("#popup-scheda").addEventListener("click", (e) => { if (e.target.id === "popup
 // =====================================================================
 // Scelta dell'avatar
 // =====================================================================
-function apriSceltaAvatar() {
-  $("#griglia-avatar").innerHTML = AVATAR.map((id) =>
-    `<button data-avatar="${id}" class="${id === io.avatar ? "scelto" : ""}">${svgAvatar(id, 56)}${esc(nomeAvatar(id))}</button>`).join("");
+async function apriSceltaAvatar() {
   $("#errore-avatar").textContent = "";
+  $("#mostra-avatar").checked = !!io.mostra_avatar;
+  let occupati = [];
+  try { occupati = await api.avatarOccupati(); } catch (x) { $("#errore-avatar").textContent = x.message; }
+  const presi = new Set(occupati);
+  $("#griglia-avatar").innerHTML = AVATAR.map((id) => {
+    const preso = presi.has(id) && id !== io.avatar;
+    return `<button data-avatar="${id}" class="${id === io.avatar ? "scelto" : preso ? "usato" : ""}">${svgAvatar(id, 56)}${esc(nomeAvatar(id))}${preso ? "<small>già usato da un collega</small>" : ""}</button>`;
+  }).join("");
   mostra($("#scelta-avatar"), true);
   $("#scelta-avatar").scrollIntoView({ behavior: "smooth" });
 }
+$("#mostra-avatar").addEventListener("change", async (e) => {
+  try { await api.impostaMostraAvatar(e.target.checked); io.mostra_avatar = e.target.checked;
+    $("#avviso-ok").textContent = e.target.checked ? "Il tuo animale ora è visibile ai colleghi." : "Il tuo animale non è più visibile ai colleghi.";
+    mostra($("#avviso-ok"), true); setTimeout(() => mostra($("#avviso-ok"), false), 4000); }
+  catch (x) { e.target.checked = !e.target.checked; $("#errore-avatar").textContent = x.message; }
+});
 
 $("#btn-avatar").addEventListener("click", () => {
   if (!io) return;
@@ -486,7 +528,7 @@ $("#btn-avatar").addEventListener("click", () => {
 });
 $("#btn-chiudi-avatar").addEventListener("click", () => mostra($("#scelta-avatar"), false));
 $("#griglia-avatar").addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-avatar]"); if (!b) return;
+  const b = e.target.closest("[data-avatar]"); if (!b || b.disabled) return;
   try {
     await api.impostaAvatar(b.dataset.avatar);
     io.avatar = b.dataset.avatar;

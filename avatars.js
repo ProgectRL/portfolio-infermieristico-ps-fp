@@ -190,14 +190,43 @@ const DISEGNI = {
     ${guance(62, 17)}` },
 };
 
-export const AVATAR = Object.keys(DISEGNI);
-export const nomeAvatar = (id) => DISEGNI[id]?.nome || "";
+const OCCHI = {"gatto-rosso": [52, 12], "gatto-nero": [52, 12], "gatto-grigio": [52, 12], "gatto-siamese": [52, 12], "gatto-bianco": [52, 12], "gatto-tricolore": [52, 12], "cane-beagle": [50, 11], "cane-dalmata": [50, 11], "cane-golden": [50, 11], "cane-carlino": [50, 11], "cane-husky": [50, 11], "orso": [51, 12], "orso-polare": [51, 12], "panda": [50, 12], "koala": [50, 12], "giraffa": [46, 11], "leone": [51, 10], "pantera": [52, 12], "tigre": [52, 12], "elefante": [46, 11], "volpe": [48, 11], "coniglio": [54, 11], "scimmia": [50, 9], "pinguino": [52, 10]};
 
+// ---------- Accessori: ogni animale esiste in 5 versioni (base + 4 accessori) ----------
+const ACCESSORI = {
+  occhiali: { nome: "con occhiali", disegna: ([y, d]) => `<g fill="none" stroke="#1d4e89" stroke-width="2.6">
+      <circle cx="${50 - d}" cy="${y}" r="8.5" fill="#ffffff" fill-opacity=".25"/><circle cx="${50 + d}" cy="${y}" r="8.5" fill="#ffffff" fill-opacity=".25"/>
+      <path d="M${50 - d + 8.5} ${y} q${d - 8.5} -4 ${2 * (d - 8.5)} 0"/></g>` },
+  fiocco: { nome: "con fiocco", disegna: () => `<g transform="translate(72 22) rotate(15)">
+      <path d="M0 0 L-13 -8 L-13 8 Z M0 0 L13 -8 L13 8 Z" fill="#e8436f" stroke="#b72c53" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle r="4" fill="#ff7096" stroke="#b72c53" stroke-width="1.2"/></g>` },
+  cuffietta: { nome: "con cuffietta da infermiere", disegna: () => `<g>
+      <path d="M31 22 q19 -12 38 0 l-3 10 q-16 -6 -32 0 z" fill="#ffffff" stroke="#b9c3cc" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M47.5 18 h5 v3 h3 v5 h-3 v3 h-5 v-3 h-3 v-5 h3 z" fill="#d93a3a"/></g>` },
+  stetoscopio: { nome: "con stetoscopio", disegna: () => `<g fill="none" stroke="#3a6ea5" stroke-width="3" stroke-linecap="round">
+      <path d="M30 100 q-4 -16 8 -20 q12 -2 12 10 q0 12 12 10 q12 -2 8 -18"/></g>
+      <circle cx="70" cy="80" r="5" fill="#c0c8d0" stroke="#5a6570" stroke-width="2"/>` },
+};
+
+const CATALOGO = {};
+for (const [base, d] of Object.entries(DISEGNI)) {
+  CATALOGO[base] = { nome: d.nome, sfondo: d.sfondo, svg: d.svg };
+  for (const [k, acc] of Object.entries(ACCESSORI)) {
+    CATALOGO[`${base}--${k}`] = { nome: `${d.nome} ${acc.nome}`, sfondo: d.sfondo,
+      svg: () => d.svg() + acc.disegna(OCCHI[base] || [51, 11]) };
+  }
+}
+
+export const AVATAR = Object.keys(CATALOGO);
+export const nomeAvatar = (id) => CATALOGO[id]?.nome || "";
+
+let contatore = 0;
 export function svgAvatar(id, dim = 40) {
-  const d = DISEGNI[id] || DISEGNI["gatto-rosso"];
+  const d = CATALOGO[id] || CATALOGO["gatto-rosso"];
+  const clip = `c${++contatore}`;
   return `<svg class="avatar" width="${dim}" height="${dim}" viewBox="0 0 100 100" role="img" aria-label="${d.nome}">
-    <clipPath id="c-${id}-${dim}"><circle cx="50" cy="50" r="50"/></clipPath>
-    <g clip-path="url(#c-${id}-${dim})"><rect width="100" height="100" fill="${d.sfondo}"/>${d.svg()}</g></svg>`;
+    <clipPath id="${clip}"><circle cx="50" cy="50" r="50"/></clipPath>
+    <g clip-path="url(#${clip})"><rect width="100" height="100" fill="${d.sfondo}"/>${d.svg()}</g></svg>`;
 }
 
 export const avatarCasuale = () => AVATAR[Math.floor(Math.random() * AVATAR.length)];
