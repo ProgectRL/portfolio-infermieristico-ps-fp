@@ -48,11 +48,28 @@ async function creaApiSupabase() {
     async tuttiProfili() { return ok(await sb.from("profili").select("*").order("cognome")); },
     async tuttiAttestati() { return ok(await sb.from("attestati").select("*")); },
     async riepilogoAnonimo() { return ok(await sb.rpc("riepilogo_anonimo")); },
+    async biblioteca() { return ok(await sb.from("biblioteca").select("*").order("categoria").order("titolo")); },
+    async aggiungiDocumento(v, file) {
+      if (v.tipo === "link") return ok(await sb.from("biblioteca").insert(v));
+      const sicuro = file.name.normalize("NFD").replace(/[^\w.-]+/g, "_").slice(-80);
+      const percorso = `${Date.now()}-${sicuro}`;
+      ok(await sb.storage.from("biblioteca").upload(percorso, file, { contentType: file.type || undefined }));
+      try { return ok(await sb.from("biblioteca").insert({ ...v, percorso, nome_file: file.name })); }
+      catch (x) { await sb.storage.from("biblioteca").remove([percorso]); throw x; }
+    },
+    async eliminaDocumento(v) {
+      ok(await sb.from("biblioteca").delete().eq("id", v.id));
+      if (v.percorso) await sb.storage.from("biblioteca").remove([v.percorso]);
+    },
+    async apriDocumento(v) {
+      if (v.tipo === "link") return v.url;
+      return ok(await sb.storage.from("biblioteca").createSignedUrl(v.percorso, 3600)).signedUrl;
+    },
   };
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v6";
+  const CHIAVE = "portfolio-demo-v7";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -90,7 +107,11 @@ function creaApiDemo() {
       { id: 6, utente_id: "r001", corso_id: 5, anno: anno - 2, ente: "SIEMS", data_scadenza: null },
       { id: 7, utente_id: "c001", corso_id: 3, anno: anno - 8, ente: "Università degli Studi", data_scadenza: null },
     ],
-    prossimoId: 8,
+    biblioteca: [
+      { id: 100, titolo: "Linee guida ERC (European Resuscitation Council)", categoria: "Linee guida", descrizione: "Sito ufficiale delle linee guida europee sulla rianimazione", tipo: "link", url: "https://www.erc.edu/" },
+      { id: 101, titolo: "Italian Resuscitation Council", categoria: "Linee guida", tipo: "link", url: "https://www.ircouncil.it/" },
+    ],
+    prossimoId: 200,
   });
   const carica = () => JSON.parse(localStorage.getItem(CHIAVE) || "null") || iniziale();
   let db = carica();
@@ -146,6 +167,24 @@ function creaApiDemo() {
       const chi = attivi.filter((p) => jolly.some((a) => a.utente_id === p.id));
       return { totale: attivi.length, corsi: corsiOut, altri: jolly.length, altri_persone: chi.length,
         altri_icone: chi.filter((p) => p.mostra_avatar).map((p) => p.avatar) };
+    },
+    async biblioteca() { return copia(db.biblioteca || []); },
+    async aggiungiDocumento(v, file) {
+      if (!responsabile()) throw new Error("Solo coordinatore e referenti possono aggiungere documenti.");
+      const voce = { ...v, id: db.prossimoId++, creato_il: new Date().toISOString() };
+      if (v.tipo === "file") {
+        if (file.size > 1.5e6) throw new Error("In modalità prova i file devono essere sotto 1,5 MB.");
+        voce.dati = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
+        voce.percorso = file.name; voce.nome_file = file.name;
+      }
+      (db.biblioteca ||= []).push(voce); salva();
+    },
+    async eliminaDocumento(v) { if (!responsabile()) throw new Error("Non autorizzato."); db.biblioteca = (db.biblioteca || []).filter((x) => x.id !== v.id); salva(); },
+    async apriDocumento(v) {
+      if (v.tipo === "link") return v.url;
+      const d = (db.biblioteca || []).find((x) => x.id === v.id);
+      const blob = await (await fetch(d.dati)).blob();
+      return URL.createObjectURL(blob);
     },
     reset() { localStorage.removeItem(CHIAVE); db = carica(); },
   };
@@ -240,7 +279,9 @@ function cambiaScheda(nome) {
   document.querySelectorAll(".schede button").forEach((b) => b.classList.toggle("attiva", b.dataset.scheda === nome));
   mostra($("#scheda-miei"), nome === "miei");
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
+  mostra($("#scheda-biblioteca"), nome === "biblioteca");
   if (nome === "panoramica") caricaPanoramica();
+  if (nome === "biblioteca") caricaBiblioteca();
 }
 
 // =====================================================================
@@ -652,3 +693,91 @@ mostra($("#btn-come-installare"), !installata());
 if (!installata() && !localStorage.getItem(CHIAVE_POPUP)) apriPopupInstalla();
 
 avvio();
+
+// =====================================================================
+// Biblioteca: documenti e link (gestiscono coordinatore e referenti)
+// =====================================================================
+let biblioteca = [];
+const ICONA_FILE = (n = "") => /\.pdf$/i.test(n) ? "📕" : /\.(png|jpe?g|webp)$/i.test(n) ? "🖼️" : /\.(pptx?)$/i.test(n) ? "📊" : /\.(xlsx?)$/i.test(n) ? "📗" : "📄";
+
+async function caricaBiblioteca() {
+  const resp = ["referente", "coordinatore"].includes(io.ruolo);
+  mostra($("#card-aggiungi-doc"), resp);
+  try { biblioteca = await api.biblioteca(); }
+  catch (x) { $("#lista-biblioteca").innerHTML = `<p class="errore">${esc(x.message)}</p>`; return; }
+  const categorie = [...new Set(biblioteca.map((v) => v.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  $("#elenco-categorie").innerHTML = categorie.map((c) => `<option value="${esc(c)}">`).join("");
+  disegnaBiblioteca();
+}
+
+function disegnaBiblioteca() {
+  const resp = ["referente", "coordinatore"].includes(io.ruolo);
+  const q = $("#cerca-biblioteca").value.trim().toLowerCase();
+  const voci = biblioteca.filter((v) => !q || [v.titolo, v.categoria, v.descrizione, v.nome_file].join(" ").toLowerCase().includes(q));
+  if (!voci.length) {
+    $("#lista-biblioteca").innerHTML = `<p class="vuoto">${biblioteca.length ? "Nessun risultato." : "La biblioteca è ancora vuota."}</p>`;
+    return;
+  }
+  const gruppi = {};
+  voci.forEach((v) => (gruppi[v.categoria || "Generale"] ||= []).push(v));
+  $("#lista-biblioteca").innerHTML = Object.keys(gruppi).sort((a, b) => a.localeCompare(b)).map((g) => `
+    <h3 class="categoria-biblioteca">${esc(g)}</h3>
+    <ul class="voci-biblioteca">${gruppi[g].sort((a, b) => a.titolo.localeCompare(b.titolo)).map((v) => `
+      <li>
+        <span class="icona-doc">${v.tipo === "link" ? "🔗" : ICONA_FILE(v.nome_file)}</span>
+        <div class="testo-doc"><strong>${esc(v.titolo)}</strong>
+          ${v.descrizione ? `<div class="nota">${esc(v.descrizione)}</div>` : ""}
+          <div class="nota">${v.tipo === "link" ? esc(new URL(v.url).hostname) : esc(v.nome_file || "")}</div></div>
+        <div class="azioni-doc">
+          <button class="piccolo" data-apri-doc="${v.id}">Apri</button>
+          ${resp ? `<button class="piccolo pericolo" data-elimina-doc="${v.id}">Elimina</button>` : ""}
+        </div>
+      </li>`).join("")}</ul>`).join("");
+}
+
+$("#cerca-biblioteca").addEventListener("input", disegnaBiblioteca);
+document.querySelectorAll('#form-biblioteca [name=tipo]').forEach((r) => r.addEventListener("change", () => {
+  const link = $("#form-biblioteca").tipo.value === "link";
+  mostra($("#campo-link"), link); mostra($("#campo-file"), !link);
+}));
+
+$("#form-biblioteca").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, err = $("#errore-biblioteca"); err.textContent = "";
+  const v = { titolo: f.titolo.value.trim(), categoria: f.categoria.value.trim() || "Generale",
+              descrizione: f.descrizione.value.trim() || null, tipo: f.tipo.value };
+  let file = null;
+  if (v.tipo === "link") {
+    v.url = f.url.value.trim();
+    if (!/^https?:\/\//i.test(v.url)) { err.textContent = "Inserisci un indirizzo che inizi con https://"; return; }
+  } else {
+    file = f.file.files[0];
+    if (!file) { err.textContent = "Scegli il file da caricare."; return; }
+    if (file.size > 25 * 1024 * 1024) { err.textContent = "Il file supera i 25 MB."; return; }
+  }
+  const btn = $("#btn-salva-doc"); btn.disabled = true; btn.textContent = "Caricamento...";
+  try {
+    await api.aggiungiDocumento(v, file);
+    f.reset(); mostra($("#campo-link"), false); mostra($("#campo-file"), true);
+    await caricaBiblioteca();
+  } catch (x) { err.textContent = x.message; }
+  finally { btn.disabled = false; btn.textContent = "Aggiungi"; }
+});
+
+$("#lista-biblioteca").addEventListener("click", async (e) => {
+  const apri = e.target.closest("[data-apri-doc]"), eli = e.target.closest("[data-elimina-doc]");
+  if (apri) {
+    const v = biblioteca.find((x) => x.id === Number(apri.dataset.apriDoc));
+    // La finestra si apre subito (i telefoni bloccano quelle aperte dopo un'attesa)
+    const w = v.tipo === "link" ? null : window.open("", "_blank");
+    try {
+      const url = await api.apriDocumento(v);
+      if (w) w.location.href = url; else window.open(url, "_blank", "noopener");
+    } catch (x) { if (w) w.close(); $("#errore-biblioteca").textContent = x.message; }
+  }
+  if (eli) {
+    if (eli.dataset.conferma !== "1") { eli.dataset.conferma = "1"; eli.textContent = "Confermi?"; return; }
+    const v = biblioteca.find((x) => x.id === Number(eli.dataset.eliminaDoc));
+    try { await api.eliminaDocumento(v); await caricaBiblioteca(); } catch (x) { $("#errore-biblioteca").textContent = x.message; }
+  }
+});

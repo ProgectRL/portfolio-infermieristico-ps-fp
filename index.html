@@ -81,6 +81,7 @@
       <nav class="schede">
         <button data-scheda="miei" class="attiva">I miei corsi</button>
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
+        <button data-scheda="biblioteca">Biblioteca</button>
       </nav>
 
       <div id="scheda-miei">
@@ -152,6 +153,46 @@
             <input id="f-anno" type="number" placeholder="Anno" min="1970" max="2100">
           </div>
           <div id="lista-tutti" class="scorri"></div>
+        </div>
+      </div>
+
+      <div id="scheda-biblioteca" hidden>
+        <div class="card" id="card-aggiungi-doc" hidden>
+          <h2>Aggiungi alla biblioteca</h2>
+          <p class="nota">Carica solo materiale di libera consultazione (senza vincoli di copyright) o il link alla fonte ufficiale.</p>
+          <form id="form-biblioteca" class="griglia">
+            <label>Titolo
+              <input name="titolo" maxlength="200" required placeholder="es. Algoritmo ALS adulto">
+            </label>
+            <label>Categoria
+              <input name="categoria" maxlength="80" list="elenco-categorie" placeholder="es. Linee guida, Procedure, Algoritmi">
+              <datalist id="elenco-categorie"></datalist>
+            </label>
+            <label class="intera">Descrizione <span class="facoltativo">(facoltativa)</span>
+              <input name="descrizione" maxlength="300">
+            </label>
+            <div class="intera scelta-tipo">
+              <label><input type="radio" name="tipo" value="file" checked> Documento da caricare</label>
+              <label><input type="radio" name="tipo" value="link"> Link a una pagina web</label>
+            </div>
+            <label class="intera" id="campo-file">File (PDF, immagini, Word, PowerPoint; massimo 25 MB)
+              <input name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt">
+            </label>
+            <label class="intera" id="campo-link" hidden>Indirizzo
+              <input name="url" type="url" placeholder="https://...">
+            </label>
+            <div class="azioni intera">
+              <button type="submit" id="btn-salva-doc">Aggiungi</button>
+              <span class="errore" id="errore-biblioteca"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Biblioteca</h2>
+          <p class="nota">Documenti e link utili da consultare. I file si aprono in una nuova finestra.</p>
+          <input id="cerca-biblioteca" type="search" placeholder="Cerca per titolo, categoria o descrizione">
+          <div id="lista-biblioteca"></div>
         </div>
       </div>
     </section>

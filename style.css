@@ -186,3 +186,18 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 .griglia-avatar button small { display: block; font-size: .7rem; color: var(--grigio); }
 .consenso { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; font-weight: 600; }
 .consenso input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+/* Biblioteca */
+#cerca-biblioteca { width: 100%; margin-bottom: 12px; }
+.categoria-biblioteca { margin: 16px 0 6px; font-size: 1rem; color: var(--blu); }
+.voci-biblioteca { list-style: none; margin: 0; padding: 0; }
+.voci-biblioteca li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--bordo); }
+.icona-doc { font-size: 1.5rem; line-height: 1; }
+.testo-doc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.testo-doc .nota { margin: 2px 0 0; }
+.azioni-doc { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.scelta-tipo { display: flex; gap: 18px; flex-wrap: wrap; margin: 4px 0 10px; }
+.scelta-tipo label { display: flex; gap: 6px; align-items: center; font-weight: 400; }
+.schede { flex-wrap: wrap; }
+.scelta-tipo label { flex-direction: row; margin: 0; }
+.scelta-tipo input { width: auto; margin: 0; }

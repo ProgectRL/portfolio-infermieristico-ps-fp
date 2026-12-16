@@ -306,6 +306,51 @@ $$;
 revoke execute on function public.riepilogo_anonimo() from public, anon;
 grant execute on function public.riepilogo_anonimo() to authenticated;
 
+-- ---------- Biblioteca (documenti e link da consultare) ----------
+-- Leggono tutti gli utenti attivi; aggiungono ed eliminano coordinatore e referenti.
+create table if not exists public.biblioteca (
+  id           bigserial primary key,
+  titolo       text not null check (length(trim(titolo)) > 0),
+  categoria    text not null default 'Generale',
+  descrizione  text,
+  tipo         text not null check (tipo in ('file', 'link')),
+  url          text check (url is null or url ~* '^https?://'),
+  percorso     text,             -- percorso del file nello spazio "biblioteca"
+  nome_file    text,
+  creato_da    uuid references public.profili(id) on delete set null default auth.uid(),
+  creato_il    timestamptz not null default now(),
+  check ((tipo = 'link' and url is not null) or (tipo = 'file' and percorso is not null))
+);
+alter table public.biblioteca enable row level security;
+drop policy if exists biblioteca_lettura on public.biblioteca;
+create policy biblioteca_lettura on public.biblioteca for select to authenticated
+  using (public.mio_ruolo() is not null);
+drop policy if exists biblioteca_gestione on public.biblioteca;
+create policy biblioteca_gestione on public.biblioteca for all to authenticated
+  using (public.e_responsabile()) with check (public.e_responsabile());
+revoke all on public.biblioteca from anon;
+grant select, insert, update, delete on public.biblioteca to authenticated;
+grant usage on sequence public.biblioteca_id_seq to authenticated;
+
+-- Spazio file privato (massimo 25 MB per file); i file si aprono con link temporanei
+do $$ begin
+  if to_regclass('storage.buckets') is not null then
+    insert into storage.buckets (id, name, public, file_size_limit)
+    values ('biblioteca', 'biblioteca', false, 26214400)
+    on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
+
+    execute 'drop policy if exists biblioteca_file_lettura on storage.objects';
+    execute $p$create policy biblioteca_file_lettura on storage.objects for select to authenticated
+      using (bucket_id = 'biblioteca' and public.mio_ruolo() is not null)$p$;
+    execute 'drop policy if exists biblioteca_file_carica on storage.objects';
+    execute $p$create policy biblioteca_file_carica on storage.objects for insert to authenticated
+      with check (bucket_id = 'biblioteca' and public.e_responsabile())$p$;
+    execute 'drop policy if exists biblioteca_file_elimina on storage.objects';
+    execute $p$create policy biblioteca_file_elimina on storage.objects for delete to authenticated
+      using (bucket_id = 'biblioteca' and public.e_responsabile())$p$;
+  end if;
+end $$;
+
 -- ---------- Importazione personale dallo SQL Editor ----------
 -- Crea un account (email fittizia codice@portfolio.local) e il relativo profilo.
 -- Utilizzabile solo dall'amministratore nello SQL Editor, non dall'app.
