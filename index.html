@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio infermieristico</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩺</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="barra" hidden>
+    <div class="titolo">Portfolio infermieristico <span id="struttura"></span></div>
+    <div class="utente">
+      <span id="utente-nome"></span>
+      <span id="utente-ruolo" class="badge"></span>
+      <button id="btn-esci" class="secondario">Esci</button>
+    </div>
+  </header>
+
+  <div id="avviso-demo" class="avviso" hidden>
+    Modalità demo: i dati sono di prova e restano solo in questo browser.
+    Accessi: <b>I001</b> (infermiere), <b>R001</b> (referente), <b>C001</b> (coordinatore), password <b>demo</b>.
+    <button id="btn-reset-demo" class="link">Azzera dati demo</button>
+  </div>
+
+  <main id="app">
+    <!-- Login -->
+    <section id="vista-login" class="card stretta" hidden>
+      <h1>Accedi</h1>
+      <form id="form-login">
+        <label>Matricola <input name="matricola" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Entra</button>
+        <p class="errore" id="errore-login"></p>
+      </form>
+    </section>
+
+    <!-- Cambio password -->
+    <section id="vista-password" class="card stretta" hidden>
+      <h1>Scegli la tua password</h1>
+      <p>È il tuo primo accesso: sostituisci la password iniziale con una personale.</p>
+      <form id="form-password">
+        <label>Nuova password <input name="p1" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Ripeti password <input name="p2" type="password" minlength="8" autocomplete="new-password" required></label>
+        <p class="nota">Almeno 8 caratteri.</p>
+        <button type="submit">Salva password</button>
+        <p class="errore" id="errore-password"></p>
+      </form>
+    </section>
+
+    <!-- Area principale -->
+    <section id="vista-principale" hidden>
+      <nav class="schede">
+        <button data-scheda="miei" class="attiva">I miei corsi</button>
+        <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
+      </nav>
+
+      <div id="scheda-miei">
+        <div class="card">
+          <h2 id="titolo-form">Aggiungi un corso o attestato</h2>
+          <form id="form-attestato" class="griglia">
+            <input type="hidden" name="id">
+            <label>Corso
+              <select name="corso_id" required></select>
+            </label>
+            <label id="campo-altro" hidden>Nome del corso
+              <input name="descrizione_altro" maxlength="150" placeholder="es. PHTC, PBLSD, Triage...">
+            </label>
+            <label>Anno di frequenza / conseguimento
+              <input name="anno" type="number" min="1970" max="2100" required>
+            </label>
+            <label>Ente / sede <span class="facoltativo">(facoltativo)</span>
+              <input name="ente" maxlength="150" placeholder="es. IRC, Università di...">
+            </label>
+            <label>Scadenza <span class="facoltativo">(facoltativa)</span>
+              <input name="data_scadenza" type="date">
+            </label>
+            <label class="intera">Note <span class="facoltativo">(facoltative)</span>
+              <input name="note" maxlength="300">
+            </label>
+            <div class="azioni intera">
+              <button type="submit" id="btn-salva">Aggiungi</button>
+              <button type="button" id="btn-annulla" class="secondario" hidden>Annulla modifica</button>
+              <span class="errore" id="errore-attestato"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Il mio portfolio</h2>
+          <div id="lista-miei"></div>
+        </div>
+      </div>
+
+      <div id="scheda-panoramica-contenuto" hidden>
+        <div class="card">
+          <h2>Riepilogo</h2>
+          <div id="riepilogo" class="riepilogo"></div>
+        </div>
+        <div class="card">
+          <div class="intestazione">
+            <h2>Quadro per persona</h2>
+          </div>
+          <p class="nota">Per ogni persona l'anno più recente di ciascun corso. Rosso = scaduto, giallo = in scadenza.</p>
+          <div id="matrice" class="scorri"></div>
+        </div>
+        <div class="card">
+          <div class="intestazione">
+            <h2>Tutti gli attestati</h2>
+            <button id="btn-export">Esporta CSV (Excel)</button>
+          </div>
+          <div class="filtri">
+            <input id="f-testo" placeholder="Cerca cognome, nome o matricola">
+            <select id="f-corso"><option value="">Tutti i corsi</option></select>
+            <select id="f-stato">
+              <option value="">Qualsiasi stato</option>
+              <option value="valido">Valido</option>
+              <option value="in-scadenza">In scadenza</option>
+              <option value="scaduto">Scaduto</option>
+              <option value="nessuna">Senza scadenza</option>
+            </select>
+            <input id="f-anno" type="number" placeholder="Anno" min="1970" max="2100">
+          </div>
+          <div id="lista-tutti" class="scorri"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Ognuno vede solo i propri dati; referenti e coordinatore vedono il quadro del reparto.</footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+# Portfolio infermieristico PS FP
+
+App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emergenza-urgenza** (anche quelli fatti fuori dall'azienda).
+
+- **Infermiere**: vede e gestisce solo i propri corsi (aggiunge, modifica, elimina).
+- **Referente** e **Coordinatore**: oltre ai propri, vedono il quadro di tutto il reparto, con filtri, avvisi di scadenza ed esportazione in CSV per Excel.
+- Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, **Altro** (nome libero).
+- Per ogni attestato: anno, ente (facoltativo), scadenza (facoltativa, proposta in automatico per ALS e ILS: 2 anni), note.
+- Primo accesso con matricola e password iniziale, con **cambio password obbligatorio**.
+
+L'interfaccia è pubblicata su **GitHub Pages**; i dati stanno su **Supabase** (database con permessi applicati lato server, server in Europa).
+
+## Provarla subito (modalità demo)
+
+Finché `config.js` è vuoto l'app gira in modalità demo, con dati di prova salvati solo nel browser.
+Accessi di prova: `I001` (infermiere), `R001` (referente), `C001` (coordinatore), password `demo`.
+
+---
+
+## Guida passo passo
+
+### 1. Creare il progetto Supabase (5 minuti)
+
+1. Vai su <https://supabase.com>, clicca **Start your project** e registrati (va bene anche con l'account GitHub).
+2. **New project**:
+   - Name: `portfolio-infermieristico`
+   - Database password: generane una e salvala in un posto sicuro
+   - **Region: Central EU (Frankfurt)** ← importante per il GDPR
+   - Piano: Free
+3. Attendi un paio di minuti che il progetto sia pronto.
+
+### 2. Creare il database
+
+1. Nel menu a sinistra apri **SQL Editor** → **New query**.
+2. Copia tutto il contenuto di [`supabase/01_schema.sql`](supabase/01_schema.sql), incollalo e premi **Run**.
+3. Deve comparire "Success. No rows returned".
+
+### 3. Chiudere le registrazioni libere
+
+Gli account li crei solo tu con l'importazione, nessuno deve potersi registrare da solo.
+
+1. **Authentication** → **Sign In / Providers** (o **Providers**) → **Email**:
+   - disattiva **Allow new users to sign up**
+   - disattiva **Confirm email** (le email sono fittizie, si accede con la matricola)
+2. Salva.
+
+### 4. Collegare l'app al database
+
+1. **Project Settings** → **API** (o **Data API** / **API Keys**).
+2. Copia **Project URL** e la chiave **anon public** (detta anche *publishable*).
+3. Apri il file `config.js` del repository e incollale:
+
+```js
+SUPABASE_URL: "https://xxxxxxxx.supabase.co",
+SUPABASE_ANON_KEY: "eyJhbGciOi...",
+```
+
+La chiave *anon* può stare su GitHub: da sola non permette di leggere nulla, i permessi li decide il database.
+**Non mettere mai su GitHub la chiave `service_role` (o *secret*)**: quella serve solo al punto 5, sul tuo PC.
+
+### 5. Importare l'elenco del personale
+
+1. Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonne, come in [`import/elenco_esempio.csv`](import/elenco_esempio.csv):
+
+   | matricola | cognome | nome | ruolo | password |
+   |---|---|---|---|---|
+   | 12345 | Rossi | Giulia | infermiere | PasswordIniziale1 |
+
+   - `ruolo`: `infermiere`, `referente` oppure `coordinatore` (vuoto = infermiere)
+   - `password`: la password iniziale, almeno 6 caratteri. Al primo accesso ognuno la cambia.
+   - **Tieni questo file sul tuo PC**, non caricarlo su GitHub.
+2. Da **Project Settings → API** copia la chiave **service_role** (o *secret*).
+3. Apri il Prompt dei comandi (Windows) nella cartella `import` e lancia:
+
+```bat
+set SUPABASE_URL=https://xxxxxxxx.supabase.co
+set SUPABASE_SERVICE_KEY=la-chiave-service-role
+python importa_utenti.py C:\percorso\elenco.csv
+```
+
+Su Mac/Linux usa `export` al posto di `set`.
+Lo script crea un account per riga e salta le matricole già presenti, quindi puoi rilanciarlo quando arrivano nuovi colleghi.
+
+### 6. Pubblicare su GitHub Pages
+
+1. Nel repository: **Settings** → **Pages**.
+2. *Source*: **Deploy from a branch**, branch `main`, cartella `/ (root)` → **Save**.
+3. Dopo un minuto l'app è online su `https://<tuo-utente>.github.io/portfoglio-infermieristico-ps-fp/`.
+
+> Con un account GitHub gratuito, GitHub Pages funziona solo se il repository è **pubblico**.
+> Non è un problema: nel repository c'è solo il codice dell'app, nessun dato personale.
+> Per renderlo pubblico: **Settings** → in fondo **Change repository visibility** → Public.
+
+### 7. Prova finale
+
+1. Entra con una matricola di prova: deve chiederti di cambiare password.
+2. Entra come infermiere: devi vedere solo i tuoi corsi e nessuna scheda "Panoramica".
+3. Entra come coordinatore: devi vedere la scheda "Panoramica reparto" con tutti.
+
+---
+
+## Gestione ordinaria
+
+Comandi pronti in [`supabase/02_comandi_utili.sql`](supabase/02_comandi_utili.sql) (da lanciare nello SQL Editor):
+cambiare ruolo a una persona, disattivare chi lascia il reparto, aggiungere un corso al catalogo.
+
+**Password dimenticata**: in Supabase → **Authentication** → **Users**, cerca `matricola@portfolio.local`, menu `…` → imposta una nuova password e comunicala alla persona.
+
+## Privacy
+
+- I dati sono in un database UE; ogni infermiere vede solo i propri, i permessi sono applicati dal database (Row Level Security) e non dalla pagina.
+- Referenti e coordinatore vedono i dati di tutti in sola lettura.
+- Prima di usarla con dati reali, condividila con il **referente privacy / DPO** aziendale: serve un'informativa al personale e va valutato se l'uso di Supabase richiede un accordo sul trattamento dei dati (DPA, disponibile da Supabase).
+
+## Struttura
+
+```
+index.html, style.css, app.js   interfaccia (nessuna installazione richiesta)
+config.js                       indirizzo e chiave pubblica di Supabase
+supabase/01_schema.sql          tabelle, catalogo corsi, permessi
+supabase/02_comandi_utili.sql   comandi di gestione
+import/importa_utenti.py        importazione personale da CSV (solo Python standard)
+import/elenco_esempio.csv       esempio di file da importare
+```

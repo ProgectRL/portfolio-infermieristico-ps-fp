@@ -1,0 +1,103 @@
+:root {
+  --blu: #1f4e79;
+  --blu-chiaro: #e8f0f8;
+  --grigio: #6b7280;
+  --bordo: #d9dee5;
+  --rosso: #b42318;
+  --rosso-bg: #fde8e7;
+  --giallo: #8a5a00;
+  --giallo-bg: #fff4d6;
+  --verde: #1d6b3a;
+  --verde-bg: #e3f4e8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f9;
+  color: #1f2937;
+  font-size: 16px;
+}
+header {
+  background: var(--blu);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+header .titolo { font-weight: 600; font-size: 1.1rem; }
+header .utente { display: flex; gap: 10px; align-items: center; }
+header .badge { background: rgba(255,255,255,.2); color: #fff; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+footer { text-align: center; color: var(--grigio); font-size: .85rem; padding: 20px; }
+.card {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card.stretta { max-width: 420px; margin: 40px auto; }
+h1 { font-size: 1.4rem; margin-top: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; font-weight: 500; margin-bottom: 10px; }
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--bordo);
+  border-radius: 6px;
+  background: #fff;
+}
+button {
+  font: inherit;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--blu);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+button.secondario { background: #fff; color: var(--blu); border: 1px solid var(--blu); }
+header button.secondario { background: transparent; color: #fff; border-color: #fff; }
+button.link { background: none; color: inherit; text-decoration: underline; padding: 0 4px; }
+button.piccolo { padding: 4px 10px; font-size: .85rem; }
+button.pericolo { background: #fff; color: var(--rosso); border: 1px solid var(--rosso); }
+.errore { color: var(--rosso); min-height: 1em; margin: 6px 0 0; }
+.nota { color: var(--grigio); font-size: .85rem; margin: 0 0 10px; }
+.facoltativo { color: var(--grigio); font-weight: 400; }
+.griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.griglia .intera { grid-column: 1 / -1; }
+.azioni { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.avviso { background: var(--giallo-bg); color: var(--giallo); padding: 8px 20px; font-size: .9rem; text-align: center; }
+.schede { display: flex; gap: 6px; margin-bottom: 12px; }
+.schede button { background: #fff; color: var(--blu); border: 1px solid var(--bordo); }
+.schede button.attiva { background: var(--blu); color: #fff; border-color: var(--blu); }
+.intestazione { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.intestazione h2 { margin: 0; }
+.filtri { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filtri input, .filtri select { flex: 1 1 160px; }
+.scorri { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bordo); vertical-align: top; }
+th { background: var(--blu-chiaro); font-weight: 600; white-space: nowrap; }
+td.centro, th.centro { text-align: center; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.stato-valido { background: var(--verde-bg); color: var(--verde); }
+.stato-in-scadenza { background: var(--giallo-bg); color: var(--giallo); }
+.stato-scaduto { background: var(--rosso-bg); color: var(--rosso); }
+.stato-nessuna { background: #eef0f3; color: var(--grigio); }
+.vuoto { color: var(--grigio); font-style: italic; }
+.riepilogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.tessera { border: 1px solid var(--bordo); border-radius: 8px; padding: 10px 12px; }
+.tessera .nome { font-size: .85rem; color: var(--grigio); }
+.tessera .numero { font-size: 1.6rem; font-weight: 700; color: var(--blu); }
+.tessera .dettaglio { font-size: .8rem; color: var(--grigio); }
+@media (max-width: 600px) {
+  main { padding: 8px; }
+  .card { padding: 14px; }
+}

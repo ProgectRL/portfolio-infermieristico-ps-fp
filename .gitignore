@@ -1,0 +1,5 @@
+# Non pubblicare mai elenchi reali del personale
+*.csv
+!import/elenco_esempio.csv
+.env
+__pycache__/

@@ -1,0 +1,392 @@
+// Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
+const CFG = window.APP_CONFIG || {};
+const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
+const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
+
+// =====================================================================
+// Accesso ai dati: due implementazioni con la stessa interfaccia
+// =====================================================================
+
+async function creaApiSupabase() {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const sb = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const ok = ({ data, error }) => { if (error) throw new Error(traduciErrore(error.message)); return data; };
+  const email = (m) => `${m.trim().toLowerCase()}@${CFG.DOMINIO_EMAIL || "portfolio.local"}`;
+
+  async function profilo() {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return null;
+    return ok(await sb.from("profili").select("*").eq("id", user.id).single());
+  }
+  return {
+    profilo,
+    async accedi(matricola, password) {
+      ok(await sb.auth.signInWithPassword({ email: email(matricola), password }));
+      const p = await profilo();
+      if (!p.attivo) { await sb.auth.signOut(); throw new Error("Utente disattivato. Rivolgiti al coordinatore."); }
+      return p;
+    },
+    async esci() { await sb.auth.signOut(); },
+    async cambiaPassword(pw) {
+      ok(await sb.auth.updateUser({ password: pw }));
+      ok(await sb.rpc("password_cambiata"));
+    },
+    async corsi() { return ok(await sb.from("corsi").select("*").order("ordine")); },
+    async mieiAttestati(uid) {
+      return ok(await sb.from("attestati").select("*").eq("utente_id", uid).order("anno", { ascending: false }));
+    },
+    async salvaAttestato(a) {
+      const { id, ...campi } = a;
+      if (id) return ok(await sb.from("attestati").update(campi).eq("id", id));
+      return ok(await sb.from("attestati").insert(campi));
+    },
+    async eliminaAttestato(id) { return ok(await sb.from("attestati").delete().eq("id", id)); },
+    async tuttiProfili() { return ok(await sb.from("profili").select("*").order("cognome")); },
+    async tuttiAttestati() { return ok(await sb.from("attestati").select("*")); },
+  };
+}
+
+function creaApiDemo() {
+  const CHIAVE = "portfolio-demo-v1";
+  const anno = new Date().getFullYear();
+  const iniziale = () => ({
+    sessione: null,
+    profili: [
+      { id: "c001", matricola: "C001", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
+      { id: "r001", matricola: "R001", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
+      { id: "i001", matricola: "I001", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: true },
+      { id: "i002", matricola: "I002", cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "i003", matricola: "I003", cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+    ],
+    password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo" },
+    corsi: [
+      { id: 1, nome: "ALS", validita_anni: 2, ordine: 10, e_jolly: false },
+      { id: 2, nome: "ILS", validita_anni: 2, ordine: 20, e_jolly: false },
+      { id: 3, nome: "Master coordinamento", validita_anni: null, ordine: 30, e_jolly: false },
+      { id: 4, nome: "Master Area Critica", validita_anni: null, ordine: 40, e_jolly: false },
+      { id: 5, nome: "Corso perfezionamento ecografico", validita_anni: null, ordine: 50, e_jolly: false },
+      { id: 6, nome: "Altro", validita_anni: null, ordine: 999, e_jolly: true },
+    ],
+    attestati: [
+      { id: 1, utente_id: "i001", corso_id: 1, anno: anno - 1, ente: "IRC", data_scadenza: `${anno + 1}-03-15` },
+      { id: 2, utente_id: "i001", corso_id: 6, descrizione_altro: "PHTC", anno: anno - 3, ente: "IRC", data_scadenza: null },
+      { id: 3, utente_id: "i002", corso_id: 2, anno: anno - 3, ente: "IRC", data_scadenza: `${anno - 1}-10-01` },
+      { id: 4, utente_id: "i002", corso_id: 4, anno: anno - 5, ente: "Università degli Studi", data_scadenza: null },
+      { id: 5, utente_id: "i003", corso_id: 1, anno: anno - 2, ente: "IRC", data_scadenza: dataTra(45) },
+      { id: 6, utente_id: "r001", corso_id: 5, anno: anno - 2, ente: "SIEMS", data_scadenza: null },
+      { id: 7, utente_id: "c001", corso_id: 3, anno: anno - 8, ente: "Università degli Studi", data_scadenza: null },
+    ],
+    prossimoId: 8,
+  });
+  const carica = () => JSON.parse(localStorage.getItem(CHIAVE) || "null") || iniziale();
+  let db = carica();
+  const salva = () => localStorage.setItem(CHIAVE, JSON.stringify(db));
+  const io = () => db.profili.find((p) => p.id === db.sessione) || null;
+  const copia = (x) => JSON.parse(JSON.stringify(x));
+  const responsabile = () => ["referente", "coordinatore"].includes(io()?.ruolo);
+  return {
+    async profilo() { return copia(io()); },
+    async accedi(matricola, password) {
+      const m = matricola.trim().toUpperCase();
+      if (db.password[m] !== password) throw new Error("Matricola o password errata.");
+      db.sessione = db.profili.find((p) => p.matricola === m).id; salva();
+      return copia(io());
+    },
+    async esci() { db.sessione = null; salva(); },
+    async cambiaPassword(pw) { const p = io(); db.password[p.matricola] = pw; p.deve_cambiare_password = false; salva(); },
+    async corsi() { return copia(db.corsi); },
+    async mieiAttestati(uid) { return copia(db.attestati.filter((a) => a.utente_id === uid)); },
+    async salvaAttestato(a) {
+      const c = db.corsi.find((x) => x.id === a.corso_id);
+      if (c?.e_jolly && !a.descrizione_altro) throw new Error('Per la voce "Altro" indica il nome del corso');
+      if (a.id) {
+        const i = db.attestati.findIndex((x) => x.id === a.id && x.utente_id === io().id);
+        if (i < 0) throw new Error("Operazione non consentita.");
+        db.attestati[i] = { ...db.attestati[i], ...a };
+      } else {
+        db.attestati.push({ ...a, id: db.prossimoId++, utente_id: io().id });
+      }
+      salva();
+    },
+    async eliminaAttestato(id) { db.attestati = db.attestati.filter((x) => !(x.id === id && x.utente_id === io().id)); salva(); },
+    async tuttiProfili() { if (!responsabile()) throw new Error("Non autorizzato."); return copia(db.profili); },
+    async tuttiAttestati() { if (!responsabile()) throw new Error("Non autorizzato."); return copia(db.attestati); },
+    reset() { localStorage.removeItem(CHIAVE); db = carica(); },
+  };
+}
+
+function traduciErrore(msg) {
+  if (/Invalid login credentials/i.test(msg)) return "Matricola o password errata.";
+  if (/should be at least/i.test(msg)) return "La password è troppo corta.";
+  if (/same.*password|different from the old/i.test(msg)) return "La nuova password deve essere diversa da quella iniziale.";
+  if (/row-level security/i.test(msg)) return "Operazione non consentita.";
+  return msg;
+}
+
+// =====================================================================
+// Utilità
+// =====================================================================
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function dataTra(giorni) { const d = new Date(); d.setDate(d.getDate() + giorni); return d.toISOString().slice(0, 10); }
+const fmtData = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza" };
+const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
+
+function stato(a) {
+  if (!a.data_scadenza) return "nessuna";
+  const oggi = new Date().toISOString().slice(0, 10);
+  if (a.data_scadenza < oggi) return "scaduto";
+  if (a.data_scadenza <= dataTra(PREAVVISO)) return "in-scadenza";
+  return "valido";
+}
+const badge = (s) => `<span class="badge stato-${s}">${ETICHETTE_STATO[s]}</span>`;
+const mostra = (el, si) => { el.hidden = !si; };
+
+// =====================================================================
+// Stato dell'app
+// =====================================================================
+let api, io, corsi = [], mappaCorsi = {}, miei = [], tutti = [], persone = [];
+const nomeCorso = (a) => {
+  const c = mappaCorsi[a.corso_id];
+  return c?.e_jolly ? `Altro: ${a.descrizione_altro || ""}` : c?.nome || "?";
+};
+
+async function avvio() {
+  mostra($("#avviso-demo"), DEMO);
+  $("#struttura").textContent = CFG.NOME_STRUTTURA ? `· ${CFG.NOME_STRUTTURA}` : "";
+  try {
+    api = DEMO ? creaApiDemo() : await creaApiSupabase();
+    io = await api.profilo();
+  } catch (e) {
+    io = null;
+    $("#errore-login").textContent = e.message;
+  }
+  instrada();
+}
+
+async function instrada() {
+  ["#vista-login", "#vista-password", "#vista-principale"].forEach((s) => mostra($(s), false));
+  mostra($("#barra"), !!io);
+  if (!io) return mostra($("#vista-login"), true);
+  $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
+  $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
+  if (io.deve_cambiare_password) return mostra($("#vista-password"), true);
+
+  corsi = await api.corsi();
+  mappaCorsi = Object.fromEntries(corsi.map((c) => [c.id, c]));
+  $("#form-attestato [name=corso_id]").innerHTML =
+    `<option value="">Seleziona...</option>` + corsi.map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join("");
+  $("#f-corso").innerHTML = `<option value="">Tutti i corsi</option>` +
+    corsi.filter((c) => !c.e_jolly).map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join("") +
+    `<option value="altro">Altro</option>`;
+  const resp = ["referente", "coordinatore"].includes(io.ruolo);
+  mostra($("#scheda-panoramica"), resp);
+  mostra($("#vista-principale"), true);
+  cambiaScheda("miei");
+  await caricaMiei();
+}
+
+function cambiaScheda(nome) {
+  document.querySelectorAll(".schede button").forEach((b) => b.classList.toggle("attiva", b.dataset.scheda === nome));
+  mostra($("#scheda-miei"), nome === "miei");
+  mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
+  if (nome === "panoramica") caricaPanoramica();
+}
+
+// =====================================================================
+// I miei corsi
+// =====================================================================
+async function caricaMiei() {
+  miei = await api.mieiAttestati(io.id);
+  miei.sort((a, b) => b.anno - a.anno || (mappaCorsi[a.corso_id]?.ordine ?? 0) - (mappaCorsi[b.corso_id]?.ordine ?? 0));
+  const el = $("#lista-miei");
+  if (!miei.length) { el.innerHTML = `<p class="vuoto">Non hai ancora inserito corsi.</p>`; return; }
+  el.innerHTML = `<div class="scorri"><table>
+    <tr><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th><th></th></tr>
+    ${miei.map((a) => `<tr>
+      <td>${esc(nomeCorso(a))}${a.note ? `<br><small class="nota">${esc(a.note)}</small>` : ""}</td>
+      <td>${a.anno}</td><td>${esc(a.ente)}</td><td>${fmtData(a.data_scadenza)}</td><td>${badge(stato(a))}</td>
+      <td style="white-space:nowrap">
+        <button class="piccolo secondario" data-modifica="${a.id}">Modifica</button>
+        <button class="piccolo pericolo" data-elimina="${a.id}">Elimina</button>
+      </td></tr>`).join("")}
+  </table></div>`;
+}
+
+function aggiornaCampoAltro() {
+  const c = mappaCorsi[$("#form-attestato [name=corso_id]").value];
+  mostra($("#campo-altro"), !!c?.e_jolly);
+  $("#form-attestato [name=descrizione_altro]").required = !!c?.e_jolly;
+}
+
+// Suggerisce la scadenza per i corsi che scadono (es. ALS/ILS ogni 2 anni)
+function suggerisciScadenza() {
+  const f = $("#form-attestato");
+  const c = mappaCorsi[f.corso_id.value];
+  const anno = parseInt(f.anno.value, 10);
+  if (c?.validita_anni && anno && !f.data_scadenza.value && !f.id.value) {
+    f.data_scadenza.value = `${anno + c.validita_anni}-12-31`;
+  }
+}
+
+function resetForm() {
+  const f = $("#form-attestato");
+  f.reset(); f.id.value = "";
+  $("#titolo-form").textContent = "Aggiungi un corso o attestato";
+  $("#btn-salva").textContent = "Aggiungi";
+  mostra($("#btn-annulla"), false);
+  $("#errore-attestato").textContent = "";
+  aggiornaCampoAltro();
+}
+
+function modifica(id) {
+  const a = miei.find((x) => x.id === id); if (!a) return;
+  const f = $("#form-attestato");
+  f.id.value = a.id; f.corso_id.value = a.corso_id; f.descrizione_altro.value = a.descrizione_altro || "";
+  f.anno.value = a.anno; f.ente.value = a.ente || ""; f.data_scadenza.value = a.data_scadenza || ""; f.note.value = a.note || "";
+  aggiornaCampoAltro();
+  $("#titolo-form").textContent = "Modifica attestato";
+  $("#btn-salva").textContent = "Salva modifiche";
+  mostra($("#btn-annulla"), true);
+  f.scrollIntoView({ behavior: "smooth" });
+}
+
+// =====================================================================
+// Panoramica (referenti e coordinatore)
+// =====================================================================
+async function caricaPanoramica() {
+  [persone, tutti] = await Promise.all([api.tuttiProfili(), api.tuttiAttestati()]);
+  persone = persone.filter((p) => p.attivo);
+  disegnaRiepilogo(); disegnaMatrice(); disegnaLista();
+}
+
+// Attestato piu' recente per persona e corso
+function piuRecente(uid, corsoId) {
+  return tutti.filter((a) => a.utente_id === uid && a.corso_id === corsoId)
+    .sort((a, b) => b.anno - a.anno || String(b.data_scadenza).localeCompare(String(a.data_scadenza)))[0];
+}
+
+function disegnaRiepilogo() {
+  const tessere = corsi.filter((c) => !c.e_jolly).map((c) => {
+    const ultimi = persone.map((p) => piuRecente(p.id, c.id)).filter(Boolean);
+    const scaduti = ultimi.filter((a) => stato(a) === "scaduto").length;
+    const inScad = ultimi.filter((a) => stato(a) === "in-scadenza").length;
+    const dett = c.validita_anni ? `${scaduti} scaduti · ${inScad} in scadenza` : "nessuna scadenza";
+    return `<div class="tessera"><div class="nome">${esc(c.nome)}</div>
+      <div class="numero">${ultimi.length}<small style="font-size:.9rem;color:var(--grigio)"> / ${persone.length}</small></div>
+      <div class="dettaglio">${dett}</div></div>`;
+  });
+  const altri = tutti.filter((a) => mappaCorsi[a.corso_id]?.e_jolly).length;
+  tessere.push(`<div class="tessera"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></div>`);
+  $("#riepilogo").innerHTML = tessere.join("");
+}
+
+function disegnaMatrice() {
+  const cols = corsi.filter((c) => !c.e_jolly);
+  $("#matrice").innerHTML = `<table>
+    <tr><th>Persona</th><th>Matr.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th class="centro">Altro</th></tr>
+    ${persone.map((p) => `<tr><td>${esc(p.cognome)} ${esc(p.nome)}</td><td>${esc(p.matricola)}</td>
+      ${cols.map((c) => {
+        const a = piuRecente(p.id, c.id);
+        if (!a) return `<td class="centro vuoto">—</td>`;
+        const s = stato(a);
+        return `<td class="centro"><span class="badge stato-${s === "nessuna" ? "valido" : s}" title="${ETICHETTE_STATO[s]}${a.data_scadenza ? " · scade " + fmtData(a.data_scadenza) : ""}">${a.anno}</span></td>`;
+      }).join("")}
+      <td class="centro">${tutti.filter((a) => a.utente_id === p.id && mappaCorsi[a.corso_id]?.e_jolly).length || "—"}</td></tr>`).join("")}
+  </table>`;
+}
+
+function righeFiltrate() {
+  const testo = $("#f-testo").value.trim().toLowerCase();
+  const corso = $("#f-corso").value, st = $("#f-stato").value, anno = $("#f-anno").value;
+  const pmap = Object.fromEntries(persone.map((p) => [p.id, p]));
+  return tutti
+    .filter((a) => pmap[a.utente_id])
+    .map((a) => ({ ...a, p: pmap[a.utente_id], s: stato(a) }))
+    .filter((r) => !testo || `${r.p.cognome} ${r.p.nome} ${r.p.matricola}`.toLowerCase().includes(testo))
+    .filter((r) => !corso || (corso === "altro" ? mappaCorsi[r.corso_id]?.e_jolly : String(r.corso_id) === corso))
+    .filter((r) => !st || r.s === st)
+    .filter((r) => !anno || String(r.anno) === anno)
+    .sort((a, b) => a.p.cognome.localeCompare(b.p.cognome) || a.p.nome.localeCompare(b.p.nome) || b.anno - a.anno);
+}
+
+function disegnaLista() {
+  const righe = righeFiltrate();
+  $("#lista-tutti").innerHTML = !righe.length ? `<p class="vuoto">Nessun attestato con questi filtri.</p>` : `<table>
+    <tr><th>Cognome e nome</th><th>Matr.</th><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
+    ${righe.map((r) => `<tr><td>${esc(r.p.cognome)} ${esc(r.p.nome)}</td><td>${esc(r.p.matricola)}</td>
+      <td>${esc(nomeCorso(r))}</td><td>${r.anno}</td><td>${esc(r.ente)}</td><td>${fmtData(r.data_scadenza)}</td><td>${badge(r.s)}</td></tr>`).join("")}
+  </table><p class="nota">${righe.length} attestati</p>`;
+}
+
+function esportaCsv() {
+  const cella = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const intest = ["Matricola", "Cognome", "Nome", "Ruolo", "Corso", "Anno", "Ente", "Scadenza", "Stato", "Note"];
+  const righe = righeFiltrate().map((r) => [r.p.matricola, r.p.cognome, r.p.nome, ETICHETTE_RUOLO[r.p.ruolo], nomeCorso(r),
+    r.anno, r.ente, fmtData(r.data_scadenza), ETICHETTE_STATO[r.s], r.note]);
+  // Separatore ; e BOM: Excel in italiano lo apre correttamente
+  const csv = "﻿" + [intest, ...righe].map((r) => r.map(cella).join(";")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: `portfolio_corsi_${new Date().toISOString().slice(0, 10)}.csv` });
+  link.click(); URL.revokeObjectURL(url);
+}
+
+// =====================================================================
+// Eventi
+// =====================================================================
+$("#form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target; $("#errore-login").textContent = "";
+  try { io = await api.accedi(f.matricola.value, f.password.value); f.reset(); instrada(); }
+  catch (err) { $("#errore-login").textContent = err.message; }
+});
+
+$("#form-password").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, err = $("#errore-password"); err.textContent = "";
+  if (f.p1.value !== f.p2.value) { err.textContent = "Le due password non coincidono."; return; }
+  if (f.p1.value.length < 8) { err.textContent = "Almeno 8 caratteri."; return; }
+  try { await api.cambiaPassword(f.p1.value); f.reset(); io = await api.profilo(); instrada(); }
+  catch (x) { err.textContent = x.message; }
+});
+
+$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; resetForm(); instrada(); });
+$("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); io = null; instrada(); });
+document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));
+
+const form = $("#form-attestato");
+form.corso_id.addEventListener("change", () => { aggiornaCampoAltro(); suggerisciScadenza(); });
+form.anno.addEventListener("change", suggerisciScadenza);
+$("#btn-annulla").addEventListener("click", resetForm);
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const c = mappaCorsi[form.corso_id.value];
+  const dati = {
+    corso_id: Number(form.corso_id.value),
+    descrizione_altro: c?.e_jolly ? form.descrizione_altro.value.trim() : null,
+    anno: Number(form.anno.value),
+    ente: form.ente.value.trim() || null,
+    data_scadenza: form.data_scadenza.value || null,
+    note: form.note.value.trim() || null,
+  };
+  if (form.id.value) dati.id = Number(form.id.value); else dati.utente_id = io.id;
+  try { await api.salvaAttestato(dati); resetForm(); await caricaMiei(); }
+  catch (x) { $("#errore-attestato").textContent = x.message; }
+});
+
+$("#lista-miei").addEventListener("click", async (e) => {
+  const mod = e.target.dataset.modifica, eli = e.target.dataset.elimina;
+  if (mod) modifica(Number(mod));
+  if (eli) {
+    const a = miei.find((x) => x.id === Number(eli));
+    // Conferma in due tempi sul pulsante, senza finestre di dialogo
+    if (e.target.dataset.conferma !== "1") { e.target.dataset.conferma = "1"; e.target.textContent = "Confermi?"; return; }
+    try { await api.eliminaAttestato(a.id); await caricaMiei(); } catch (x) { $("#errore-attestato").textContent = x.message; }
+  }
+});
+
+["#f-testo", "#f-corso", "#f-stato", "#f-anno"].forEach((s) => $(s).addEventListener("input", disegnaLista));
+$("#btn-export").addEventListener("click", esportaCsv);
+
+avvio();
