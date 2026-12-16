@@ -82,6 +82,7 @@
         <button data-scheda="miei" class="attiva">I miei corsi</button>
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
         <button data-scheda="biblioteca">Biblioteca</button>
+        <button data-scheda="quiz" id="scheda-quiz" hidden>Quiz del giorno <span id="qz-bollino" class="bollino" hidden>1</span></button>
         <button data-scheda="cambi" id="scheda-cambi" hidden>Cambi turno <span id="ct-bollino" class="bollino" hidden></span></button>
       </nav>
 
@@ -202,6 +203,19 @@
           <p class="nota">Usa 👍 Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
         </div>
+      </div>
+
+      <!-- Quiz del giorno (linee guida ERC 2025 / IRC) -->
+      <div id="scheda-quiz-contenuto" hidden>
+        <nav class="sottoschede" id="qz-sottoschede">
+          <button data-qz="oggi" class="attiva">Oggi</button>
+          <button data-qz="storico">Le mie risposte</button>
+          <button data-qz="revisione" id="qz-sotto-revisione" hidden>Revisione</button>
+        </nav>
+        <p class="errore" id="qz-errore"></p>
+        <div id="qz-oggi"></div>
+        <div id="qz-storico" hidden></div>
+        <div id="qz-revisione" hidden></div>
       </div>
 
       <!-- Cambi turno: interfaccia qui, motore nell'Apps Script del cambiturno -->
