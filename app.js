@@ -1,5 +1,5 @@
 // Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
-import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
+import { AVATAR, svgAvatar, nomeAvatar, eEmergenza } from "./avatars.js";
 import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from "./cambiturno.js";
 import { statoQuiz, apriQuiz } from "./quiz.js";
 import { apriPersonale } from "./personale.js";
@@ -548,7 +548,7 @@ function apriElencoAnonimo(chiave) {
     ${n === 0 ? `<p class="vuoto">Nessuno ha ancora inserito questo corso.</p>` : ""}
     ${icone.length ? `<div class="icone-anonime">${icone.map((a) => `<span class="icona-anonima" title="${esc(nomeAvatar(a))}">${svgAvatar(a, 48)}</span>`).join("")}</div>` : ""}
     ${nascosti > 0 ? `<p class="nota">${nascosti === 1 ? "1 collega preferisce" : nascosti + " colleghi preferiscono"} non mostrare la propria icona.</p>` : ""}
-    <p class="nota">Ognuno decide se mostrare la propria icona toccando il suo animale in alto. I nomi non sono mai visibili.</p>`;
+    <p class="nota">Ognuno decide se mostrare la propria icona toccando la sua icona in alto. I nomi non sono mai visibili.</p>`;
   mostra($("#popup-scheda"), true);
 }
 
@@ -669,16 +669,20 @@ async function apriSceltaAvatar() {
   let occupati = [];
   try { occupati = await api.avatarOccupati(); } catch (x) { $("#errore-avatar").textContent = x.message; }
   const presi = new Set(occupati);
-  $("#griglia-avatar").innerHTML = AVATAR.map((id) => {
+  const bottone = (id) => {
     const preso = presi.has(id) && id !== io.avatar;
     return `<button data-avatar="${id}" class="${id === io.avatar ? "scelto" : preso ? "usato" : ""}">${svgAvatar(id, 56)}${esc(nomeAvatar(id))}${preso ? "<small>già usato da un collega</small>" : ""}</button>`;
-  }).join("");
+  };
+  const em = AVATAR.filter(eEmergenza), an = AVATAR.filter((id) => !eEmergenza(id));
+  $("#griglia-avatar").innerHTML =
+    `<h3 class="gruppo-icone">Emergenza (${em.length})</h3>` + em.map(bottone).join("") +
+    `<h3 class="gruppo-icone">Animali (${an.length})</h3>` + an.map(bottone).join("");
   mostra($("#scelta-avatar"), true);
   $("#scelta-avatar").scrollIntoView({ behavior: "smooth" });
 }
 $("#mostra-avatar").addEventListener("change", async (e) => {
   try { await api.impostaMostraAvatar(e.target.checked); io.mostra_avatar = e.target.checked;
-    $("#avviso-ok").textContent = e.target.checked ? "Il tuo animale ora è visibile ai colleghi." : "Il tuo animale non è più visibile ai colleghi.";
+    $("#avviso-ok").textContent = e.target.checked ? "La tua icona ora è visibile ai colleghi." : "La tua icona non è più visibile ai colleghi.";
     mostra($("#avviso-ok"), true); setTimeout(() => mostra($("#avviso-ok"), false), 4000); }
   catch (x) { e.target.checked = !e.target.checked; $("#errore-avatar").textContent = x.message; }
 });

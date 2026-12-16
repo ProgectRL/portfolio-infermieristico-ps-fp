@@ -9,19 +9,28 @@ do $$ begin
   create type ruolo_utente as enum ('infermiere', 'referente', 'coordinatore');
 exception when duplicate_object then null; end $$;
 
--- ---------- Avatar animali ----------
+-- ---------- Icone (avatar): animali e soggetti dell'emergenza ----------
 -- Elenco degli avatar disponibili (deve coincidere con avatars.js)
 create or replace function public.avatar_validi() returns text[]
 language sql immutable as $$
   -- 24 animali x 5 versioni (base + occhiali, fiocco, cuffietta, stetoscopio) = 120
-  select array_agg(b || v order by ob, ov) from
+  -- + 24 soggetti dell'emergenza x 5 colori = 120 (id "em-soggetto--colore")
+  select (select array_agg(b || v order by ob, ov) from
     unnest(array[
       'gatto-rosso','gatto-nero','gatto-grigio','gatto-siamese','gatto-bianco','gatto-tricolore',
       'cane-beagle','cane-dalmata','cane-golden','cane-carlino','cane-husky',
       'orso','orso-polare','panda','koala','giraffa','leone','pantera','tigre',
       'elefante','volpe','coniglio','scimmia','pinguino'
     ]) with ordinality as x(b, ob),
-    unnest(array['', '--occhiali', '--fiocco', '--cuffietta', '--stetoscopio']) with ordinality as y(v, ov);
+    unnest(array['', '--occhiali', '--fiocco', '--cuffietta', '--stetoscopio']) with ordinality as y(v, ov))
+  || (select array_agg('em-' || b || '--' || v order by ob, ov) from
+    unnest(array[
+      'cuore','cuore-battito','traccia-ecg','monitor','defibrillatore','maschera',
+      'pallone-ambu','tubo-endotracheale','laringoscopio','siringa','flebo','sirena',
+      'ambulanza','elisoccorso','stella-della-vita','stetoscopio','termometro','cerotto',
+      'polmoni','bombola-ossigeno','cronometro','zaino-emergenza','saturimetro','collare-cervicale'
+    ]) with ordinality as x(b, ob),
+    unnest(array['rosso','blu','verde','viola','arancio']) with ordinality as y(v, ov));
 $$;
 
 -- Avatar casuale, preferendo quelli non ancora usati
@@ -183,7 +192,7 @@ begin
   update public.profili set avatar = p_avatar where id = auth.uid();
 end $$;
 
--- Animali gia' scelti da altri (senza dire da chi): la griglia li segnala, ma si possono scegliere
+-- Icone gia' scelte da altri (senza dire da chi): la griglia li segnala, ma si possono scegliere
 create or replace function public.avatar_occupati() returns text[]
 language sql stable security definer set search_path = public as $$
   select coalesce(array_agg(avatar), '{}') from public.profili
