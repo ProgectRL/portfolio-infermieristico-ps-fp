@@ -6,7 +6,7 @@ App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emerg
 - **Referente** e **Coordinatore**: oltre ai propri, vedono il quadro di tutto il reparto, con filtri, avvisi di scadenza ed esportazione in CSV per Excel.
 - Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, **Altro** (nome libero).
 - Per ogni attestato: anno, ente (facoltativo), scadenza (facoltativa, proposta in automatico per ALS e ILS: 2 anni), note.
-- Primo accesso con codice e password iniziale, con **cambio password obbligatorio**.
+- Accesso con codice e password iniziale; ognuno **può** cambiarla quando vuole con il pulsante *Password* in alto.
 - Ognuno ha un **avatar animale** (gatti, cani, orsi, panda, giraffa, leone...), assegnato a caso e modificabile cliccandoci sopra in alto a destra.
 
 L'interfaccia è pubblicata su **GitHub Pages**; i dati stanno su **Supabase** (database con permessi applicati lato server, server in Europa).
@@ -68,7 +68,7 @@ Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonn
 | 12345 | Rossi | Giulia | infermiere | PasswordIniziale1 |
 
 - `ruolo`: `infermiere`, `referente` oppure `coordinatore` (vuoto = infermiere)
-- `password`: la password iniziale, almeno 3 caratteri. Al primo accesso ognuno è obbligato a sceglierne una nuova di almeno 8.
+- `password`: la password iniziale, almeno 3 caratteri. Ognuno può poi sceglierne una personale (almeno 6 caratteri).
 - **Tieni questo file sul tuo PC**, non caricarlo su GitHub.
 
 **Metodo A, senza chiavi (consigliato).** Trasforma il CSV in comandi SQL e incollali nello SQL Editor:
@@ -101,7 +101,7 @@ In entrambi i casi chi è già presente viene saltato: puoi rilanciare quando ar
 
 ### 7. Prova finale
 
-1. Entra con un codice di prova: deve chiederti di cambiare password.
+1. Entra con un codice di prova e prova il pulsante *Password*.
 2. Entra come infermiere: devi vedere solo i tuoi corsi e nessuna scheda "Panoramica".
 3. Entra come coordinatore: devi vedere la scheda "Panoramica reparto" con tutti.
 

@@ -14,6 +14,7 @@
       <button id="btn-avatar" class="btn-avatar" title="Cambia il tuo animale" aria-label="Cambia il tuo animale"></button>
       <span id="utente-nome"></span>
       <span id="utente-ruolo" class="badge"></span>
+      <button id="btn-password" class="secondario">Password</button>
       <button id="btn-esci" class="secondario">Esci</button>
     </div>
   </header>
@@ -24,6 +25,7 @@
     <button id="btn-reset-demo" class="link">Azzera dati demo</button>
   </div>
 
+  <div id="avviso-ok" class="avviso ok" hidden></div>
   <main id="app">
     <!-- Login -->
     <section id="vista-login" class="card stretta" hidden>
@@ -38,13 +40,13 @@
 
     <!-- Cambio password -->
     <section id="vista-password" class="card stretta" hidden>
-      <h1>Scegli la tua password</h1>
-      <p>È il tuo primo accesso: sostituisci la password iniziale con una personale.</p>
+      <h1>Cambia la tua password</h1>
+      <p>Facoltativo: se vuoi, scegli una password personale al posto di quella iniziale.</p>
       <form id="form-password">
-        <label>Nuova password <input name="p1" type="password" minlength="8" autocomplete="new-password" required></label>
-        <label>Ripeti password <input name="p2" type="password" minlength="8" autocomplete="new-password" required></label>
-        <p class="nota">Almeno 8 caratteri.</p>
-        <button type="submit">Salva password</button>
+        <label>Nuova password <input name="p1" type="password" minlength="6" autocomplete="new-password" required></label>
+        <label>Ripeti password <input name="p2" type="password" minlength="6" autocomplete="new-password" required></label>
+        <p class="nota">Almeno 6 caratteri.</p>
+        <div class="azioni"><button type="submit">Salva password</button><button type="button" id="btn-annulla-password" class="secondario">Annulla</button></div>
         <p class="errore" id="errore-password"></p>
       </form>
     </section>

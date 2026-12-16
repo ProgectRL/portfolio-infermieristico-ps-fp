@@ -56,7 +56,7 @@ function creaApiDemo() {
     profili: [
       { id: "c001", codice: "C001", avatar: "cane-husky", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
       { id: "r001", codice: "R001", avatar: "orso", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
-      { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: true },
+      { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
       { id: "i002", codice: "I002", avatar: "giraffa", cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
       { id: "i003", codice: "I003", avatar: "panda", cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
     ],
@@ -176,7 +176,6 @@ async function instrada() {
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
-  if (io.deve_cambiare_password) return mostra($("#vista-password"), true);
 
   corsi = await api.corsi();
   mappaCorsi = Object.fromEntries(corsi.map((c) => [c.id, c]));
@@ -349,7 +348,7 @@ function apriSceltaAvatar() {
 }
 
 $("#btn-avatar").addEventListener("click", () => {
-  if (!io || io.deve_cambiare_password) return;
+  if (!io) return;
   $("#scelta-avatar").hidden ? apriSceltaAvatar() : mostra($("#scelta-avatar"), false);
 });
 $("#btn-chiudi-avatar").addEventListener("click", () => mostra($("#scelta-avatar"), false));
@@ -378,11 +377,22 @@ $("#form-password").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, err = $("#errore-password"); err.textContent = "";
   if (f.p1.value !== f.p2.value) { err.textContent = "Le due password non coincidono."; return; }
-  if (f.p1.value.length < 8) { err.textContent = "Almeno 8 caratteri."; return; }
-  try { await api.cambiaPassword(f.p1.value); f.reset(); io = await api.profilo(); instrada(); }
+  if (f.p1.value.length < 6) { err.textContent = "Almeno 6 caratteri."; return; }
+  try {
+    await api.cambiaPassword(f.p1.value); f.reset();
+    mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
+    $("#avviso-ok").textContent = "Password cambiata."; mostra($("#avviso-ok"), true);
+    setTimeout(() => mostra($("#avviso-ok"), false), 4000);
+  }
   catch (x) { err.textContent = x.message; }
 });
 
+$("#btn-password").addEventListener("click", () => {
+  mostra($("#vista-principale"), false); mostra($("#vista-password"), true); $("#errore-password").textContent = "";
+});
+$("#btn-annulla-password").addEventListener("click", () => {
+  $("#form-password").reset(); mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
+});
 $("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; resetForm(); instrada(); });
 $("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); io = null; instrada(); });
 document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));

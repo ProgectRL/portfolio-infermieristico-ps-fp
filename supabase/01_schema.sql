@@ -42,10 +42,13 @@ create table if not exists public.profili (
   nome                    text not null,
   ruolo                   ruolo_utente not null default 'infermiere',
   attivo                  boolean not null default true,
-  deve_cambiare_password  boolean not null default true,
+  deve_cambiare_password  boolean not null default false,
   creato_il               timestamptz not null default now()
 );
 alter table public.profili add column if not exists avatar text not null default public.avatar_casuale();
+
+-- Il cambio password e' facoltativo (scelta dell'utente, 16/12/2026)
+alter table public.profili alter column deve_cambiare_password set default false;
 
 -- ---------- Catalogo corsi ----------
 create table if not exists public.corsi (
