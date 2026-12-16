@@ -241,3 +241,33 @@ table.ct-stat td { padding: 3px 10px 3px 0; border: none; }
 #gp-lista .riga-form input { min-width: 180px; }
 .filtri .consenso { flex: 1 1 100%; margin: 0; font-weight: 400; }
 .filtri .consenso input { flex: none; }
+
+/* ---------- Quiz del giorno ---------- */
+.qz-testo { font-size: 1.05rem; font-weight: 500; line-height: 1.45; margin: 8px 0 12px; }
+.qz-opzioni { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+button.qz-opzione { display: flex; gap: 10px; align-items: flex-start; text-align: left; background: #fff; color: #1f2937; border: 1px solid var(--bordo); padding: 10px 12px; line-height: 1.35; }
+button.qz-opzione:not([disabled]):hover { border-color: var(--blu); background: var(--blu-chiaro); }
+button.qz-opzione[disabled] { cursor: default; filter: none; }
+.qz-lettera { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--blu-chiaro); color: var(--blu); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+button.qz-opzione.giusta { background: var(--verde-bg); border-color: var(--verde); }
+button.qz-opzione.giusta .qz-lettera { background: var(--verde); color: #fff; }
+button.qz-opzione.sbagliata { background: var(--rosso-bg); border-color: var(--rosso); }
+button.qz-opzione.sbagliata .qz-lettera { background: var(--rosso); color: #fff; }
+button.qz-opzione.spenta { opacity: .6; }
+.qz-esito { padding: 10px 12px; border-radius: 8px; font-weight: 500; margin-bottom: 10px; }
+.qz-esito.giusta { background: var(--verde-bg); color: var(--verde); }
+.qz-esito.sbagliata { background: var(--rosso-bg); color: var(--rosso); }
+.qz-spiegazione { background: var(--blu-chiaro); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+.qz-spiegazione h3 { font-size: .95rem; margin: 0 0 4px; color: var(--blu); }
+.qz-spiegazione p { margin: 0 0 6px; line-height: 1.45; }
+.qz-fonte { font-size: .82rem; color: var(--grigio); }
+.qz-voce { border-bottom: 1px solid var(--bordo); padding: 8px 0; }
+.qz-voce summary { cursor: pointer; line-height: 1.4; }
+.qz-voce[open] summary { margin-bottom: 10px; }
+.qz-rev { border: 1px solid var(--bordo); border-left: 4px solid var(--giallo); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.qz-rev.approvata { border-left-color: var(--verde); }
+.qz-rev .qz-testo { font-size: .98rem; margin: 4px 0 6px; }
+.qz-rev-opzioni { margin: 0 0 8px; padding-left: 22px; font-size: .92rem; }
+.qz-rev-opzioni li.giusta { color: var(--verde); font-weight: 600; }
+label.qz-check { flex-direction: row; align-items: center; gap: 6px; margin: 0; }
+label.qz-check input { width: auto; margin: 0; }

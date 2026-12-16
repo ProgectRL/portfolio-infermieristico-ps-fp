@@ -1,6 +1,7 @@
 // Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
 import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
 import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from "./cambiturno.js";
+import { statoQuiz, apriQuiz } from "./quiz.js";
 import { apriPersonale } from "./personale.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
@@ -58,6 +59,8 @@ async function creaApiSupabase() {
     },
     async impostaAttivo(id, si) { ok(await sb.rpc("gp_imposta_attivo", { p_id: id, p_attivo: si })); },
     async reimpostaPassword(id, pw) { ok(await sb.rpc("gp_reimposta_password", { p_id: id, p_password: pw })); },
+    // Chiamata generica alle funzioni del database (usata dal quiz)
+    async rpc(nome, arg) { return ok(await sb.rpc(nome, arg)); },
     async biblioteca() { return ok(await sb.from("biblioteca").select("*").order("categoria").order("titolo")); },
     async aggiungiDocumento(v, file) {
       if (v.tipo === "link") return ok(await sb.from("biblioteca").insert(v));
@@ -332,8 +335,14 @@ async function instrada() {
   mostra($("#scheda-panoramica"), true); // il riepilogo (anonimo per gli infermieri) e' per tutti
   mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
   mostra($("#scheda-personale"), io.ruolo === "coordinatore");
+  mostra($("#scheda-quiz"), false);
   mostra($("#vista-principale"), true);
   cambiaScheda("miei");
+  // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
+  statoQuiz({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((q) => {
+    mostra($("#scheda-quiz"), q.visibile);
+    mostra($("#qz-bollino"), q.daFare);
+  });
   await caricaMiei();
 }
 
@@ -345,6 +354,8 @@ function cambiaScheda(nome) {
   mostra($("#scheda-cambi-contenuto"), nome === "cambi");
   mostra($("#scheda-personale-contenuto"), nome === "personale");
   if (nome === "personale") apriPersonale({ api, io, demo: DEMO, cfg: CFG, token: () => api.token?.() });
+  mostra($("#scheda-quiz-contenuto"), nome === "quiz");
+  if (nome === "quiz") apriQuiz();
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();

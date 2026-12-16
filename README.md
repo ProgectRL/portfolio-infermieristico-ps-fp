@@ -116,6 +116,17 @@ cambiare ruolo a una persona, disattivare chi lascia il reparto, aggiungere un c
 
 **Password dimenticata**: in Supabase → **Authentication** → **Users**, cerca `codice@portfolio.local`, menu `…` → imposta una nuova password e comunicala alla persona.
 
+## Quiz del giorno (ERC 2025 / IRC)
+
+Una domanda a risposta multipla al giorno, uguale per tutti, con spiegazione e fonte dopo la risposta.
+Si risponde una sola volta; la scheda "Le mie risposte" serve per ripassare.
+
+- Installazione: incolla [`supabase/04_quiz.sql`](supabase/04_quiz.sql) nello SQL Editor e premi Run (rieseguibile).
+- Revisione: il coordinatore apre **Quiz del giorno → Revisione** e spunta "Approvata". La rotazione usa solo le domande approvate.
+- Periodo di prova: il quiz lo vede solo il coordinatore. Per aprirlo a tutti:
+  `update public.quiz_impostazioni set aperto_a = '{infermiere,referente,coordinatore}';`
+- Modificare le domande: `quiz/domande.py` → `python3 quiz/domande.py quiz/domande.json` → `python3 quiz/genera_sql.py` → rieseguire `04_quiz.sql` (le approvazioni restano).
+
 ## Privacy
 
 - I dati sono in un database UE; ogni infermiere vede solo i propri, i permessi sono applicati dal database (Row Level Security) e non dalla pagina.
@@ -130,6 +141,8 @@ avatars.js                      disegni degli animali (nessuna installazione ric
 config.js                       indirizzo e chiave pubblica di Supabase
 supabase/01_schema.sql          tabelle, catalogo corsi, permessi
 supabase/02_comandi_utili.sql   comandi di gestione
+supabase/04_quiz.sql            quiz del giorno (generato da quiz/genera_sql.py)
+quiz.js, quiz/                  quiz del giorno: interfaccia, domande e generatore
 import/csv_a_sql.py             CSV del personale -> comandi SQL (metodo senza chiavi)
 import/importa_utenti.py        importazione con chiave segreta (solo Python standard)
 import/elenco_esempio.csv       esempio di file da importare
