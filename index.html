@@ -55,12 +55,17 @@
 
     <!-- Cambio password -->
     <section id="vista-password" class="card stretta" hidden>
-      <h1>Cambia la tua password</h1>
-      <p>Facoltativo: se vuoi, scegli una password personale al posto di quella iniziale.</p>
+      <h1 id="titolo-password">Cambia la tua password</h1>
+      <p id="intro-password">Facoltativo: se vuoi, scegli una password personale al posto di quella iniziale.</p>
+      <p id="intro-primo-accesso" hidden>Benvenuto/a! È il tuo primo accesso: scegli una password tua al posto di quella provvisoria.</p>
       <form id="form-password">
         <label>Nuova password <input name="p1" type="password" minlength="6" autocomplete="new-password" required></label>
         <label>Ripeti password <input name="p2" type="password" minlength="6" autocomplete="new-password" required></label>
         <p class="nota">Almeno 6 caratteri.</p>
+        <label id="campo-email-primo" hidden>La tua email personale
+          <input name="email" type="email" autocomplete="email" placeholder="nome@esempio.it">
+        </label>
+        <p class="nota" id="nota-email-primo" hidden>Serve per i cambi turno: lì ricevi le richieste dei colleghi e gli esiti.</p>
         <div class="azioni"><button type="submit">Salva password</button><button type="button" id="btn-annulla-password" class="secondario">Annulla</button></div>
         <p class="errore" id="errore-password"></p>
       </form>
@@ -83,6 +88,7 @@
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
         <button data-scheda="biblioteca">Biblioteca</button>
         <button data-scheda="cambi" id="scheda-cambi" hidden>Cambi turno <span id="ct-bollino" class="bollino" hidden></span></button>
+        <button data-scheda="personale" id="scheda-personale" hidden>Personale</button>
       </nav>
 
       <div id="scheda-miei">
@@ -201,6 +207,45 @@
           </div>
           <p class="nota">Usa 👍 Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
+        </div>
+      </div>
+
+      <!-- Personale: solo coordinatore (controlli anche lato server) -->
+      <div id="scheda-personale-contenuto" hidden>
+        <div class="card">
+          <h2>Aggiungi una persona</h2>
+          <p class="nota">Crea l'accesso al portfolio e la riga nel foglio dei cambi turno. Consegna alla persona il codice e la password provvisoria: al primo accesso sceglierà la sua password e scriverà la sua email.</p>
+          <form id="gp-form" class="griglia">
+            <label>Codice <input name="codice" required maxlength="20" pattern="[A-Za-z0-9]+" title="Solo lettere e numeri, senza spazi" autocomplete="off"></label>
+            <label>Cognome <input name="cognome" required maxlength="80" autocomplete="off"></label>
+            <label>Nome <input name="nome" required maxlength="80" autocomplete="off"></label>
+            <label>Ruolo
+              <select name="ruolo"><option value="infermiere">Infermiere</option><option value="referente">Referente</option></select>
+            </label>
+            <label>Password provvisoria
+              <span class="riga-form"><input name="password" required minlength="4" maxlength="40" autocomplete="off">
+              <button type="button" id="gp-nuova-password" class="secondario piccolo">Genera</button></span>
+            </label>
+            <div class="azioni intera">
+              <button type="submit">Crea</button>
+              <span class="errore" id="gp-errore"></span>
+            </div>
+          </form>
+          <div id="gp-esito" class="esito-gp" hidden></div>
+        </div>
+        <div class="card">
+          <div class="intestazione">
+            <h2>Personale</h2>
+            <span class="nota" id="gp-conteggio"></span>
+          </div>
+          <div class="filtri">
+            <input id="gp-cerca" type="search" placeholder="Cerca cognome, nome o codice">
+            <label class="consenso"><input type="checkbox" id="gp-disattivati"> Mostra anche i disattivati</label>
+          </div>
+          <p class="nota" id="gp-nota-foglio"></p>
+          <div id="gp-esito-lista" class="esito-gp" hidden></div>
+          <p class="errore" id="gp-errore-lista"></p>
+          <div id="gp-lista" class="scorri"></div>
         </div>
       </div>
 

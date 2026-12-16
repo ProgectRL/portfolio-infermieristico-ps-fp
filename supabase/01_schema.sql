@@ -417,3 +417,100 @@ begin
   return 'CREATO ' || p_codice || ' ' || p_cognome || ' ' || p_nome || ' (' || v_ruolo || ')';
 end $$;
 revoke execute on function public.crea_utente(text, text, text, text, text) from public, anon, authenticated;
+
+-- ---------- Gestione personale dall'app (solo coordinatore) ----------
+-- Il coordinatore crea l'account con una password provvisoria; al primo accesso
+-- la persona sceglie la sua password (e l'email per i cambi turno).
+-- Ogni funzione controlla il ruolo lato server: dall'app nessun altro puo' usarle.
+alter table public.profili add column if not exists primo_accesso boolean not null default false;
+
+-- Il cambio password chiude anche il primo accesso
+create or replace function public.password_cambiata() returns void
+language sql security definer set search_path = public as $$
+  update public.profili set deve_cambiare_password = false, primo_accesso = false where id = auth.uid();
+$$;
+
+create or replace function public.gp_solo_coordinatore() returns void
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if public.mio_ruolo() is distinct from 'coordinatore' then
+    raise exception 'Funzione riservata al coordinatore.';
+  end if;
+end $$;
+
+-- La persona su cui si agisce: non se stessi, non un altro coordinatore
+create or replace function public.gp_bersaglio(p_id uuid) returns public.profili
+language plpgsql stable security definer set search_path = public as $$
+declare v public.profili;
+begin
+  select * into v from public.profili where id = p_id;
+  if not found then raise exception 'Persona non trovata.'; end if;
+  if v.id = auth.uid() then raise exception 'Su te stesso usa il pulsante Password in alto.'; end if;
+  if v.ruolo = 'coordinatore' then raise exception 'Non si puo'' agire su un altro coordinatore.'; end if;
+  return v;
+end $$;
+
+-- Nuova persona: codice, cognome, nome, ruolo (infermiere o referente), password provvisoria
+create or replace function public.gp_crea_persona(
+  p_codice text, p_cognome text, p_nome text, p_ruolo text, p_password text
+) returns public.profili
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare
+  v_codice text := trim(coalesce(p_codice, ''));
+  v_ruolo text := coalesce(nullif(lower(trim(p_ruolo)), ''), 'infermiere');
+  v_esito text;
+  v public.profili;
+begin
+  perform public.gp_solo_coordinatore();
+  if v_codice !~ '^[A-Za-z0-9]{1,20}$' then raise exception 'Codice non valido: solo lettere e numeri, senza spazi.'; end if;
+  if coalesce(trim(p_cognome), '') = '' or coalesce(trim(p_nome), '') = '' then raise exception 'Cognome e nome sono obbligatori.'; end if;
+  if v_ruolo not in ('infermiere', 'referente') then raise exception 'Ruolo non valido.'; end if;
+  if length(coalesce(p_password, '')) < 4 then raise exception 'La password provvisoria deve avere almeno 4 caratteri.'; end if;
+  select * into v from public.profili where lower(codice) = lower(v_codice);
+  if found then raise exception 'Il codice % e'' gia'' usato da % %.', v_codice, v.cognome, v.nome; end if;
+
+  v_esito := public.crea_utente(v_codice, trim(p_cognome), trim(p_nome), v_ruolo, p_password);
+  if v_esito not like 'CREATO%' then raise exception '%', v_esito; end if;
+  update public.profili set primo_accesso = true where codice = v_codice returning * into v;
+  return v;
+end $$;
+
+-- Disattiva (chi lascia il reparto) o riattiva. Il disattivato non puo' piu' entrare
+-- e viene scollegato subito; i suoi attestati restano nel database.
+create or replace function public.gp_imposta_attivo(p_id uuid, p_attivo boolean) returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  perform public.gp_solo_coordinatore();
+  perform public.gp_bersaglio(p_id);
+  update public.profili set attivo = coalesce(p_attivo, false) where id = p_id;
+  update auth.users set banned_until = case when p_attivo then null else '2999-12-31'::timestamptz end,
+                        updated_at = now() where id = p_id;
+  if not coalesce(p_attivo, false) then
+    delete from auth.refresh_tokens where user_id = p_id::text;
+    delete from auth.sessions where user_id = p_id;
+  end if;
+end $$;
+
+-- Nuova password provvisoria: al prossimo accesso la persona ne sceglie una sua
+create or replace function public.gp_reimposta_password(p_id uuid, p_password text) returns void
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare v public.profili;
+begin
+  perform public.gp_solo_coordinatore();
+  v := public.gp_bersaglio(p_id);
+  if not v.attivo then raise exception 'Persona disattivata: prima riattivala.'; end if;
+  if length(coalesce(p_password, '')) < 4 then raise exception 'La password provvisoria deve avere almeno 4 caratteri.'; end if;
+  update auth.users set encrypted_password = crypt(p_password, gen_salt('bf')), updated_at = now() where id = p_id;
+  update public.profili set primo_accesso = true where id = p_id;
+  delete from auth.refresh_tokens where user_id = p_id::text;
+  delete from auth.sessions where user_id = p_id;
+end $$;
+
+revoke execute on function public.gp_solo_coordinatore() from public, anon;
+revoke execute on function public.gp_bersaglio(uuid) from public, anon, authenticated;
+revoke execute on function public.gp_crea_persona(text, text, text, text, text) from public, anon;
+revoke execute on function public.gp_imposta_attivo(uuid, boolean) from public, anon;
+revoke execute on function public.gp_reimposta_password(uuid, text) from public, anon;
+grant execute on function public.gp_crea_persona(text, text, text, text, text) to authenticated;
+grant execute on function public.gp_imposta_attivo(uuid, boolean) to authenticated;
+grant execute on function public.gp_reimposta_password(uuid, text) to authenticated;

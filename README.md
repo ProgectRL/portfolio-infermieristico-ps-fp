@@ -61,6 +61,8 @@ La chiave *anon* può stare su GitHub: da sola non permette di leggere nulla, i 
 
 ### 5. Importare l'elenco del personale
 
+> Per una persona nuova non serve più: il coordinatore la aggiunge dall'app, scheda **Personale** (vedi `cambiturno/ISTRUZIONI.md`). Questo metodo resta per importazioni in blocco.
+
 Prepara un file CSV (da Excel: *Salva con nome → CSV UTF-8*) con queste colonne, come in [`import/elenco_esempio.csv`](import/elenco_esempio.csv):
 
 | codice | cognome | nome | ruolo | password |

@@ -45,3 +45,26 @@ email con i pulsanti Accorda/Rifiuta, stesso promemoria delle 08:00.
 - Chi non ha ancora un'email nel foglio la imposta una volta dalla scheda.
 - Le richieste inviate dal portfolio finiscono nello stesso foglio, quindi
   sono visibili anche nella vecchia app (e viceversa).
+
+## Gestione del personale dalla scheda "Personale" (solo coordinatore)
+
+- **Aggiungi**: codice, cognome, nome, ruolo e password provvisoria. L'app crea
+  l'account del portfolio (funzione `gp_crea_persona` in Supabase) e aggiunge la
+  riga nel foglio Utenti (`aggiungiPersona` in `Portfolio.gs`: nome in
+  maiuscolo "COGNOME NOME", PIN casuale non più usato, email vuota, ruolo
+  `operatore`).
+- **Primo accesso**: la persona entra con codice e password provvisoria e deve
+  scegliere una password sua e scrivere la sua email; l'email va nel foglio
+  (`impostaEmail`, disponibile a tutti anche nel periodo di prova).
+- **Nuova password**: password provvisoria nuova, la persona viene scollegata e
+  al prossimo accesso ne sceglie una sua (l'email non viene richiesta di nuovo).
+- **Disattiva / Riattiva**: nel portfolio la persona non può più entrare (anche
+  le sessioni aperte vengono chiuse); nel foglio la riga resta (le vecchie
+  richieste la citano per nome), ma il codice finisce nell'elenco
+  `PF_DISATTIVATI` delle proprietà dello script e non compare più tra i colleghi.
+- **Email**: il coordinatore può correggerla (`impostaEmailDi`).
+
+Tutte queste funzioni controllano il ruolo lato server: in Supabase rispondono
+solo a chi ha ruolo `coordinatore`, in `Portfolio.gs` solo a chi il token
+Supabase indica come coordinatore. Non si può agire su se stessi né su un altro
+coordinatore.

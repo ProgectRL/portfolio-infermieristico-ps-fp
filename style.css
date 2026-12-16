@@ -234,3 +234,10 @@ button.tessera.scelta { border-color: var(--blu); background: var(--blu-chiaro);
 .ct-dettagli summary { cursor: pointer; font-weight: 600; color: var(--blu); }
 .ct-dettagli h3 { font-size: .95rem; margin: 12px 0 4px; }
 table.ct-stat td { padding: 3px 10px 3px 0; border: none; }
+
+/* Scheda Personale */
+.esito-gp { background: var(--verde-bg); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.esito-gp p { margin: 0 0 6px; }
+#gp-lista .riga-form input { min-width: 180px; }
+.filtri .consenso { flex: 1 1 100%; margin: 0; font-weight: 400; }
+.filtri .consenso input { flex: none; }
