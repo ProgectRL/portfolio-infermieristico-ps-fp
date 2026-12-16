@@ -534,3 +534,22 @@ language sql security definer set search_path = public as $$
 $$;
 revoke execute on function public.accetta_condizioni() from public, anon;
 grant execute on function public.accetta_condizioni() to authenticated;
+
+-- ---------- Password provvisorie (vedi 07_password_provvisorie.sql) ----------
+alter table public.profili add column if not exists password_propria_il timestamptz;
+
+-- Chiamata dall'app dopo il cambio password: controlla che non sia il codice
+-- e registra quando la persona ha scelto la sua password.
+create or replace function public.password_cambiata() returns void
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare v_codice text;
+begin
+  select p.codice into v_codice from public.profili p join auth.users u on u.id = p.id
+  where p.id = auth.uid() and u.encrypted_password = crypt(p.codice, u.encrypted_password);
+  if found then raise exception 'La password non può essere uguale al tuo codice.'; end if;
+  update public.profili
+     set deve_cambiare_password = false, primo_accesso = false, password_propria_il = now()
+   where id = auth.uid();
+end $$;
+revoke execute on function public.password_cambiata() from public, anon;
+grant execute on function public.password_cambiata() to authenticated;

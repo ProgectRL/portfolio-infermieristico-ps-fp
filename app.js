@@ -725,6 +725,7 @@ const usaCambiTurno = () => DEMO || !!CFG.CAMBI_TURNO_URL;
 const motorePrimoAccesso = () => motoreCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
 
 function impostaVistaPassword(primo) {
+  $("#form-password").utente.value = io?.codice || ""; // il telefono salva la password insieme al codice
   $("#titolo-password").textContent = primo ? "Primo accesso" : "Cambia la tua password";
   mostra($("#intro-password"), !primo);
   mostra($("#intro-primo-accesso"), primo);
@@ -752,7 +753,8 @@ $("#form-password").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, err = $("#errore-password"); err.textContent = "";
   if (f.p1.value !== f.p2.value) { err.textContent = "Le due password non coincidono."; return; }
-  if (f.p1.value.length < 6) { err.textContent = "Almeno 6 caratteri."; return; }
+  if (f.p1.value.length < 8) { err.textContent = "Almeno 8 caratteri."; return; }
+  if (f.p1.value.trim().toLowerCase() === String(io?.codice || "").toLowerCase()) { err.textContent = "La password non può essere uguale al tuo codice."; return; }
   const primo = !!io?.primo_accesso;
   const email = !$("#campo-email-primo").hidden ? f.email.value.trim() : "";
   if (primo && !$("#campo-email-primo").hidden && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Scrivi un indirizzo email valido."; return; }
@@ -788,6 +790,7 @@ $("#btn-consenso").addEventListener("click", async (e) => {
 });
 
 $("#btn-password").addEventListener("click", () => {
+  $("#form-password").utente.value = io?.codice || "";
   mostra($("#vista-principale"), false); mostra($("#vista-password"), true); $("#errore-password").textContent = "";
 });
 $("#btn-annulla-password").addEventListener("click", () => {

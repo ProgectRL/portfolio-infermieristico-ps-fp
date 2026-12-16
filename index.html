@@ -68,11 +68,12 @@
     <section id="vista-password" class="card stretta" hidden>
       <h1 id="titolo-password">Cambia la tua password</h1>
       <p id="intro-password">Facoltativo: se vuoi, scegli una password personale al posto di quella iniziale.</p>
-      <p id="intro-primo-accesso" hidden>Benvenuto/a! È il tuo primo accesso: scegli una password tua al posto di quella provvisoria.</p>
+      <p id="intro-primo-accesso" hidden>Benvenuto/a! La password con cui sei entrato/a è provvisoria: scegline una tua. Dopo resti collegato/a sul telefono finché non premi Esci.</p>
       <form id="form-password">
-        <label>Nuova password <input name="p1" type="password" minlength="6" autocomplete="new-password" required></label>
-        <label>Ripeti password <input name="p2" type="password" minlength="6" autocomplete="new-password" required></label>
-        <p class="nota">Almeno 6 caratteri.</p>
+        <input name="utente" autocomplete="username" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <label>Nuova password <input name="p1" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Ripeti password <input name="p2" type="password" minlength="8" autocomplete="new-password" required></label>
+        <p class="nota">Almeno 8 caratteri, diversa dal tuo codice. Il telefono ti proporrà di salvarla.</p>
         <label id="campo-email-primo" hidden>La tua email personale
           <input name="email" type="email" autocomplete="email" placeholder="nome@esempio.it">
         </label>
