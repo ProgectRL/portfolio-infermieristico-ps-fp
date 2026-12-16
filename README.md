@@ -85,7 +85,7 @@ Lo script crea un account per riga e salta le matricole già presenti, quindi pu
 
 1. Nel repository: **Settings** → **Pages**.
 2. *Source*: **Deploy from a branch**, branch `main`, cartella `/ (root)` → **Save**.
-3. Dopo un minuto l'app è online su `https://<tuo-utente>.github.io/portfoglio-infermieristico-ps-fp/`.
+3. Dopo un minuto l'app è online su `https://<tuo-utente>.github.io/portfolio-infermieristico-ps-fp/`.
 
 > Con un account GitHub gratuito, GitHub Pages funziona solo se il repository è **pubblico**.
 > Non è un problema: nel repository c'è solo il codice dell'app, nessun dato personale.
