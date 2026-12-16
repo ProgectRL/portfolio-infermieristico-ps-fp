@@ -39,6 +39,7 @@ async function creaApiSupabase() {
       ok(await sb.auth.updateUser({ password: pw }));
       ok(await sb.rpc("password_cambiata"));
     },
+    async accettaCondizioni() { ok(await sb.rpc("accetta_condizioni")); },
     async impostaAvatar(id) { ok(await sb.rpc("imposta_avatar", { p_avatar: id })); },
     async avatarOccupati() { return ok(await sb.rpc("avatar_occupati")) || []; },
     async impostaMostraAvatar(v) { ok(await sb.rpc("imposta_mostra_avatar", { p_mostra: v })); },
@@ -93,16 +94,16 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v8";
+  const CHIAVE = "portfolio-demo-v9";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
     profili: [
-      { id: "c001", codice: "C001", avatar: "cane-husky", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false },
-      { id: "r001", codice: "R001", avatar: "orso", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false },
-      { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
-      { id: "i002", codice: "I002", avatar: "giraffa", mostra_avatar: true, cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
-      { id: "i003", codice: "I003", avatar: "panda--occhiali", mostra_avatar: true, cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false },
+      { id: "c001", codice: "C001", avatar: "cane-husky", cognome: "Bianchi", nome: "Marta", ruolo: "coordinatore", attivo: true, deve_cambiare_password: false, consenso_il: null },
+      { id: "r001", codice: "R001", avatar: "orso", cognome: "Verdi", nome: "Luca", ruolo: "referente", attivo: true, deve_cambiare_password: false, consenso_il: null },
+      { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
+      { id: "i002", codice: "I002", avatar: "giraffa", mostra_avatar: true, cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
+      { id: "i003", codice: "I003", avatar: "panda--occhiali", mostra_avatar: true, cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
     ],
     password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo" },
     corsi: [
@@ -156,6 +157,7 @@ function creaApiDemo() {
     },
     async esci() { db.sessione = null; salva(); },
     async cambiaPassword(pw) { const p = io(); db.password[p.codice] = pw; p.deve_cambiare_password = false; p.primo_accesso = false; salva(); },
+    async accettaCondizioni() { io().consenso_il ??= new Date().toISOString(); salva(); },
     async impostaAvatar(id) {
       if (!AVATAR.includes(id)) throw new Error("Avatar non valido");
       io().avatar = id; salva();
@@ -204,7 +206,7 @@ function creaApiDemo() {
       const c = db.profili.find((p) => p.codice === codice);
       if (c) throw new Error(`Il codice ${codice} è già usato da ${c.cognome} ${c.nome}.`);
       const p = { id: "n" + db.prossimoId++, codice, cognome: d.cognome, nome: d.nome, ruolo: d.ruolo, attivo: true,
-        avatar: AVATAR[Math.floor(Math.random() * AVATAR.length)], deve_cambiare_password: false, primo_accesso: true };
+        avatar: AVATAR[Math.floor(Math.random() * AVATAR.length)], deve_cambiare_password: false, primo_accesso: true, consenso_il: null };
       db.profili.push(p); db.password[codice] = d.password; salva();
       return copia(p);
     },
@@ -315,7 +317,7 @@ async function avvio() {
 }
 
 async function instrada() {
-  ["#vista-login", "#vista-password", "#vista-principale", "#avviso-uso"].forEach((s) => mostra($(s), false));
+  ["#vista-login", "#vista-consenso", "#vista-password", "#vista-principale", "#avviso-uso"].forEach((s) => mostra($(s), false));
   mostra($("#barra"), !!io);
   mostra($("#btn-password"), true); impostaVistaPassword(false);
   if (!io) { mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); return; }
@@ -323,6 +325,8 @@ async function instrada() {
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
+  // Consenso: una sola volta. Se la colonna non c'e' ancora nel database (SQL non eseguito) non si blocca nessuno.
+  if ("consenso_il" in io && !io.consenso_il) { mostra($("#btn-password"), false); mostra($("#vista-consenso"), true); return; }
   if (io.primo_accesso) { apriPrimoAccesso(); return; }
 
   corsi = await api.corsi();
@@ -773,6 +777,13 @@ $("#form-password").addEventListener("submit", async (e) => {
     setTimeout(() => mostra($("#avviso-ok"), false), 4000);
   }
   catch (x) { err.textContent = x.message; }
+});
+
+$("#btn-consenso").addEventListener("click", async (e) => {
+  const err = $("#errore-consenso"); err.textContent = ""; e.target.disabled = true;
+  try { await api.accettaCondizioni(); io.consenso_il = new Date().toISOString(); await instrada(); }
+  catch (x) { err.textContent = x.message; }
+  finally { e.target.disabled = false; }
 });
 
 $("#btn-password").addEventListener("click", () => {
