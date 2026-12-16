@@ -83,7 +83,8 @@ function pfCoordinatore_(chi) {
 // ---- Funzioni disponibili per il portfolio ----
 
 function pfEsegui_(chi, fn, a) {
-  if (PF.SOLO_COORDINATORE && chi.ruolo !== 'coordinatore')
+  // "io" e "impostaEmail" servono al primo accesso di ognuno: sempre disponibili
+  if (PF.SOLO_COORDINATORE && chi.ruolo !== 'coordinatore' && fn !== 'io' && fn !== 'impostaEmail')
     throw new Error('Il cambiturno nel portfolio e\' in prova: per ora continua a usare l\'app Cambi Turno.');
 
   switch (fn) {
@@ -106,7 +107,7 @@ function pfEsegui_(chi, fn, a) {
       var d = getSheet('Utenti').getDataRange().getValues(), out = [];
       for (var i = 1; i < d.length; i++) {
         var cod = String(d[i][1]).trim();
-        if (!d[i][0] || cod === chi.codice) continue;
+        if (!d[i][0] || cod === chi.codice || pfDisattivati_().indexOf(cod) >= 0) continue;
         out.push({ codice: cod, nome: String(d[i][0]).trim(), haEmail: !!String(d[i][3] || '').trim() });
       }
       out.sort(function (x, y) { return x.nome.localeCompare(y.nome); });
@@ -158,6 +159,55 @@ function pfEsegui_(chi, fn, a) {
       pfCoordinatore_(chi);
       return exportCSV().getContent();
 
+    // ---- Gestione personale (solo coordinatore) ----
+    // Il coordinatore crea la persona nel portfolio; qui si aggiunge la riga nel foglio Utenti,
+    // cosi' lo script sa a chi spedire le email. L'email la scrive la persona al primo accesso.
+    case 'personale': {
+      pfCoordinatore_(chi);
+      var dp = getSheet('Utenti').getDataRange().getValues(), dis = pfDisattivati_(), lista = [];
+      for (var k = 1; k < dp.length; k++) {
+        var c = String(dp[k][1]).trim();
+        if (!c) continue;
+        lista.push({ codice: c, nome: String(dp[k][0]).trim(), email: String(dp[k][3] || '').trim(), disattivato: dis.indexOf(c) >= 0 });
+      }
+      return lista;
+    }
+
+    case 'aggiungiPersona': {
+      pfCoordinatore_(chi);
+      var cod = String(a.codice || '').trim();
+      var nome = (String(a.cognome || '').trim() + ' ' + String(a.nome || '').trim()).trim().toUpperCase();
+      if (!/^[A-Za-z0-9]{1,20}$/.test(cod)) throw new Error('Codice non valido.');
+      if (!nome) throw new Error('Cognome e nome sono obbligatori.');
+      var lk = LockService.getScriptLock();
+      lk.waitLock(15000);
+      try {
+        pfImpostaDisattivato_(cod, false);
+        var esiste = pfRigaUtente_(cod);
+        if (esiste) return { giaPresente: true, nome: esiste.nome };
+        // Colonne: Nome, Codice, PIN (della vecchia app: casuale, non serve piu'), Email, Ruolo
+        var pin = String(Math.floor(100000 + Math.random() * 900000));
+        getSheet('Utenti').appendRow([nome, cod, pin, '', 'operatore']);
+        return { giaPresente: false, nome: nome };
+      } finally { lk.releaseLock(); }
+    }
+
+    case 'impostaEmailDi': {
+      pfCoordinatore_(chi);
+      var em = String(a.email || '').trim();
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('Indirizzo email non valido.');
+      var rr = pfRigaUtente_(a.codice);
+      if (!rr) throw new Error('Codice ' + a.codice + ' non presente nel foglio Utenti.');
+      getSheet('Utenti').getRange(rr.riga, 4).setValue(em);
+      return { email: em };
+    }
+
+    case 'disattiva':
+      pfCoordinatore_(chi);
+      if (String(a.codice) === chi.codice) throw new Error('Non puoi disattivare te stesso.');
+      pfImpostaDisattivato_(String(a.codice || '').trim(), a.si !== false);
+      return { ok: true };
+
     default:
       throw new Error('Funzione non disponibile: ' + fn);
   }
@@ -172,6 +222,19 @@ function pfDataMinima_() {
   if (alMercoledi === 0) alMercoledi = 7;
   d.setUTCDate(d.getUTCDate() + alMercoledi + 6);
   return d.toISOString().slice(0, 10);
+}
+
+// Chi ha lasciato il reparto: resta nel foglio (le vecchie richieste lo citano per nome),
+// ma non compare piu' tra i colleghi. Elenco dei codici nelle proprieta' dello script.
+function pfDisattivati_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('PF_DISATTIVATI') || '[]'); }
+  catch (e) { return []; }
+}
+
+function pfImpostaDisattivato_(codice, si) {
+  var l = pfDisattivati_().filter(function (c) { return c !== codice; });
+  if (si) l.push(codice);
+  PropertiesService.getScriptProperties().setProperty('PF_DISATTIVATI', JSON.stringify(l));
 }
 
 function pfMaschera_(email) {

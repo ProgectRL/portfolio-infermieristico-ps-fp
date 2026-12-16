@@ -4,12 +4,12 @@
 -- =====================================================================
 
 -- Cambiare il ruolo di una persona
--- Aggiungere una persona
+-- Aggiungere una persona (ora si fa dall'app: scheda Personale del coordinatore)
 -- select public.crea_utente('12345', 'Rossi', 'Giulia', 'infermiere', 'PasswordIniziale1');
 
 -- update public.profili set ruolo = 'referente' where codice = '12345';
 
--- Disattivare una persona che ha lasciato il reparto (non vedra' piu' i dati degli altri)
+-- Disattivare una persona: ora si fa dall'app (scheda Personale), che blocca anche l'accesso
 -- update public.profili set attivo = false where codice = '12345';
 
 -- Aggiungere un corso al catalogo (validita_anni null = non scade)

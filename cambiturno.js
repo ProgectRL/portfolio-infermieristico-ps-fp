@@ -55,6 +55,12 @@ const ordData = (r) => { const s = String(r.dataCambio || ""); const m = s.match
 // =====================================================================
 // Collegamento al motore (Apps Script) oppure motore finto in modalita' demo
 // =====================================================================
+// Usato anche dalla scheda Personale e dal primo accesso (stesso motore, stesso lasciapassare)
+export function motoreCambiTurno({ demo, url, token, profilo }) {
+  if (demo && profilo) { motoreDemo.codice = profilo.codice; motoreDemo.ruolo = profilo.ruolo; }
+  return creaMotore({ demo, url, token });
+}
+
 function creaMotore({ demo, url, token }) {
   if (demo) return motoreDemo();
   return {
@@ -100,7 +106,9 @@ function motoreDemo() {
   ], email: {} });
   let db = JSON.parse(localStorage.getItem(CHIAVE) || "null") || iniziale();
   const salva = () => localStorage.setItem(CHIAVE, JSON.stringify(db));
-  const chi = () => { const u = utenti.find((x) => x.codice === motoreDemo.codice) || utenti[0]; return { ...u, email: db.email[u.codice] ?? u.email }; };
+  // Persone aggiunte dalla scheda Personale (in demo restano in questo browser)
+  const tutti = () => [...utenti, ...(db.nuovi || [])];
+  const chi = () => { const u = tutti().find((x) => x.codice === motoreDemo.codice) || utenti[0]; return { ...u, email: db.email[u.codice] ?? u.email }; };
   const conteggi = () => {
     const s = { totali: 0, inAttesa: 0, accordati: 0, approvati: 0, rifiutatiCollega: 0, rifiutatiCoordinatore: 0, scadute: 0 };
     const k = { "In attesa": "inAttesa", "Accordato con collega": "accordati", "Approvato dal coordinatore": "approvati",
@@ -116,10 +124,10 @@ function motoreDemo() {
       switch (fn) {
         case "io": return { codice: io.codice, nome: io.nome, coordinatore: motoreDemo.ruolo === "coordinatore", haEmail: !!io.email, email: io.email.replace(/^(.).*(.@)/, "$1***$2"), turni: ["D", "D9", "V", "Riposo", "Ferie"] };
         case "impostaEmail": db.email[io.codice] = a.email; salva(); return { haEmail: true, email: a.email };
-        case "colleghi": return utenti.filter((u) => u.codice !== io.codice).map((u) => ({ codice: u.codice, nome: u.nome, haEmail: !!(db.email[u.codice] ?? u.email) }));
+        case "colleghi": return tutti().filter((u) => u.codice !== io.codice && !(db.disattivati || []).includes(u.codice)).map((u) => ({ codice: u.codice, nome: u.nome, haEmail: !!(db.email[u.codice] ?? u.email) }));
         case "mie": return { inviate: db.richieste.filter((r) => r.matricola === io.codice), ricevute: db.richieste.filter((r) => r.collega === io.nome) };
         case "invia": {
-          const col = utenti.find((u) => u.codice === a.collegaCodice);
+          const col = tutti().find((u) => u.codice === a.collegaCodice);
           if (!(db.email[col.codice] ?? col.email)) throw new Error(`${col.nome} non si è ancora registrato/a nell'app. Chiedigli di effettuare il primo accesso.`);
           db.richieste.push({ ...riga("CT-" + Date.now(), io, col, a.dataCambio, a.turnoCeduto, a.turnoAcquisito, "In attesa"), note: a.note || "", timestamp: new Date().toISOString() });
           salva(); return { status: "ok", emailSent: true };
@@ -134,6 +142,22 @@ function motoreDemo() {
           r.noteCoordinatore = a.motivazione || ""; r.dataRisposta = fmt(new Date().toISOString()); salva();
           return { status: "ok", newStatus: r.stato };
         }
+        case "personale": coord();
+          return tutti().map((u) => ({ codice: u.codice, nome: u.nome, email: db.email[u.codice] ?? u.email, disattivato: (db.disattivati || []).includes(u.codice) }));
+        case "aggiungiPersona": {
+          coord();
+          db.disattivati = (db.disattivati || []).filter((c) => c !== a.codice);
+          const c = tutti().find((u) => u.codice === a.codice);
+          if (c) { salva(); return { giaPresente: true, nome: c.nome }; }
+          const nome = `${a.cognome} ${a.nome}`.trim().toUpperCase();
+          (db.nuovi ||= []).push({ codice: a.codice, nome, email: "" }); salva();
+          return { giaPresente: false, nome };
+        }
+        case "impostaEmailDi": coord(); db.email[a.codice] = a.email || ""; salva(); return { email: a.email };
+        case "disattiva": coord();
+          db.disattivati = (db.disattivati || []).filter((c) => c !== a.codice);
+          if (a.si !== false) db.disattivati.push(a.codice);
+          salva(); return { ok: true };
         case "reinvia": coord(); return { status: "ok", message: "Reinvio completato: 0 inviate" };
         case "csv": coord(); return "ID,Richiedente,Collega,Data Cambio,Stato\n" + db.richieste.map((r) => [r.id, r.richiedente, r.collega, r.dataCambio, r.stato].join(",")).join("\n");
         default: throw new Error("Funzione non disponibile: " + fn);

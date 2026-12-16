@@ -1,0 +1,1502 @@
+[
+ {
+  "id": 1,
+  "area": "ALS adulto",
+  "domanda": "Arresto con ritmo NON defibrillabile (asistolia/PEA): quando si somministra la prima adrenalina?",
+  "opzioni": [
+   "Dopo 10 minuti di RCP",
+   "Dopo il terzo ciclo di RCP",
+   "Solo dopo l'intubazione",
+   "Il prima possibile, 1 mg ev/io"
+  ],
+  "corretta": 3,
+  "spiegazione": "Nei ritmi non defibrillabili l'adrenalina 1 mg va data appena si ha un accesso, poi ogni 3-5 minuti.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Farmaci.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 2,
+  "area": "BLS adulto",
+  "domanda": "Un adulto è a terra e non risponde. Secondo ERC 2025, quando va chiamato il 112?",
+  "opzioni": [
+   "Solo dopo aver recuperato il DAE",
+   "Subito, per qualsiasi persona che non risponde, anche prima di aver valutato il respiro",
+   "Dopo 2 minuti di RCP",
+   "Solo dopo aver confermato l'assenza di respiro per 10 secondi"
+  ],
+  "corretta": 1,
+  "spiegazione": "Nel 2025 la chiamata si anticipa: chiunque non risponda va considerato a rischio di arresto e si chiama subito (meglio in vivavoce), valutando il respiro mentre si attende la risposta. Non serve più confermare prima il respiro anomalo.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Riconoscimento dell'arresto e allerta.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 3,
+  "area": "Circostanze speciali",
+  "domanda": "Anafilassi nell'adulto: dose di adrenalina intramuscolo?",
+  "opzioni": [
+   "5 mg intramuscolo",
+   "0,5 mg (0,5 mL di 1 mg/mL), ripetibile dopo 5 minuti se non migliora",
+   "1 mg ev in bolo come prima scelta",
+   "0,05 mg sottocute"
+  ],
+  "corretta": 1,
+  "spiegazione": "L'adrenalina IM nella faccia anterolaterale della coscia è il trattamento di prima linea; si ripete dopo 5 minuti se non c'è miglioramento.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Anafilassi.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 4,
+  "area": "Pediatria",
+  "domanda": "Bambino che non risponde e non respira normalmente: quante ventilazioni iniziali?",
+  "opzioni": [
+   "10 ventilazioni",
+   "Nessuna, solo compressioni",
+   "2 ventilazioni",
+   "5 ventilazioni di soccorso"
+  ],
+  "corretta": 3,
+  "spiegazione": "Nel bambino l'arresto è spesso ipossico: dopo l'apertura delle vie aeree si danno 5 ventilazioni iniziali, poi si prosegue con 15:2.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PBLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 5,
+  "area": "Post-ROSC",
+  "domanda": "Dopo il ROSC, quale obiettivo pressorio indicano le ERC 2025?",
+  "opzioni": [
+   "PAM 40-50 mmHg",
+   "PAS sempre > 180 mmHg",
+   "Nessun obiettivo pressorio",
+   "PAM di almeno 60-65 mmHg (evitando l'ipotensione, PAS > 100 mmHg)"
+  ],
+  "corretta": 3,
+  "spiegazione": "L'ipotensione dopo ROSC peggiora l'esito: si mantiene una PAM ≥ 60-65 mmHg con fluidi, vasopressori e inotropi secondo necessità.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Emodinamica.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 6,
+  "area": "ALS adulto",
+  "domanda": "Arresto in FV/TV senza polso: quando si somministra la prima adrenalina?",
+  "opzioni": [
+   "Dopo il primo shock",
+   "Dopo il terzo shock, 1 mg ev/io",
+   "Mai nei ritmi defibrillabili",
+   "Prima del primo shock"
+  ],
+  "corretta": 1,
+  "spiegazione": "Nei ritmi defibrillabili adrenalina 1 mg e amiodarone 300 mg si danno dopo il 3° shock; l'adrenalina si ripete ogni 3-5 minuti.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Farmaci.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 7,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Bradicardia sintomatica instabile nell'adulto: dose iniziale di atropina?",
+  "opzioni": [
+   "1 mg ev ripetibile fino a 10 mg",
+   "3 mg in bolo unico iniziale",
+   "500 microgrammi ev, ripetibili ogni 3-5 minuti fino a 3 mg",
+   "0,1 mg ev"
+  ],
+  "corretta": 2,
+  "spiegazione": "Atropina 0,5 mg ev, ripetibile fino a un massimo di 3 mg. Se inefficace: farmaci di seconda linea (isoprenalina, adrenalina) e pacing.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Bradiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 8,
+  "area": "ALS adulto",
+  "domanda": "Dose di amiodarone in FV/TVsp refrattaria nell'adulto:",
+  "opzioni": [
+   "150 mg dopo il 1° shock",
+   "5 mg/kg dopo ogni shock",
+   "900 mg in bolo unico",
+   "300 mg dopo il 3° shock, poi 150 mg dopo il 5° shock"
+  ],
+  "corretta": 3,
+  "spiegazione": "Amiodarone 300 mg ev dopo 3 shock, ulteriori 150 mg dopo 5 shock. Alternativa se non disponibile: lidocaina 100 mg, poi 50 mg.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Farmaci antiaritmici.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 9,
+  "area": "BLS adulto",
+  "domanda": "Quale profondità delle compressioni toraciche è raccomandata nell'adulto?",
+  "opzioni": [
+   "Almeno 3-4 cm",
+   "Un terzo del diametro antero-posteriore, senza limite massimo",
+   "Almeno 7 cm",
+   "Almeno 5 cm ma non oltre 6 cm"
+  ],
+  "corretta": 3,
+  "spiegazione": "Le compressioni efficaci nell'adulto sono profonde 5-6 cm. Meno di 5 cm riduce la perfusione, oltre 6 cm aumenta le lesioni senza beneficio.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Compressioni toraciche.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 10,
+  "area": "Circostanze speciali",
+  "domanda": "Gravidanza oltre le 20 settimane in arresto cardiaco: come si riduce la compressione aorto-cavale?",
+  "opzioni": [
+   "Dislocazione manuale dell'utero verso sinistra",
+   "Inclinare a destra la paziente",
+   "Posizione di Trendelenburg",
+   "Non serve alcuna manovra"
+  ],
+  "corretta": 0,
+  "spiegazione": "La dislocazione manuale dell'utero a sinistra permette compressioni efficaci ed è preferita all'inclinazione laterale.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Arresto in gravidanza.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 11,
+  "area": "Neonatale",
+  "domanda": "Neonato con FC < 60/min nonostante 30 secondi di ventilazione efficace:",
+  "opzioni": [
+   "Compressioni 15:2",
+   "Defibrillazione",
+   "Solo stimolazione tattile",
+   "Compressioni toraciche con rapporto 3:1"
+  ],
+  "corretta": 3,
+  "spiegazione": "Nel neonato si coordinano 3 compressioni e 1 ventilazione (circa 120 eventi al minuto), aumentando l'ossigeno.",
+  "fonte": "ERC Guidelines 2025 – Newborn Resuscitation and Support of Transition at Birth (Resuscitation 2025;215 Suppl 1). Sezione: Compressioni toraciche.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 12,
+  "area": "Primo soccorso",
+  "domanda": "Adulto cosciente con ostruzione grave delle vie aeree (non riesce a tossire efficacemente):",
+  "opzioni": [
+   "Posizione laterale di sicurezza",
+   "Spazzata digitale alla cieca",
+   "5 colpi interscapolari, poi 5 compressioni addominali, alternandoli",
+   "Solo far bere acqua"
+  ],
+  "corretta": 2,
+  "spiegazione": "Se la tosse è efficace si incoraggia a tossire; se inefficace si alternano 5 colpi dorsali e 5 compressioni addominali. Se perde coscienza si chiama il 112 e si inizia la RCP.",
+  "fonte": "ERC Guidelines 2025 – First Aid (Resuscitation 2025;215 Suppl 1). Sezione: Soffocamento.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 13,
+  "area": "Sistemi ed etica",
+  "domanda": "A partire da quale età le ERC 2025 raccomandano di insegnare la RCP nelle scuole?",
+  "opzioni": [
+   "Dai 14 anni, una volta sola",
+   "Dai 4-6 anni, con ripetizione annuale",
+   "Solo agli studenti di medicina",
+   "Solo dopo i 18 anni"
+  ],
+  "corretta": 1,
+  "spiegazione": "Le campagne 'Kids Save Lives' e 'World Restart a Heart' promuovono la formazione precoce e ripetuta per aumentare la RCP dei presenti.",
+  "fonte": "ERC Guidelines 2025 – Executive Summary (Resuscitation 2025;215 Suppl 1:110770): capitoli Systems Saving Lives, Ethics, Education. Sezione: Education.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117573/"
+ },
+ {
+  "id": 14,
+  "area": "Pediatria",
+  "domanda": "Rapporto compressioni:ventilazioni nella RCP pediatrica per operatori sanitari:",
+  "opzioni": [
+   "3:1",
+   "30:2",
+   "5:1",
+   "15:2"
+  ],
+  "corretta": 3,
+  "spiegazione": "Gli operatori sanitari usano 15:2 in lattanti e bambini. Il laico addestrato solo alla RCP dell'adulto può usare 30:2.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PBLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 15,
+  "area": "ALS adulto",
+  "domanda": "Se l'amiodarone non è disponibile, quale alternativa prevedono le ERC?",
+  "opzioni": [
+   "Magnesio 8 g in bolo",
+   "Adenosina 6 mg",
+   "Atropina 3 mg",
+   "Lidocaina 100 mg ev, poi 50 mg dopo il 5° shock"
+  ],
+  "corretta": 3,
+  "spiegazione": "La lidocaina è l'alternativa riconosciuta all'amiodarone nella FV/TVsp refrattaria.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Farmaci antiaritmici.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 16,
+  "area": "Post-ROSC",
+  "domanda": "Obiettivo di saturazione dopo ROSC, quando la SpO2 è affidabile:",
+  "opzioni": [
+   "80-85%",
+   "94-98%",
+   "100% sempre con FiO2 1",
+   "85-88%"
+  ],
+  "corretta": 1,
+  "spiegazione": "Sia l'ipossia sia l'iperossia sono dannose: dopo l'iniziale FiO2 elevata si titola l'ossigeno per una SpO2 del 94-98%.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Ossigenazione.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 17,
+  "area": "BLS adulto",
+  "domanda": "Qual è la frequenza raccomandata delle compressioni toraciche?",
+  "opzioni": [
+   "100-120 al minuto",
+   "80-100 al minuto",
+   "60-80 al minuto",
+   "120-140 al minuto"
+  ],
+  "corretta": 0,
+  "spiegazione": "La frequenza di 100-120/min è invariata. Più veloce di 120/min la profondità tende a ridursi e il riempimento del cuore peggiora.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Compressioni toraciche.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 18,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto cardiaco in gravidanza avanzata senza ROSC rapido:",
+  "opzioni": [
+   "Sospendere la RCP per trasferire in sala parto",
+   "Considerare l'isterotomia resuscitativa il prima possibile",
+   "Attendere 30 minuti prima di decidere",
+   "L'isterotomia non è mai indicata"
+  ],
+  "corretta": 1,
+  "spiegazione": "L'isterotomia resuscitativa migliora la RCP materna e può salvare il feto: va decisa ed eseguita il prima possibile sul posto.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Arresto in gravidanza.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 19,
+  "area": "ALS adulto",
+  "domanda": "Ogni quanto si ripete l'adrenalina durante l'arresto cardiaco nell'adulto?",
+  "opzioni": [
+   "Ogni minuto",
+   "Ogni 3-5 minuti",
+   "Ogni 10 minuti",
+   "Solo una volta"
+  ],
+  "corretta": 1,
+  "spiegazione": "Dopo la prima dose l'adrenalina 1 mg si ripete ogni 3-5 minuti (in pratica ogni due cicli) finché dura la RCP.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Farmaci.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 20,
+  "area": "Aritmie peri-arresto",
+  "domanda": "In quale paziente l'atropina va evitata nella bradicardia?",
+  "opzioni": [
+   "Paziente con intossicazione da organofosfati",
+   "Trapiantato di cuore",
+   "Paziente con blocco AV di I grado",
+   "Paziente giovane sportivo"
+  ],
+  "corretta": 1,
+  "spiegazione": "Nel cuore trapiantato (denervato) l'atropina è inefficace e può causare blocchi; si preferiscono aminofillina, isoprenalina o pacing.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Bradiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 21,
+  "area": "Pediatria",
+  "domanda": "Profondità delle compressioni nel lattante e nel bambino:",
+  "opzioni": [
+   "Metà del diametro del torace",
+   "Sempre 2 cm",
+   "Almeno un terzo del diametro antero-posteriore del torace (circa 4 cm nel lattante, 5 cm nel bambino)",
+   "Sempre 6-7 cm"
+  ],
+  "corretta": 2,
+  "spiegazione": "Si comprime almeno 1/3 del diametro AP, senza superare la profondità dell'adulto (6 cm).",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PBLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 22,
+  "area": "ALS adulto",
+  "domanda": "Energia del primo shock con defibrillatore bifasico (rettilineo o esponenziale troncato) nell'adulto:",
+  "opzioni": [
+   "Almeno 150 J",
+   "360 J sempre e solo monofasico",
+   "2 J/kg",
+   "50 J"
+  ],
+  "corretta": 0,
+  "spiegazione": "Primo shock almeno 150 J per le onde bifasiche rettilinee/esponenziali troncate; se il primo fallisce è ragionevole aumentare l'energia se il dispositivo lo consente. Se non si conoscono le impostazioni, usare l'energia massima.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 23,
+  "area": "BLS adulto",
+  "domanda": "Dove si posizionano le mani per le compressioni nell'adulto?",
+  "opzioni": [
+   "Sull'emitorace sinistro, sopra la punta del cuore",
+   "Sulla metà inferiore dello sterno, al centro del torace",
+   "Sul processo xifoideo",
+   "Sulla metà superiore dello sterno"
+  ],
+  "corretta": 1,
+  "spiegazione": "Il palmo di una mano va sulla metà inferiore dello sterno, l'altra mano sopra con le dita intrecciate, braccia tese e spalle sulla verticale del torace.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Compressioni toraciche.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 24,
+  "area": "Circostanze speciali",
+  "domanda": "Annegamento: come si inizia la rianimazione?",
+  "opzioni": [
+   "5 ventilazioni iniziali (con ossigeno se disponibile), poi RCP standard",
+   "Posizione laterale e attesa",
+   "Manovra di Heimlich per eliminare l'acqua",
+   "Solo compressioni senza ventilare"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'arresto da annegamento è ipossico: si inizia con 5 ventilazioni. Non servono manovre per drenare l'acqua dalle vie aeree.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Annegamento.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 25,
+  "area": "Post-ROSC",
+  "domanda": "Obiettivo di ventilazione dopo ROSC:",
+  "opzioni": [
+   "Iperventilazione con PaCO2 25 mmHg",
+   "Normocapnia (PaCO2 circa 35-45 mmHg / 4,5-6,0 kPa)",
+   "Nessun controllo della PaCO2",
+   "Ipercapnia permissiva > 60 mmHg"
+  ],
+  "corretta": 1,
+  "spiegazione": "L'ipocapnia causa vasocostrizione cerebrale e ischemia; si punta alla normocapnia con ventilazione protettiva (6-8 mL/kg di peso ideale).",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Ventilazione.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 26,
+  "area": "ALS adulto",
+  "domanda": "Quanto devono durare al massimo le pause pre e post shock?",
+  "opzioni": [
+   "Meno di 30 secondi",
+   "Non c'è un limite",
+   "Meno di 15 secondi",
+   "Meno di 5 secondi"
+  ],
+  "corretta": 3,
+  "spiegazione": "Si carica il defibrillatore durante le compressioni e la pausa per lo shock deve restare sotto i 5 secondi: ogni secondo di interruzione riduce la probabilità di successo.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 27,
+  "area": "Pediatria",
+  "domanda": "Tecnica di compressione nel lattante secondo ERC 2025:",
+  "opzioni": [
+   "Una mano sola",
+   "Due pollici con le mani che circondano il torace, anche per il soccorritore singolo",
+   "Due dita, sempre",
+   "Palmo di entrambe le mani"
+  ],
+  "corretta": 1,
+  "spiegazione": "Novità 2025: la tecnica a due pollici avvolgenti è raccomandata per tutti i lattanti, anche da soccorritore singolo; la tecnica a due dita è stata eliminata.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PBLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 28,
+  "area": "ALS adulto",
+  "domanda": "Quando sono indicati fino a 3 shock in rapida successione (stacked shocks)?",
+  "opzioni": [
+   "In ogni arresto extraospedaliero",
+   "FV/TVsp testimoniata e monitorata, con defibrillatore già disponibile",
+   "Nell'asistolia a onde fini",
+   "Quando la FV dura da più di 10 minuti"
+  ],
+  "corretta": 1,
+  "spiegazione": "Gli shock in sequenza sono riservati all'arresto testimoniato e monitorato (es. sala emodinamica, terapia intensiva). Ai fini dei farmaci contano come il primo shock.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 29,
+  "area": "BLS adulto",
+  "domanda": "Quale di questi respiri va considerato segno di arresto cardiaco?",
+  "opzioni": [
+   "Respiro regolare a 14 atti/min",
+   "Respiro agonico (gasping), lento o faticoso",
+   "Russamento in paziente che reagisce al dolore",
+   "Respiro rapido in paziente agitato che parla"
+  ],
+  "corretta": 1,
+  "spiegazione": "Il gasping è frequente nei primi minuti dell'arresto e spesso viene scambiato per respiro. Se in dubbio, si considera arresto e si inizia la RCP.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Riconoscimento dell'arresto.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 30,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto in ipotermia con temperatura centrale < 30 °C:",
+  "opzioni": [
+   "Adrenalina doppia dose",
+   "Si dichiara il decesso",
+   "Massimo 3 shock e adrenalina sospesa finché la temperatura non supera i 30 °C",
+   "Shock illimitati e adrenalina ogni 3 minuti"
+  ],
+  "corretta": 2,
+  "spiegazione": "Sotto i 30 °C cuore e farmaci rispondono poco e i farmaci si accumulano. Tra 30 e 35 °C gli intervalli dell'adrenalina si allungano.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Ipotermia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 31,
+  "area": "Neonatale",
+  "domanda": "Neonato che non respira alla nascita: quante insufflazioni iniziali?",
+  "opzioni": [
+   "Nessuna, solo ossigeno passivo",
+   "20 insufflazioni rapide",
+   "5 insufflazioni prolungate (inflation breaths)",
+   "1 sola insufflazione"
+  ],
+  "corretta": 2,
+  "spiegazione": "Le 5 insufflazioni iniziali servono ad aerare i polmoni pieni di liquido; poi si valuta la frequenza cardiaca.",
+  "fonte": "ERC Guidelines 2025 – Newborn Resuscitation and Support of Transition at Birth (Resuscitation 2025;215 Suppl 1). Sezione: Vie aeree e ventilazione.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 32,
+  "area": "Primo soccorso",
+  "domanda": "Emorragia esterna grave di un arto non controllata con la compressione diretta:",
+  "opzioni": [
+   "Applicare ghiaccio",
+   "Applicare un laccio emostatico (tourniquet)",
+   "Lasciare sanguinare per detergere",
+   "Sollevare l'arto e attendere"
+  ],
+  "corretta": 1,
+  "spiegazione": "La compressione diretta è il primo passo; se non basta in un'emorragia pericolosa per la vita di un arto si usa il tourniquet.",
+  "fonte": "ERC Guidelines 2025 – First Aid (Resuscitation 2025;215 Suppl 1). Sezione: Emorragie.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 33,
+  "area": "Sistemi ed etica",
+  "domanda": "Prevenzione dell'arresto in ospedale: cosa raccomandano le ERC?",
+  "opzioni": [
+   "Affidarsi solo all'esperienza individuale",
+   "Attendere l'arresto per chiamare il team",
+   "Misurare i parametri solo una volta al giorno",
+   "Sistemi di allerta precoce (track and trigger) con risposta rapida al deterioramento"
+  ],
+  "corretta": 3,
+  "spiegazione": "Rilevazione regolare dei parametri, punteggi di allerta (es. NEWS) e un team di risposta rapida riducono gli arresti in ospedale.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Prevenzione dell'arresto intraospedaliero.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 34,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Tachicardia con polso e segni di instabilità (shock, sincope, ischemia, scompenso). Trattamento iniziale?",
+  "opzioni": [
+   "Osservazione",
+   "Solo beta-bloccante orale",
+   "Cardioversione elettrica sincronizzata",
+   "Adenosina 6 mg come prima scelta in ogni caso"
+  ],
+  "corretta": 2,
+  "spiegazione": "Il paziente instabile con tachiaritmia va cardiovertito con shock sincronizzato (sedazione se cosciente), fino a 3 tentativi.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Tachiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 35,
+  "area": "ALS adulto",
+  "domanda": "Cosa si intende per FV refrattaria e quale manovra considerare?",
+  "opzioni": [
+   "FV che persiste dopo 3 shock consecutivi; considerare il cambio di vettore con piastre antero-posteriori",
+   "FV con fibrillazione fine; non defibrillare più",
+   "FV dopo adrenalina; ridurre l'energia",
+   "FV che dura più di 1 minuto; sospendere la RCP"
+  ],
+  "corretta": 0,
+  "spiegazione": "Dopo 3 shock senza successo si può cambiare il vettore: piastra anteriore a sinistra dello sterno e posteriore medialmente alla scapola sinistra.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 36,
+  "area": "Post-ROSC",
+  "domanda": "Gestione della temperatura nel paziente comatoso dopo ROSC secondo ERC 2025:",
+  "opzioni": [
+   "Ipotermia a 28 °C per 24 ore",
+   "Prevenire attivamente la febbre (temperatura ≤ 37,5 °C)",
+   "Riscaldamento attivo a 39 °C",
+   "Nessun controllo della temperatura"
+  ],
+  "corretta": 1,
+  "spiegazione": "Le ERC 2025 raccomandano di prevenire la febbre nei pazienti che restano in coma, mantenendo il controllo della temperatura per 36-72 ore; l'ipotermia profonda non è indicata.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Controllo della temperatura.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 37,
+  "area": "BLS adulto",
+  "domanda": "Un soccorritore laico non addestrato alle ventilazioni. Cosa deve fare?",
+  "opzioni": [
+   "Compressioni continue senza interruzioni (RCP con sole compressioni)",
+   "Non fare nulla fino all'arrivo dei soccorsi",
+   "Alternare 15 compressioni a una pausa di 5 secondi",
+   "Solo ventilazioni bocca a bocca"
+  ],
+  "corretta": 0,
+  "spiegazione": "Chi non è addestrato o non se la sente esegue compressioni continue; l'operatore della centrale guida la RCP con sole compressioni salvo che il chiamante sappia ventilare.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: RCP con sole compressioni.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 38,
+  "area": "Circostanze speciali",
+  "domanda": "Paziente ipotermico in arresto: quale strategia di riscaldamento è preferita?",
+  "opzioni": [
+   "Doccia calda",
+   "Trasporto in centro con ECLS (ECMO veno-arterioso)",
+   "Nessun riscaldamento",
+   "Riscaldamento con borse calde ai piedi"
+  ],
+  "corretta": 1,
+  "spiegazione": "L'ECLS permette circolazione e riscaldamento: va pianificato il trasporto verso un centro ECPR. Il punteggio HOPE aiuta a stimare la sopravvivenza.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Ipotermia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 39,
+  "area": "Pediatria",
+  "domanda": "Soccorritore singolo senza telefono di fronte a un bambino in arresto:",
+  "opzioni": [
+   "Correre subito a cercare il DAE",
+   "Chiamare e attendere senza RCP",
+   "Eseguire 1 minuto di RCP prima di allontanarsi per chiamare aiuto",
+   "Eseguire 10 minuti di RCP prima di chiamare"
+  ],
+  "corretta": 2,
+  "spiegazione": "Se non si ha un telefono, si dà 1 minuto di RCP e poi si chiama; chi ha il telefono chiama subito in vivavoce e comincia la RCP.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PBLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 40,
+  "area": "ALS adulto",
+  "domanda": "Paziente portatore di ICD/pacemaker: dove si posizionano le piastre?",
+  "opzioni": [
+   "Non si defibrilla mai",
+   "Solo sulla schiena",
+   "Ad almeno 8 cm dal dispositivo oppure in posizione alternativa (es. antero-posteriore)",
+   "Direttamente sopra il dispositivo"
+  ],
+  "corretta": 2,
+  "spiegazione": "Le piastre vanno tenute a più di 8 cm dal generatore per non danneggiarlo e non ridurre l'efficacia dello shock.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 41,
+  "area": "ALS adulto",
+  "domanda": "Accesso vascolare in arresto cardiaco nell'adulto secondo ERC 2025:",
+  "opzioni": [
+   "Sempre prima l'intraosseo",
+   "Tentare prima l'endovenoso; passare all'intraosseo se l'ev fallisce dopo 2 tentativi",
+   "Attendere un accesso venoso centrale",
+   "Somministrare i farmaci per via endotracheale"
+  ],
+  "corretta": 1,
+  "spiegazione": "Le ERC 2025 preferiscono la via ev come prima scelta; l'intraossea è l'alternativa quando l'ev non riesce rapidamente (due tentativi).",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Accesso vascolare.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 42,
+  "area": "BLS adulto",
+  "domanda": "Qual è il rapporto compressioni:ventilazioni nell'adulto per un soccorritore addestrato senza vie aeree avanzate?",
+  "opzioni": [
+   "30:1",
+   "5:1",
+   "15:2",
+   "30:2"
+  ],
+  "corretta": 3,
+  "spiegazione": "Nell'adulto senza via aerea avanzata si usa 30:2. Il 15:2 è il rapporto pediatrico per operatori sanitari.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Ventilazioni.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 43,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto cardiaco da iperkaliemia: cosa prevedono le ERC?",
+  "opzioni": [
+   "Calcio cloruro 10% 10 mL ev e bicarbonato 50 mmol, insulina-glucosio; considerare dialisi",
+   "Solo adrenalina ad alte dosi",
+   "Furosemide come unica terapia",
+   "Infusione di potassio"
+  ],
+  "corretta": 0,
+  "spiegazione": "In arresto iperkaliemico si somministrano calcio (protezione di membrana) e bicarbonato, insulina con glucosio per spostare il potassio e si valuta la dialisi.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Iperkaliemia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 44,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Cardioversione della fibrillazione atriale instabile secondo ERC 2025: energia iniziale?",
+  "opzioni": [
+   "Si inizia sempre con 70 J",
+   "Shock sincronizzato all'energia massima del defibrillatore",
+   "50 J asincrono",
+   "2 J/kg"
+  ],
+  "corretta": 1,
+  "spiegazione": "Per la FA le ERC 2025 indicano il primo shock sincronizzato alla massima energia; flutter e TPSV rispondono a energie più basse (70-120 J).",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Tachiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 45,
+  "area": "Post-ROSC",
+  "domanda": "Dopo ROSC con sopraslivellamento del tratto ST all'ECG:",
+  "opzioni": [
+   "Coronarografia urgente con eventuale PCI",
+   "Solo terapia medica",
+   "Trombolisi sistemica sempre",
+   "Coronarografia programmata dopo 7 giorni"
+  ],
+  "corretta": 0,
+  "spiegazione": "In presenza di STEMI dopo ROSC l'angiografia coronarica è prioritaria; senza ST elevato si valuta caso per caso in base al sospetto di occlusione.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Diagnosi e trattamento della causa.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 46,
+  "area": "Pediatria",
+  "domanda": "Energia di defibrillazione nel bambino:",
+  "opzioni": [
+   "4 J/kg (fino al massimo della dose adulto)",
+   "1 J/kg",
+   "10 J/kg",
+   "Sempre 360 J"
+  ],
+  "corretta": 0,
+  "spiegazione": "Shock a 4 J/kg; nella FV refrattaria dopo più di 5 shock si può aumentare gradualmente fino a 8 J/kg (massimo 360 J).",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PALS: defibrillazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 47,
+  "area": "ALS adulto",
+  "domanda": "Come si conferma il corretto posizionamento del tubo endotracheale in arresto?",
+  "opzioni": [
+   "Radiografia del torace immediata",
+   "Capnografia con onda persistente di ETCO2",
+   "Solo auscultazione del torace",
+   "Appannamento del tubo"
+  ],
+  "corretta": 1,
+  "spiegazione": "La capnografia a onda è il metodo raccomandato: una traccia di ETCO2 persistente conferma la posizione tracheale, anche durante la RCP.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Vie aeree.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 48,
+  "area": "ALS adulto",
+  "domanda": "Durante l'intubazione in RCP l'interruzione delle compressioni dovrebbe essere:",
+  "opzioni": [
+   "Irrilevante se l'operatore è esperto",
+   "Inferiore a 5 secondi",
+   "Al massimo 1 minuto",
+   "Inferiore a 30 secondi"
+  ],
+  "corretta": 1,
+  "spiegazione": "L'intubazione va eseguita solo da operatori con alto tasso di successo e con pause < 5 s; in alternativa si usa un presidio sovraglottico.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Vie aeree.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 49,
+  "area": "BLS adulto",
+  "domanda": "Come deve essere ogni ventilazione di soccorso nell'adulto?",
+  "opzioni": [
+   "Durata libera, purché si senta l'aria uscire",
+   "Della durata di 3 secondi, il più ampia possibile",
+   "Della durata di circa 1 secondo, con volume sufficiente a far sollevare il torace",
+   "Rapida e forzata per vincere le resistenze"
+  ],
+  "corretta": 2,
+  "spiegazione": "Insufflazioni di circa 1 secondo che sollevano visibilmente il torace. Volumi e pressioni eccessive gonfiano lo stomaco e aumentano il rischio di rigurgito.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Ventilazioni.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 50,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto cardiaco traumatico: priorità rispetto alle compressioni toraciche?",
+  "opzioni": [
+   "Defibrillare per primo",
+   "Trattare contemporaneamente le cause reversibili (emorragia, ipossia, pneumotorace iperteso, tamponamento)",
+   "Attendere l'arrivo in ospedale",
+   "Le compressioni hanno sempre la priorità assoluta"
+  ],
+  "corretta": 1,
+  "spiegazione": "Nell'arresto traumatico le compressioni da sole sono poco efficaci in ipovolemia: controllo dell'emorragia, ossigenazione e decompressione del torace hanno la priorità.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Arresto traumatico.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 51,
+  "area": "Neonatale",
+  "domanda": "Quale parametro guida principalmente la valutazione del neonato secondo ERC 2025?",
+  "opzioni": [
+   "Solo il colore della cute",
+   "Frequenza cardiaca, respiro, tono e risposta agli stimoli (meno peso al colore cutaneo)",
+   "Solo la saturazione",
+   "Il punteggio di Apgar a 10 minuti"
+  ],
+  "corretta": 1,
+  "spiegazione": "Le ERC 2025 riducono l'importanza del colore cutaneo; la frequenza cardiaca è l'indicatore chiave dell'efficacia della rianimazione.",
+  "fonte": "ERC Guidelines 2025 – Newborn Resuscitation and Support of Transition at Birth (Resuscitation 2025;215 Suppl 1). Sezione: Valutazione iniziale.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 52,
+  "area": "Primo soccorso",
+  "domanda": "Ustione termica: primo trattamento?",
+  "opzioni": [
+   "Applicare burro o olio",
+   "Ghiaccio direttamente sulla pelle",
+   "Bucare le bolle",
+   "Raffreddare con acqua corrente fresca per almeno 20 minuti"
+  ],
+  "corretta": 3,
+  "spiegazione": "Il raffreddamento precoce con acqua limita la profondità dell'ustione e il dolore; evitare ipotermia nelle ustioni estese.",
+  "fonte": "ERC Guidelines 2025 – First Aid (Resuscitation 2025;215 Suppl 1). Sezione: Ustioni.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 53,
+  "area": "Sistemi ed etica",
+  "domanda": "Presenza dei familiari durante la rianimazione:",
+  "opzioni": [
+   "È ammessa solo dopo il decesso",
+   "Può essere offerta, con un operatore dedicato al loro supporto",
+   "È sempre vietata",
+   "È obbligatoria"
+  ],
+  "corretta": 1,
+  "spiegazione": "Le ERC suggeriscono di offrire ai familiari la possibilità di assistere, con un membro del team che li accompagni e spieghi.",
+  "fonte": "ERC Guidelines 2025 – Executive Summary (Resuscitation 2025;215 Suppl 1:110770): capitoli Systems Saving Lives, Ethics, Education. Sezione: Ethics.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117573/"
+ },
+ {
+  "id": 54,
+  "area": "ALS adulto",
+  "domanda": "Una volta posizionata una via aerea avanzata (tubo), come si ventila?",
+  "opzioni": [
+   "30:2 senza variazioni",
+   "Solo ossigeno passivo senza ventilare",
+   "20 ventilazioni al minuto",
+   "Compressioni continue e 10 ventilazioni al minuto"
+  ],
+  "corretta": 3,
+  "spiegazione": "Con la via aerea avanzata si comprime senza pause e si ventila a 10 atti/min, ogni atto di circa 1 secondo, evitando l'iperventilazione.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Ventilazione.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 55,
+  "area": "Pediatria",
+  "domanda": "Dose di adrenalina in arresto cardiaco pediatrico:",
+  "opzioni": [
+   "100 microgrammi/kg",
+   "10 microgrammi/kg ev/io (max 1 mg)",
+   "1 mg/kg",
+   "0,1 mg/kg per via endotracheale come prima scelta"
+  ],
+  "corretta": 1,
+  "spiegazione": "Adrenalina 10 mcg/kg (0,1 mL/kg della soluzione 1:10.000), massimo 1 mg, ripetuta secondo l'algoritmo EPALS durante la RCP.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PALS: farmaci.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 56,
+  "area": "Post-ROSC",
+  "domanda": "Quando si esegue la valutazione prognostica neurologica multimodale dopo arresto?",
+  "opzioni": [
+   "Non prima di 72 ore dal ROSC, escludendo i fattori confondenti (es. sedazione)",
+   "Entro 6 ore dal ROSC",
+   "Dopo 24 ore senza considerare la sedazione",
+   "Al momento del ROSC"
+  ],
+  "corretta": 0,
+  "spiegazione": "La prognosi si formula con più strumenti (esame clinico, EEG, biomarcatori, imaging) a partire da 72 ore, per evitare previsioni errate.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Prognosi.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 57,
+  "area": "Aritmie peri-arresto",
+  "domanda": "TV con polso instabile: energia per lo shock sincronizzato iniziale?",
+  "opzioni": [
+   "Non si cardioverte la TV",
+   "120-150 J con incrementi successivi",
+   "10 J",
+   "360 J asincrono"
+  ],
+  "corretta": 1,
+  "spiegazione": "TV con polso: shock sincronizzato 120-150 J, aumentando se inefficace. Se 3 shock falliscono: amiodarone 300 mg in 10-20 min e nuovo tentativo.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Tachiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 58,
+  "area": "BLS adulto",
+  "domanda": "Ogni quanto è opportuno alternarsi nelle compressioni per limitare l'affaticamento?",
+  "opzioni": [
+   "Circa ogni 2 minuti",
+   "Ogni 30 secondi",
+   "Ogni 10 minuti",
+   "Solo quando chi comprime è esausto"
+  ],
+  "corretta": 0,
+  "spiegazione": "La qualità delle compressioni cala già dopo 1-2 minuti anche se il soccorritore non se ne accorge: ci si alterna ogni 2 minuti, in corrispondenza dell'analisi del ritmo.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Qualità della RCP.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 59,
+  "area": "Circostanze speciali",
+  "domanda": "Pneumotorace iperteso in arresto traumatico: intervento di scelta?",
+  "opzioni": [
+   "Decompressione del torace (toracostomia), bilaterale se necessario",
+   "Solo ossigeno in maschera",
+   "Pericardiocentesi",
+   "Drenaggio programmato dopo la TC"
+  ],
+  "corretta": 0,
+  "spiegazione": "La toracostomia semplice è più efficace dell'ago-decompressione nel paziente ventilato in arresto traumatico.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Arresto traumatico.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 60,
+  "area": "ALS adulto",
+  "domanda": "Con un presidio sovraglottico durante la RCP, quando tornare al rapporto 30:2?",
+  "opzioni": [
+   "Solo nei pazienti obesi",
+   "Sempre, il sovraglottico non permette compressioni continue",
+   "Se la perdita d'aria rende la ventilazione inadeguata",
+   "Mai"
+  ],
+  "corretta": 2,
+  "spiegazione": "Con il sovraglottico si può tentare la RCP continua; se c'è una perdita eccessiva e la ventilazione è inefficace si passa a 30:2 con pausa per ventilare.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Vie aeree.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 61,
+  "area": "ALS adulto",
+  "domanda": "Quali sono le \"4 T\" delle cause reversibili di arresto cardiaco?",
+  "opzioni": [
+   "Trauma, Tachicardia, Temperatura, Tossici",
+   "Trombosi, Tensione (pneumotorace iperteso), Tamponamento, Tossici",
+   "Trombosi, Tachiaritmia, Tamponamento, Trauma",
+   "Tensione, Temperatura, Tetania, Tossici"
+  ],
+  "corretta": 1,
+  "spiegazione": "4 I: ipossia, ipovolemia, ipo/iperkaliemia e altre alterazioni metaboliche, ipo/ipertermia. 4 T: trombosi (coronarica o polmonare), tensione (pneumotorace iperteso), tamponamento, tossici.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Cause reversibili.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 62,
+  "area": "Pediatria",
+  "domanda": "Dose di amiodarone nella FV/TVsp refrattaria pediatrica:",
+  "opzioni": [
+   "Non si usa nei bambini",
+   "1 mg/kg dopo il primo shock",
+   "5 mg/kg (max 300 mg) dopo il 3° e il 5° shock",
+   "15 mg/kg in bolo"
+  ],
+  "corretta": 2,
+  "spiegazione": "Amiodarone 5 mg/kg dopo il terzo shock e di nuovo dopo il quinto; l'alternativa è la lidocaina 1 mg/kg.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PALS: farmaci.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 63,
+  "area": "BLS adulto",
+  "domanda": "Durante l'analisi del ritmo e l'erogazione dello shock con il DAE:",
+  "opzioni": [
+   "Si tiene sollevato il capo della vittima",
+   "Nessuno deve toccare la vittima",
+   "Si continuano le compressioni per non perdere tempo",
+   "Si continuano le ventilazioni"
+  ],
+  "corretta": 1,
+  "spiegazione": "Durante analisi e shock nessuno tocca la vittima (sicurezza e assenza di artefatti); subito dopo lo shock si riprendono le compressioni senza ricontrollare il polso.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Uso del DAE.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 64,
+  "area": "Circostanze speciali",
+  "domanda": "Tossicità sistemica da anestetici locali con arresto: terapia specifica?",
+  "opzioni": [
+   "Emulsione lipidica 20% (bolo 1,5 mL/kg poi infusione)",
+   "Flumazenil",
+   "Naloxone",
+   "Glucagone"
+  ],
+  "corretta": 0,
+  "spiegazione": "Oltre all'ALS si somministra emulsione lipidica al 20%; si possono ripetere i boli, con dose massima cumulativa di circa 12 mL/kg.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Tossicologia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 65,
+  "area": "Post-ROSC",
+  "domanda": "Crisi convulsive dopo ROSC: quale farmaco antiepilettico citano le ERC 2025?",
+  "opzioni": [
+   "Fenitoina in profilassi a tutti",
+   "Nessun trattamento",
+   "Levetiracetam o valproato di sodio",
+   "Solo curaro"
+  ],
+  "corretta": 2,
+  "spiegazione": "Le crisi cliniche vanno trattate (levetiracetam o valproato come prima linea); la profilassi di routine non è raccomandata.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Neuroprotezione e crisi.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 66,
+  "area": "ALS adulto",
+  "domanda": "Ritmo e polso vanno controllati durante la RCP:",
+  "opzioni": [
+   "Ogni 30 secondi",
+   "Solo alla fine della rianimazione",
+   "Ogni 2 minuti",
+   "Ogni 5 minuti"
+  ],
+  "corretta": 2,
+  "spiegazione": "Si valutano ritmo (ed eventualmente polso se il ritmo è organizzato) a intervalli di 2 minuti, riducendo al minimo la pausa.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Algoritmo ALS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 67,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Tachicardia regolare a complessi stretti stabile, manovre vagali inefficaci. Farmaco di scelta?",
+  "opzioni": [
+   "Adenosina in bolo rapido ev (6 mg, poi 12 mg, poi 18 mg)",
+   "Atropina 0,5 mg",
+   "Amiodarone 300 mg in bolo rapido",
+   "Adrenalina 1 mg"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'adenosina va data in bolo rapido seguito da flush, con monitoraggio ECG continuo; il paziente va avvisato del possibile malessere transitorio.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Tachiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 68,
+  "area": "ALS adulto",
+  "domanda": "Sospetta embolia polmonare come causa dell'arresto: dopo la trombolisi,",
+  "opzioni": [
+   "Non si esegue trombolisi in corso di RCP",
+   "Proseguire la RCP solo 10 minuti",
+   "Interrompere la RCP dopo 5 minuti se non c'è ROSC",
+   "Considerare di proseguire la RCP per 60-90 minuti"
+  ],
+  "corretta": 3,
+  "spiegazione": "La trombolisi in arresto da EP sospetta o accertata richiede tempo per agire: in pazienti selezionati si considera RCP per 60-90 minuti.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Cause reversibili: trombosi.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 69,
+  "area": "BLS adulto",
+  "domanda": "Con due soccorritori presenti, mentre si applicano le piastre del DAE:",
+  "opzioni": [
+   "Si continuano le compressioni toraciche",
+   "Si sospende la RCP fino all'analisi",
+   "Si valuta il polso carotideo",
+   "Si eseguono solo ventilazioni"
+  ],
+  "corretta": 0,
+  "spiegazione": "Le pause vanno ridotte al minimo: uno comprime mentre l'altro accende il DAE e applica le piastre sul torace nudo.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Uso del DAE.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 70,
+  "area": "Circostanze speciali",
+  "domanda": "Persona obesa in arresto cardiaco: cosa cambia nella RCP?",
+  "opzioni": [
+   "Non si defibrilla",
+   "Si dimezza la frequenza delle compressioni",
+   "Si raddoppia la dose di adrenalina",
+   "Nulla: si seguono BLS e ALS standard"
+  ],
+  "corretta": 3,
+  "spiegazione": "Le ERC 2025 non prevedono modifiche all'algoritmo; contano l'alternanza frequente dei soccorritori e l'esperienza nella gestione delle vie aeree.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Obesità.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 71,
+  "area": "Neonatale",
+  "domanda": "Bicarbonato di sodio nella rianimazione neonatale secondo ERC 2025:",
+  "opzioni": [
+   "Si dà prima dell'adrenalina",
+   "È il primo farmaco da usare",
+   "Non è più raccomandato",
+   "Si dà a tutti i neonati prematuri"
+  ],
+  "corretta": 2,
+  "spiegazione": "Le ERC 2025 eliminano il bicarbonato dalla rianimazione neonatale per mancanza di benefici.",
+  "fonte": "ERC Guidelines 2025 – Newborn Resuscitation and Support of Transition at Birth (Resuscitation 2025;215 Suppl 1). Sezione: Farmaci.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 72,
+  "area": "Primo soccorso",
+  "domanda": "Persona cosciente con ipoglicemia sintomatica che può deglutire:",
+  "opzioni": [
+   "Farle fare attività fisica",
+   "Somministrare zuccheri per bocca (es. 15-20 g di glucosio in tavolette)",
+   "Somministrare insulina",
+   "Non dare nulla per bocca"
+  ],
+  "corretta": 1,
+  "spiegazione": "Il glucosio orale corregge rapidamente l'ipoglicemia; si rivaluta dopo circa 15 minuti e si ripete se necessario.",
+  "fonte": "ERC Guidelines 2025 – First Aid (Resuscitation 2025;215 Suppl 1). Sezione: Ipoglicemia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 73,
+  "area": "Sistemi ed etica",
+  "domanda": "Dopo una rianimazione, le ERC 2025 danno più attenzione a:",
+  "opzioni": [
+   "Solo la compilazione dei moduli",
+   "Nessuna attività",
+   "Debriefing del team e supporto della salute mentale dei soccorritori",
+   "La ricerca del colpevole"
+  ],
+  "corretta": 2,
+  "spiegazione": "Il debriefing migliora le prestazioni future; le ERC 2025 sottolineano anche il benessere psicologico di soccorritori e operatori.",
+  "fonte": "ERC Guidelines 2025 – Executive Summary (Resuscitation 2025;215 Suppl 1:110770): capitoli Systems Saving Lives, Ethics, Education. Sezione: Ethics / Education.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117573/"
+ },
+ {
+  "id": 74,
+  "area": "Pediatria",
+  "domanda": "Bolo di liquidi nel bambino in shock secondo ERC 2025:",
+  "opzioni": [
+   "10 mL/kg di cristalloide bilanciato, rivalutando dopo ogni bolo",
+   "40 mL/kg rapidi senza rivalutare",
+   "Nessun fluido, solo vasopressori",
+   "Solo glucosata 5%"
+  ],
+  "corretta": 0,
+  "spiegazione": "Boli da 10 mL/kg (fino a 500 mL negli adolescenti) con rivalutazione frequente per evitare il sovraccarico.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: Shock.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 75,
+  "area": "ALS adulto",
+  "domanda": "Il valore di ETCO2 basso durante la RCP:",
+  "opzioni": [
+   "Impone di sospendere subito la RCP",
+   "Indica sempre intubazione esofagea",
+   "Non ha alcun significato",
+   "Non deve essere usato da solo per decidere di interrompere la rianimazione"
+  ],
+  "corretta": 3,
+  "spiegazione": "L'ETCO2 aiuta a valutare qualità della RCP e ROSC, ma un valore basso isolato non basta a sospendere la rianimazione.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Monitoraggio.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 76,
+  "area": "Post-ROSC",
+  "domanda": "Dopo un arresto extraospedaliero non traumatico, dove dovrebbe essere trattato l'adulto secondo ERC 2025?",
+  "opzioni": [
+   "In un centro per l'arresto cardiaco (cardiac arrest centre)",
+   "In qualsiasi reparto di medicina",
+   "Nel pronto soccorso più vicino sempre e comunque",
+   "A domicilio"
+  ],
+  "corretta": 0,
+  "spiegazione": "Le ERC 2025 raccomandano il trasporto e la presa in carico in centri dedicati con emodinamica, terapia intensiva e percorsi strutturati.",
+  "fonte": "ERC Guidelines 2025 – Executive Summary (Resuscitation 2025;215 Suppl 1:110770): capitoli Systems Saving Lives, Ethics, Education. Sezione: Systems Saving Lives.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117573/"
+ },
+ {
+  "id": 77,
+  "area": "BLS adulto",
+  "domanda": "All'inizio di un arresto cardiaco compaiono brevi movimenti simili a convulsioni. Cosa fare?",
+  "opzioni": [
+   "Mettere in posizione laterale di sicurezza e attendere",
+   "Somministrare subito una benzodiazepina",
+   "Inserire un oggetto tra i denti",
+   "Al termine dei movimenti valutare il respiro e, se anomalo, iniziare la RCP"
+  ],
+  "corretta": 3,
+  "spiegazione": "Un breve episodio simil-convulsivo può essere il primo segno di arresto. Finiti i movimenti si valuta il respiro: se assente o anomalo si comincia la RCP.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Riconoscimento dell'arresto.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 78,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto durante emodialisi: cosa fare con la macchina?",
+  "opzioni": [
+   "Fermare la dialisi, restituire il volume ematico e scollegare se non a prova di defibrillazione, mantenendo l'accesso per i farmaci",
+   "Continuare la dialisi alla massima velocità",
+   "Non defibrillare mai il dializzato",
+   "Rimuovere subito la fistola"
+  ],
+  "corretta": 0,
+  "spiegazione": "Si ferma l'ultrafiltrazione, si restituisce il sangue/volume e si usa l'accesso vascolare per i farmaci. L'iperkaliemia è una causa da considerare.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Emodialisi.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 79,
+  "area": "ALS adulto",
+  "domanda": "Paziente in arresto con linea arteriosa già in sede (es. terapia intensiva). Come si può dosare l'adrenalina?",
+  "opzioni": [
+   "Solo in infusione a 1 mcg/min",
+   "5 mg in bolo",
+   "A boli ev frazionati di 50-100 microgrammi",
+   "Sempre 1 mg in bolo, senza alternative"
+  ],
+  "corretta": 2,
+  "spiegazione": "Nei pazienti monitorati con arteria le ERC 2025 consentono di iniziare con piccoli boli di 50-100 mcg titolati sulla risposta pressoria.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: RCP guidata dalla fisiologia.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 80,
+  "area": "Pediatria",
+  "domanda": "Bambino con bradicardia < 60/min e segni di scarsa perfusione nonostante ossigenazione e ventilazione:",
+  "opzioni": [
+   "Dare solo atropina e osservare",
+   "Iniziare le compressioni toraciche",
+   "Defibrillare",
+   "Attendere la normalizzazione spontanea"
+  ],
+  "corretta": 1,
+  "spiegazione": "La bradicardia con ipoperfusione nel bambino è un pre-arresto: si inizia la RCP e si somministra adrenalina.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: PALS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 81,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Blocco AV di alto grado con QRS largo e instabilità emodinamica:",
+  "opzioni": [
+   "L'atropina è poco efficace: preparare pacing (transcutaneo come ponte, poi transvenoso)",
+   "Si somministra adenosina",
+   "L'atropina è sempre risolutiva",
+   "Si attende la risoluzione spontanea"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nei blocchi infranodali a QRS largo l'atropina raramente funziona; serve pacing precoce, con farmaci di seconda linea come ponte.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Bradiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 82,
+  "area": "ALS adulto",
+  "domanda": "Durante la RCP il paziente mostra segni di coscienza indotta dalla RCP (movimenti, apertura occhi). Cosa raccomandano le ERC 2025?",
+  "opzioni": [
+   "Ignorare il fenomeno",
+   "Somministrare solo curaro",
+   "Considerare piccole dosi di sedativi/analgesici; mai bloccanti neuromuscolari da soli",
+   "Sospendere le compressioni"
+  ],
+  "corretta": 2,
+  "spiegazione": "Novità 2025: la coscienza indotta dalla RCP può essere trattata con piccole dosi di sedativi o analgesici (es. ketamina, fentanyl, midazolam), mai con il solo miorilassante.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Coscienza indotta dalla RCP.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 83,
+  "area": "BLS adulto",
+  "domanda": "Cosa deve fare l'operatore di centrale 112 quando sospetta un arresto cardiaco?",
+  "opzioni": [
+   "Chiedere di misurare la pressione",
+   "Raccogliere prima anamnesi e farmaci della vittima",
+   "Chiedere di attendere l'ambulanza senza toccare la vittima",
+   "Guidare il chiamante nella RCP e indicargli il DAE più vicino"
+  ],
+  "corretta": 3,
+  "spiegazione": "La RCP guidata al telefono e l'invio di DAE e first responder volontari sono parte integrante della catena della sopravvivenza.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Ruolo della centrale operativa.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 84,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto dopo cardiochirurgia (entro 10 giorni) non risolto con 3 shock:",
+  "opzioni": [
+   "Solo adrenalina 1 mg ogni 3 minuti",
+   "Trasferire in altra struttura",
+   "Risternotomia precoce, entro circa 5 minuti",
+   "Attendere 30 minuti di RCP"
+  ],
+  "corretta": 2,
+  "spiegazione": "Dopo cardiochirurgia la causa è spesso meccanica (tamponamento, sanguinamento): la riapertura precoce dello sterno è salvavita. Le dosi di adrenalina sono più basse (0,05-0,1 mg).",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Cardiochirurgia.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 85,
+  "area": "Post-ROSC",
+  "domanda": "Follow-up dei sopravvissuti all'arresto cardiaco secondo le ERC 2025:",
+  "opzioni": [
+   "Nessun follow-up se dimesso",
+   "Visita solo su richiesta del paziente",
+   "Valutazione strutturata entro 3 mesi su aspetti fisici, cognitivi ed emotivi",
+   "Solo un ECG a 1 anno"
+  ],
+  "corretta": 2,
+  "spiegazione": "La qualità di vita dopo l'arresto diventa parte della catena della sopravvivenza: screening dei deficit e riabilitazione.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Riabilitazione e follow-up.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 86,
+  "area": "ALS adulto",
+  "domanda": "Quando è indicato il dispositivo per compressioni meccaniche?",
+  "opzioni": [
+   "Sempre, in tutti gli arresti",
+   "Quando le compressioni manuali di qualità non sono praticabili o mettono a rischio la sicurezza dei soccorritori",
+   "Mai, è controindicato",
+   "Solo nell'arresto pediatrico"
+  ],
+  "corretta": 1,
+  "spiegazione": "Non è superiore alla RCP manuale di qualità; è utile durante trasporto, procedure (es. angiografia) o RCP prolungata.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Compressioni meccaniche.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 87,
+  "area": "Pediatria",
+  "domanda": "Lattante con ostruzione grave da corpo estraneo, ancora cosciente:",
+  "opzioni": [
+   "5 compressioni addominali (Heimlich)",
+   "5 colpi dorsali alternati a 5 compressioni toraciche",
+   "Spazzata digitale alla cieca",
+   "Solo ventilazioni"
+  ],
+  "corretta": 1,
+  "spiegazione": "Nel lattante non si fanno compressioni addominali: si alternano colpi dorsali e compressioni toraciche (con la stessa presa a due pollici). Se perde coscienza si inizia la RCP.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: Ostruzione da corpo estraneo.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 88,
+  "area": "ALS adulto",
+  "domanda": "La RCP extracorporea (ECPR):",
+  "opzioni": [
+   "Non è citata nelle linee guida",
+   "Va attivata solo dopo 2 ore di RCP",
+   "Può essere considerata in pazienti selezionati quando la RCP convenzionale fallisce, in centri attrezzati",
+   "È la prima scelta in ogni arresto"
+  ],
+  "corretta": 2,
+  "spiegazione": "L'ECPR è una terapia di salvataggio per pazienti selezionati (es. arresto testimoniato con causa potenzialmente reversibile) in sistemi organizzati.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: ECPR.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 89,
+  "area": "BLS adulto",
+  "domanda": "Secondo ERC, la RCP dei presenti associata alla defibrillazione precoce può:",
+  "opzioni": [
+   "Raddoppiare o quadruplicare la probabilità di sopravvivenza",
+   "Essere utile solo nei bambini",
+   "Non modificare la sopravvivenza",
+   "Aumentarla solo del 5%"
+  ],
+  "corretta": 0,
+  "spiegazione": "Ogni minuto senza RCP e defibrillazione riduce la sopravvivenza; l'intervento dei presenti è l'anello che più la aumenta.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Importanza della RCP dei presenti.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 90,
+  "area": "Circostanze speciali",
+  "domanda": "Arresto da sospetta trombosi coronarica con ROSC stabile e ST sopraslivellato:",
+  "opzioni": [
+   "Trombolisi solo dopo 24 ore",
+   "Coronarografia programmata a 1 mese",
+   "Angioplastica (PCI) entro 120 minuti dalla diagnosi",
+   "Nessun intervento coronarico"
+  ],
+  "corretta": 2,
+  "spiegazione": "La riperfusione rapida con PCI è il trattamento di scelta; se non disponibile in tempo si considera la fibrinolisi.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Trombosi coronarica.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 91,
+  "area": "Neonatale",
+  "domanda": "Fuori dall'ospedale, fino a che età si applica il protocollo di rianimazione neonatale (NLS)?",
+  "opzioni": [
+   "Fino a 28 giorni",
+   "Solo in sala parto",
+   "Fino a 24 ore di vita",
+   "Fino a 1 anno"
+  ],
+  "corretta": 2,
+  "spiegazione": "Le ERC 2025 includono esplicitamente la rianimazione neonatale extraospedaliera; il clinico può comunque usare l'algoritmo (NLS o PLS) che conosce meglio.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: Ambito NLS/PLS.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 92,
+  "area": "Primo soccorso",
+  "domanda": "Persona che non risponde ma respira normalmente (senza trauma sospetto):",
+  "opzioni": [
+   "Farla sedere",
+   "Posizione laterale di sicurezza e monitoraggio continuo del respiro",
+   "Lasciarla sola mentre si cerca aiuto lontano",
+   "Iniziare subito le compressioni"
+  ],
+  "corretta": 1,
+  "spiegazione": "La posizione laterale mantiene pervie le vie aeree; il respiro va ricontrollato di continuo e, se diventa anomalo, si inizia la RCP.",
+  "fonte": "ERC Guidelines 2025 – First Aid (Resuscitation 2025;215 Suppl 1). Sezione: Posizione di recupero.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 93,
+  "area": "Sistemi ed etica",
+  "domanda": "Quale strumento migliora la qualità della RCP durante formazione e pratica?",
+  "opzioni": [
+   "Nessuno strumento è utile",
+   "Dispositivi di feedback su profondità, frequenza e rilascio delle compressioni",
+   "Contare a mente senza riferimenti",
+   "Musica di sottofondo a caso"
+  ],
+  "corretta": 1,
+  "spiegazione": "I dispositivi di feedback e il debriefing sui dati registrati aiutano a mantenere compressioni di qualità; utili anche nei retraining frequenti.",
+  "fonte": "ERC Guidelines 2025 – Executive Summary (Resuscitation 2025;215 Suppl 1:110770): capitoli Systems Saving Lives, Ethics, Education. Sezione: Education.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117573/"
+ },
+ {
+  "id": 94,
+  "area": "Aritmie peri-arresto",
+  "domanda": "Prima di diagnosticare un'asistolia è importante:",
+  "opzioni": [
+   "Fare uno shock di prova",
+   "Somministrare atropina 3 mg",
+   "Verificare la presenza di onde P sull'ECG",
+   "Aumentare il guadagno del volume dell'allarme"
+  ],
+  "corretta": 2,
+  "spiegazione": "La presenza di onde P senza QRS indica un blocco AV completo (asistolia ventricolare) che può rispondere al pacing; controllare anche derivazioni e connessioni.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Bradiaritmie.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 95,
+  "area": "ALS adulto",
+  "domanda": "Prima di erogare lo shock, dove deve trovarsi la maschera o la fonte di ossigeno?",
+  "opzioni": [
+   "Appoggiata sul torace",
+   "Non importa",
+   "Sotto la piastra destra",
+   "Ad almeno 1 metro dal torace del paziente"
+  ],
+  "corretta": 3,
+  "spiegazione": "L'ossigeno libero vicino alle piastre aumenta il rischio di incendio: maschere e pallone non connessi a tubo/sovraglottico vanno allontanati di almeno 1 m.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Defibrillazione sicura.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ },
+ {
+  "id": 96,
+  "area": "Post-ROSC",
+  "domanda": "Approccio iniziale al paziente dopo ROSC:",
+  "opzioni": [
+   "Trasferimento senza monitoraggio",
+   "Approccio ABCDE con ossigeno, ECG a 12 derivazioni e ricerca della causa",
+   "Attesa di 1 ora prima di ogni intervento",
+   "Estubazione immediata"
+  ],
+  "corretta": 1,
+  "spiegazione": "Subito dopo il ROSC: stabilizzare vie aeree, respiro e circolo, ECG a 12 derivazioni, trattare la causa e pianificare le cure intensive.",
+  "fonte": "ERC Guidelines 2025 – Post-resuscitation care (Resuscitation 2025;215 Suppl 1). Sezione: Approccio immediato.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 97,
+  "area": "Pediatria",
+  "domanda": "Ipoglicemia nel bambino che non può assumere zuccheri per bocca: dose di glucosio ev secondo ERC 2025?",
+  "opzioni": [
+   "1 g/kg di glucosio al 50%",
+   "Solo glucagone sempre",
+   "0,02 g/kg",
+   "0,2 g/kg (2 mL/kg di glucosio al 10%)"
+  ],
+  "corretta": 3,
+  "spiegazione": "La dose del bolo di glucosio è stata ridotta a 0,2 g/kg rispetto al 2021, ricontrollando la glicemia dopo il trattamento.",
+  "fonte": "ERC Guidelines 2025 – Paediatric Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi PBLSD/EPALS. Sezione: Ipoglicemia.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117571/"
+ },
+ {
+  "id": 98,
+  "area": "BLS adulto",
+  "domanda": "Durante le compressioni è importante:",
+  "opzioni": [
+   "Comprimere più a lungo di quanto si rilasci",
+   "Permettere la completa riespansione del torace dopo ogni compressione",
+   "Sollevare le mani dal torace dopo ogni compressione",
+   "Appoggiarsi al torace tra una compressione e l'altra"
+  ],
+  "corretta": 1,
+  "spiegazione": "La riespansione completa permette il ritorno venoso al cuore. Restare appoggiati (leaning) riduce la perfusione coronarica e cerebrale.",
+  "fonte": "ERC Guidelines 2025 – Adult Basic Life Support (Resuscitation 2025;215 Suppl 1). Recepite da IRC nei corsi BLSD. Sezione: Compressioni toraciche.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 99,
+  "area": "Circostanze speciali",
+  "domanda": "Embolia polmonare sospetta in paziente non in arresto, durante la diagnosi:",
+  "opzioni": [
+   "Solo diuretico",
+   "Nessuna terapia fino alla TC",
+   "Aspirina 1 g",
+   "Eparina 80 UI/kg ev se non ci sono controindicazioni"
+  ],
+  "corretta": 3,
+  "spiegazione": "In attesa della conferma diagnostica si inizia l'anticoagulazione; in arresto da EP sospetta si considera la fibrinolisi.",
+  "fonte": "ERC Guidelines 2025 – Special Circumstances (Resuscitation 2025;215 Suppl 1). Sezione: Embolia polmonare.",
+  "link": "https://cprguidelines.eu/"
+ },
+ {
+  "id": 100,
+  "area": "ALS adulto",
+  "domanda": "Ecografia (POCUS) durante la RCP:",
+  "opzioni": [
+   "Solo da operatori esperti e senza prolungare le pause delle compressioni",
+   "Si esegue fermando la RCP per 30 secondi",
+   "Diagnostica di EP con la sola dilatazione del ventricolo destro",
+   "Obbligatoria in ogni arresto"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'ecografia può aiutare a riconoscere cause reversibili ma non deve allungare le interruzioni; la sola dilatazione del VD non basta per diagnosticare l'EP.",
+  "fonte": "ERC Guidelines 2025 – Adult Advanced Life Support (Soar J et al., Resuscitation 2025;215 Suppl 1:110769). Recepite da IRC nei corsi ALS/ILS. Sezione: Ecografia in arresto.",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41117572/"
+ }
+]

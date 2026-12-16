@@ -1,6 +1,8 @@
 // Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
 import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
-import { apriCambiTurno, chiudiCambiTurno, visibileA } from "./cambiturno.js";
+import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from "./cambiturno.js";
+import { statoQuiz, apriQuiz } from "./quiz.js";
+import { apriPersonale } from "./personale.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -51,6 +53,14 @@ async function creaApiSupabase() {
     async tuttiProfili() { return ok(await sb.from("profili").select("*").order("cognome")); },
     async tuttiAttestati() { return ok(await sb.from("attestati").select("*")); },
     async riepilogoAnonimo() { return ok(await sb.rpc("riepilogo_anonimo")); },
+    // Gestione personale: le funzioni gp_* rispondono solo al coordinatore (controllo nel database)
+    async creaPersona(d) {
+      return ok(await sb.rpc("gp_crea_persona", { p_codice: d.codice, p_cognome: d.cognome, p_nome: d.nome, p_ruolo: d.ruolo, p_password: d.password }));
+    },
+    async impostaAttivo(id, si) { ok(await sb.rpc("gp_imposta_attivo", { p_id: id, p_attivo: si })); },
+    async reimpostaPassword(id, pw) { ok(await sb.rpc("gp_reimposta_password", { p_id: id, p_password: pw })); },
+    // Chiamata generica alle funzioni del database (usata dal quiz)
+    async rpc(nome, arg) { return ok(await sb.rpc(nome, arg)); },
     async biblioteca() { return ok(await sb.from("biblioteca").select("*").order("categoria").order("titolo")); },
     async aggiungiDocumento(v, file) {
       if (v.tipo === "link") return ok(await sb.from("biblioteca").insert(v));
@@ -137,11 +147,13 @@ function creaApiDemo() {
     async accedi(codice, password) {
       const m = codice.trim().toUpperCase();
       if (db.password[m] !== password) throw new Error("Codice o password errata.");
-      db.sessione = db.profili.find((p) => p.codice === m).id; salva();
+      const p = db.profili.find((x) => x.codice === m);
+      if (!p.attivo) throw new Error("Utente disattivato. Rivolgiti al coordinatore.");
+      db.sessione = p.id; salva();
       return copia(io());
     },
     async esci() { db.sessione = null; salva(); },
-    async cambiaPassword(pw) { const p = io(); db.password[p.codice] = pw; p.deve_cambiare_password = false; salva(); },
+    async cambiaPassword(pw) { const p = io(); db.password[p.codice] = pw; p.deve_cambiare_password = false; p.primo_accesso = false; salva(); },
     async impostaAvatar(id) {
       if (!AVATAR.includes(id)) throw new Error("Avatar non valido");
       io().avatar = id; salva();
@@ -181,6 +193,31 @@ function creaApiDemo() {
       return { totale: attivi.length, corsi: corsiOut, altri: jolly.length, altri_persone: chi.length,
         altri_icone: chi.filter((p) => p.mostra_avatar).map((p) => p.avatar) };
     },
+    async creaPersona(d) {
+      if (io()?.ruolo !== "coordinatore") throw new Error("Funzione riservata al coordinatore.");
+      const codice = d.codice.trim().toUpperCase();
+      if (!/^[A-Z0-9]{1,20}$/.test(codice)) throw new Error("Codice non valido: solo lettere e numeri, senza spazi.");
+      if (!["infermiere", "referente"].includes(d.ruolo)) throw new Error("Ruolo non valido.");
+      if ((d.password || "").length < 4) throw new Error("La password provvisoria deve avere almeno 4 caratteri.");
+      const c = db.profili.find((p) => p.codice === codice);
+      if (c) throw new Error(`Il codice ${codice} è già usato da ${c.cognome} ${c.nome}.`);
+      const p = { id: "n" + db.prossimoId++, codice, cognome: d.cognome, nome: d.nome, ruolo: d.ruolo, attivo: true,
+        avatar: AVATAR[Math.floor(Math.random() * AVATAR.length)], deve_cambiare_password: false, primo_accesso: true };
+      db.profili.push(p); db.password[codice] = d.password; salva();
+      return copia(p);
+    },
+    async impostaAttivo(id, si) {
+      if (io()?.ruolo !== "coordinatore") throw new Error("Funzione riservata al coordinatore.");
+      const p = db.profili.find((x) => x.id === id);
+      if (p.id === io().id || p.ruolo === "coordinatore") throw new Error("Operazione non consentita.");
+      p.attivo = !!si; salva();
+    },
+    async reimpostaPassword(id, pw) {
+      if (io()?.ruolo !== "coordinatore") throw new Error("Funzione riservata al coordinatore.");
+      const p = db.profili.find((x) => x.id === id);
+      if (p.id === io().id || p.ruolo === "coordinatore") throw new Error("Operazione non consentita.");
+      db.password[p.codice] = pw; p.primo_accesso = true; salva();
+    },
     async biblioteca() { return copia(db.biblioteca || []); },
     async aggiungiDocumento(v, file) {
       if (!responsabile()) throw new Error("Solo coordinatore e referenti possono aggiungere documenti.");
@@ -218,6 +255,7 @@ function traduciErrore(msg) {
   if (/should be at least/i.test(msg)) return "La password è troppo corta.";
   if (/same.*password|different from the old/i.test(msg)) return "La nuova password deve essere diversa da quella iniziale.";
   if (/row-level security/i.test(msg)) return "Operazione non consentita.";
+  if (/banned/i.test(msg)) return "Utente disattivato. Rivolgiti al coordinatore.";
   return msg;
 }
 
@@ -277,11 +315,13 @@ async function avvio() {
 async function instrada() {
   ["#vista-login", "#vista-password", "#vista-principale", "#avviso-uso"].forEach((s) => mostra($(s), false));
   mostra($("#barra"), !!io);
+  mostra($("#btn-password"), true); impostaVistaPassword(false);
   if (!io) { mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); return; }
   mostra($("#avviso-uso"), false);
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
+  if (io.primo_accesso) { apriPrimoAccesso(); return; }
 
   corsi = await api.corsi();
   mappaCorsi = Object.fromEntries(corsi.map((c) => [c.id, c]));
@@ -294,8 +334,15 @@ async function instrada() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   mostra($("#scheda-panoramica"), true); // il riepilogo (anonimo per gli infermieri) e' per tutti
   mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
+  mostra($("#scheda-personale"), io.ruolo === "coordinatore");
+  mostra($("#scheda-quiz"), false);
   mostra($("#vista-principale"), true);
   cambiaScheda("miei");
+  // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
+  statoQuiz({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((q) => {
+    mostra($("#scheda-quiz"), q.visibile);
+    mostra($("#qz-bollino"), q.daFare);
+  });
   await caricaMiei();
 }
 
@@ -305,6 +352,10 @@ function cambiaScheda(nome) {
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
   mostra($("#scheda-biblioteca"), nome === "biblioteca");
   mostra($("#scheda-cambi-contenuto"), nome === "cambi");
+  mostra($("#scheda-personale-contenuto"), nome === "personale");
+  if (nome === "personale") apriPersonale({ api, io, demo: DEMO, cfg: CFG, token: () => api.token?.() });
+  mostra($("#scheda-quiz-contenuto"), nome === "quiz");
+  if (nome === "quiz") apriQuiz();
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();
@@ -615,11 +666,58 @@ $("#form-login").addEventListener("submit", async (e) => {
   catch (err) { $("#errore-login").textContent = err.message; }
 });
 
+// Primo accesso (persona appena creata o password reimpostata dal coordinatore):
+// password obbligatoria e, se manca, l'email per i cambi turno (va nel foglio Utenti)
+const usaCambiTurno = () => DEMO || !!CFG.CAMBI_TURNO_URL;
+const motorePrimoAccesso = () => motoreCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
+
+function impostaVistaPassword(primo) {
+  $("#titolo-password").textContent = primo ? "Primo accesso" : "Cambia la tua password";
+  mostra($("#intro-password"), !primo);
+  mostra($("#intro-primo-accesso"), primo);
+  mostra($("#btn-annulla-password"), !primo);
+  const conEmail = primo && usaCambiTurno();
+  mostra($("#campo-email-primo"), conEmail);
+  mostra($("#nota-email-primo"), conEmail);
+  $("#form-password").email.required = conEmail;
+}
+
+async function apriPrimoAccesso() {
+  mostra($("#btn-password"), false);
+  impostaVistaPassword(true);
+  $("#errore-password").textContent = "";
+  mostra($("#vista-password"), true);
+  if (!usaCambiTurno()) return;
+  // Chi ha gia' l'email nel foglio (es. password reimpostata) non deve riscriverla
+  try {
+    const me = await motorePrimoAccesso().chiama("io");
+    if (me.haEmail) { mostra($("#campo-email-primo"), false); mostra($("#nota-email-primo"), false); $("#form-password").email.required = false; }
+  } catch { /* se il cambiturno non risponde si lascia il campo: l'esito si vede al salvataggio */ }
+}
+
 $("#form-password").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target, err = $("#errore-password"); err.textContent = "";
   if (f.p1.value !== f.p2.value) { err.textContent = "Le due password non coincidono."; return; }
   if (f.p1.value.length < 6) { err.textContent = "Almeno 6 caratteri."; return; }
+  const primo = !!io?.primo_accesso;
+  const email = !$("#campo-email-primo").hidden ? f.email.value.trim() : "";
+  if (primo && !$("#campo-email-primo").hidden && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Scrivi un indirizzo email valido."; return; }
+  if (primo) {
+    try { await api.cambiaPassword(f.p1.value); }
+    catch (x) { err.textContent = x.message; return; }
+    let messaggio = "Password salvata. Benvenuto/a!";
+    if (email) {
+      try { await motorePrimoAccesso().chiama("impostaEmail", { email }); messaggio += " Email registrata per i cambi turno."; }
+      catch (x) { messaggio = `Password salvata, ma l'email non è stata registrata (${x.message}). Avvisa il coordinatore.`; }
+    }
+    f.reset(); io.primo_accesso = false;
+    impostaVistaPassword(false); mostra($("#btn-password"), true);
+    await instrada();
+    $("#avviso-ok").textContent = messaggio; mostra($("#avviso-ok"), true);
+    setTimeout(() => mostra($("#avviso-ok"), false), 6000);
+    return;
+  }
   try {
     await api.cambiaPassword(f.p1.value); f.reset();
     mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
