@@ -144,6 +144,7 @@ export function disegnaHome(ctx) {
     quiz?.visibile && { scheda: "quiz", icona: "🧠", nome: "Quiz del giorno",
       testo: quiz.daFare ? "La domanda di oggi ti aspetta" : "Fatto per oggi, torna domani", allerta: quiz.daFare },
     cambi && { scheda: "cambi", icona: "🔁", nome: "Cambi turno", testo: "Chiedi o controlla un cambio turno" },
+    ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
     { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
     { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", testo: "Linee guida e documenti utili" },
   ].filter(Boolean);

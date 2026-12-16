@@ -90,6 +90,7 @@
         <button data-scheda="biblioteca">Biblioteca</button>
         <button data-scheda="quiz" id="scheda-quiz" hidden>Quiz del giorno <span id="qz-bollino" class="bollino" hidden>1</span></button>
         <button data-scheda="cambi" id="scheda-cambi" hidden>Cambi turno <span id="ct-bollino" class="bollino" hidden></span></button>
+        <button data-scheda="segnalazioni" id="scheda-segnalazioni" hidden>Segnalazioni <span id="sg-bollino" class="bollino" hidden></span></button>
         <button data-scheda="personale" id="scheda-personale" hidden>Personale</button>
       </nav>
 
@@ -251,6 +252,52 @@
           <p class="errore" id="gp-errore-lista"></p>
           <div id="gp-lista" class="scorri"></div>
         </div>
+      </div>
+
+      <!-- Segnalazioni e proposte: ognuno scrive al coordinatore (controlli nel database, funzioni seg_*) -->
+      <div id="scheda-segnalazioni-contenuto" hidden>
+        <p class="errore" id="sg-errore"></p>
+        <div id="sg-principale">
+          <div id="sg-apertura" class="card" hidden></div>
+          <div class="card" id="sg-card-nuova">
+            <h2>Scrivi al coordinatore</h2>
+            <p class="nota">Hai notato un problema nell'app o hai un'idea per migliorarla? Scrivilo qui: lo legge solo il coordinatore, che ti risponde in questa pagina.</p>
+            <form id="sg-form-nuova" class="griglia">
+              <div class="intera scelta-tipo">
+                <label><input type="radio" name="tipo" value="segnalazione" checked> ⚠️ Segnalazione (qualcosa non va)</label>
+                <label><input type="radio" name="tipo" value="proposta"> 💡 Proposta (un'idea)</label>
+              </div>
+              <label class="intera">Oggetto
+                <input name="oggetto" required minlength="3" maxlength="120" placeholder="es. Non riesco a salvare un corso">
+              </label>
+              <label class="intera">Messaggio
+                <textarea name="testo" rows="4" required maxlength="2000" placeholder="Descrivi con calma: cosa stavi facendo, cosa è successo, cosa proponi..."></textarea>
+              </label>
+              <div class="azioni intera">
+                <button type="submit">Invia</button>
+                <span class="errore" id="sg-errore-nuova"></span>
+              </div>
+              <p class="ok-testo intera" id="sg-ok-nuova"></p>
+            </form>
+          </div>
+          <div class="card">
+            <div class="intestazione">
+              <h2 id="sg-titolo-elenco">Le mie segnalazioni e proposte</h2>
+              <button id="sg-mostra-nuova" class="secondario piccolo" hidden>Scrivi tu un messaggio</button>
+            </div>
+            <div class="filtri">
+              <select id="sg-filtro" aria-label="Filtro">
+                <option value="attive">Da gestire (nuove e in lavorazione)</option>
+                <option value="da-leggere">Con messaggi da leggere</option>
+                <option value="chiuse">Chiuse</option>
+                <option value="tutte">Tutte</option>
+              </select>
+            </div>
+            <p class="nota" id="sg-conteggio"></p>
+            <div id="sg-lista"></div>
+          </div>
+        </div>
+        <div id="sg-conversazione" hidden></div>
       </div>
 
       <!-- Quiz del giorno (linee guida ERC 2025 / IRC) -->
