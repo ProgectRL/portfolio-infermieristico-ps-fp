@@ -317,13 +317,38 @@ function disegnaRiepilogo() {
     const scaduti = ultimi.filter((a) => stato(a) === "scaduto").length;
     const inScad = ultimi.filter((a) => stato(a) === "in-scadenza").length;
     const dett = c.validita_anni ? `${scaduti} scaduti · ${inScad} in scadenza` : "nessuna scadenza";
-    return `<div class="tessera"><div class="nome">${esc(c.nome)}</div>
+    return `<button class="tessera" data-tessera="${c.id}"><div class="nome">${esc(c.nome)}</div>
       <div class="numero">${ultimi.length}<small style="font-size:.9rem;color:var(--grigio)"> / ${persone.length}</small></div>
-      <div class="dettaglio">${dett}</div></div>`;
+      <div class="dettaglio">${dett}</div></button>`;
   });
-  const altri = tutti.filter((a) => mappaCorsi[a.corso_id]?.e_jolly).length;
-  tessere.push(`<div class="tessera"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></div>`);
+  const altri = tutti.filter((a) => mappaCorsi[a.corso_id]?.e_jolly && persone.some((p) => p.id === a.utente_id)).length;
+  tessere.push(`<button class="tessera" data-tessera="altro"><div class="nome">Altri corsi</div><div class="numero">${altri}</div><div class="dettaglio">attestati inseriti</div></button>`);
   $("#riepilogo").innerHTML = tessere.join("");
+}
+
+// Elenco delle persone che hanno un certo corso (tocco su un riquadro del riepilogo)
+function apriElencoCorso(chiave) {
+  const pmap = Object.fromEntries(persone.map((p) => [p.id, p]));
+  const ordina = (x, y) => x.p.cognome.localeCompare(y.p.cognome) || x.p.nome.localeCompare(y.p.nome);
+  let titolo, righe;
+  if (chiave === "altro") {
+    titolo = "Altri corsi";
+    righe = tutti.filter((a) => mappaCorsi[a.corso_id]?.e_jolly && pmap[a.utente_id])
+      .map((a) => ({ a, p: pmap[a.utente_id], s: stato(a) }))
+      .sort((x, y) => String(x.a.descrizione_altro).localeCompare(String(y.a.descrizione_altro)) || ordina(x, y));
+  } else {
+    const c = mappaCorsi[chiave]; titolo = c.nome;
+    righe = persone.map((p) => ({ a: piuRecente(p.id, c.id), p })).filter((r) => r.a)
+      .map((r) => ({ ...r, s: stato(r.a) })).sort(ordina);
+  }
+  $("#scheda-contenuto").innerHTML = `<h2>${esc(titolo)}</h2>
+    <p class="nota">${righe.length} ${righe.length === 1 ? "persona" : "persone"}. Tocca un nome per aprire la scheda.</p>
+    ${!righe.length ? `<p class="vuoto">Nessuno ha ancora inserito questo corso.</p>` : `<table class="schede-mobile">
+      <tr><th>Persona</th>${chiave === "altro" ? "<th>Corso</th>" : ""}<th>Anno</th><th>Scadenza</th><th>Stato</th></tr>
+      ${righe.map((r) => `<tr><td class="titolo-scheda"><button class="link-persona" data-persona="${r.p.id}">${persona(r.p, 22)}</button></td>
+        ${chiave === "altro" ? cella("Corso", esc(r.a.descrizione_altro)) : ""}${cella("Anno", r.a.anno)}${cella("Scadenza", fmtData(r.a.data_scadenza))}${cella("Stato", badge(r.s))}</tr>`).join("")}
+    </table>`}`;
+  mostra($("#popup-scheda"), true);
 }
 
 function disegnaMatrice() {
@@ -398,6 +423,11 @@ function apriScheda(uid) {
   mostra($("#popup-scheda"), true);
 }
 $("#scheda-panoramica-contenuto").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-persona]"); if (b) return apriScheda(b.dataset.persona);
+  const t = e.target.closest("[data-tessera]"); if (t) apriElencoCorso(t.dataset.tessera);
+});
+// Dall'elenco di un corso si passa alla scheda della persona
+$("#scheda-contenuto").addEventListener("click", (e) => {
   const b = e.target.closest("[data-persona]"); if (b) apriScheda(b.dataset.persona);
 });
 $("#btn-chiudi-scheda").addEventListener("click", () => mostra($("#popup-scheda"), false));

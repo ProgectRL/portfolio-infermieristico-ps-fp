@@ -165,3 +165,6 @@ td.altri { min-width: 160px; }
 .popup-scheda { text-align: left; max-width: 560px; }
 .scheda-testa { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
 .scheda-testa h2 { margin: 0; }
+
+button.tessera { background: #fff; color: inherit; text-align: left; font: inherit; cursor: pointer; display: block; width: 100%; }
+button.tessera:hover { filter: none; border-color: var(--blu); background: var(--blu-chiaro); }
