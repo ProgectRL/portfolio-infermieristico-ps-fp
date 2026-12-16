@@ -68,3 +68,18 @@ Tutte queste funzioni controllano il ruolo lato server: in Supabase rispondono
 solo a chi ha ruolo `coordinatore`, in `Portfolio.gs` solo a chi il token
 Supabase indica come coordinatore. Non si può agire su se stessi né su un altro
 coordinatore.
+
+## Avviso email per le Segnalazioni e proposte
+
+Quando qualcuno scrive nella scheda **Segnalazioni** del portfolio (nuova
+segnalazione o nuovo messaggio), l'app chiede a questo script di mandare
+un'email al coordinatore.
+
+- Destinatario: l'email del foglio Utenti per il codice `CODICE_COORDINATORE`
+  (1043). Per usare un altro indirizzo scrivilo in `EMAIL_SEGNALAZIONI`.
+- Il testo dell'email lo legge lo script da Supabase con il lasciapassare di
+  chi scrive: nessuno può far partire avvisi su conversazioni non sue.
+- Al massimo un'email ogni 10 minuti per conversazione (più messaggi di fila
+  = un solo avviso). Le tue risposte non generano email.
+- Dopo aver aggiornato `Portfolio.gs` serve **Nuova versione** del deployment
+  (punto 4 dell'installazione).

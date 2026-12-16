@@ -352,7 +352,8 @@ async function instrada() {
     statoQuizHome = q; aggiornaHome();
   });
   // Segnalazioni e proposte: anche qui decide il database (in prova: coordinatore)
-  statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((s) => {
+  statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io,
+    avvisaCoordinatore: (id) => motoreCambiTurno({ demo: false, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.() }).chiama("segnalazione", { id }) }).then((s) => {
     mostra($("#scheda-segnalazioni"), s.visibile);
     segnalazioniHome = !!s.visibile; aggiornaHome();
   });

@@ -16,7 +16,7 @@ const TIPI = { segnalazione: "⚠️ Segnalazione", proposta: "💡 Proposta" };
 const STATI = { aperta: "Nuova", in_corso: "In lavorazione", chiusa: "Chiusa" };
 const CLASSE_STATO = { aperta: "stato-in-scadenza", in_corso: "ct-accordato", chiusa: "stato-nessuna" };
 
-let motore = null, profilo = null, aperta = null, filtro = "attive", timer = null;
+let motore = null, profilo = null, aperta = null, filtro = "attive", timer = null, avvisa = null;
 
 // ---------------------------------------------------------------------
 // Motore: Supabase (funzioni rpc) oppure demo nel browser
@@ -106,8 +106,10 @@ function motoreDemo(io) {
 // Interfaccia
 // ---------------------------------------------------------------------
 // Chiamata al login: dice se mostrare la scheda e quanti messaggi ci sono da leggere
-export async function statoSegnalazioni({ demo, rpc, profilo: p }) {
+// avvisaCoordinatore(id): manda l'email di avviso al coordinatore (tramite l'Apps Script), facoltativa
+export async function statoSegnalazioni({ demo, rpc, profilo: p, avvisaCoordinatore }) {
   profilo = p;
+  avvisa = demo ? null : avvisaCoordinatore;
   motore = demo ? motoreDemo(p) : motoreSupabase(rpc);
   try {
     const s = await motore.stato();
@@ -240,6 +242,11 @@ document.addEventListener("change", async (e) => {
   }
 });
 
+// L'email al coordinatore e' un di piu': se non parte, il messaggio resta comunque salvato nell'app
+function avvisaInSilenzio(id) {
+  if (avvisa) avvisa(id).catch((x) => console.warn("Avviso email non inviato:", x.message));
+}
+
 document.addEventListener("submit", async (e) => {
   if (e.target.id === "sg-form-nuova") {
     e.preventDefault();
@@ -248,6 +255,7 @@ document.addEventListener("submit", async (e) => {
     bottone.disabled = true;
     try {
       const id = await motore.nuova(f.tipo.value, f.oggetto.value, f.testo.value);
+      avvisaInSilenzio(Number(id));
       f.reset();
       $("#sg-ok-nuova").textContent = "Inviato. Il coordinatore lo riceve nell'app e ti risponde qui.";
       setTimeout(() => { $("#sg-ok-nuova").textContent = ""; }, 6000);
@@ -259,7 +267,11 @@ document.addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, bottone = f.querySelector("button[type=submit]");
     bottone.disabled = true;
-    try { await motore.scrivi(aperta, f.testo.value); await caricaConversazione(aperta, true); }
+    try {
+      await motore.scrivi(aperta, f.testo.value);
+      avvisaInSilenzio(aperta); // lo script avvisa solo se la conversazione e' di chi scrive
+      await caricaConversazione(aperta, true);
+    }
     catch (x) { errore(x); bottone.disabled = false; }
   }
 });
