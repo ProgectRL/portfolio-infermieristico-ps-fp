@@ -133,6 +133,8 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function dataTra(giorni) { const d = new Date(); d.setDate(d.getDate() + giorni); return d.toISOString().slice(0, 10); }
 const fmtData = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
+// Cella con etichetta: sul telefono le tabelle diventano schede
+const cella = (etichetta, valore) => `<td data-label="${etichetta}"${valore === "" || valore == null ? ' class="vuota"' : ""}>${valore ?? ""}</td>`;
 const persona = (p, dim = 26) => `<span class="persona">${svgAvatar(p.avatar, dim)}${esc(p.cognome)} ${esc(p.nome)}</span>`;
 const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza" };
 const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
@@ -206,12 +208,12 @@ async function caricaMiei() {
   miei.sort((a, b) => b.anno - a.anno || (mappaCorsi[a.corso_id]?.ordine ?? 0) - (mappaCorsi[b.corso_id]?.ordine ?? 0));
   const el = $("#lista-miei");
   if (!miei.length) { el.innerHTML = `<p class="vuoto">Non hai ancora inserito corsi.</p>`; return; }
-  el.innerHTML = `<div class="scorri"><table>
+  el.innerHTML = `<div class="scorri"><table class="schede-mobile">
     <tr><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th><th></th></tr>
     ${miei.map((a) => `<tr>
-      <td>${esc(nomeCorso(a))}${a.note ? `<br><small class="nota">${esc(a.note)}</small>` : ""}</td>
-      <td>${a.anno}</td><td>${esc(a.ente)}</td><td>${fmtData(a.data_scadenza)}</td><td>${badge(stato(a))}</td>
-      <td style="white-space:nowrap">
+      <td class="titolo-scheda">${esc(nomeCorso(a))}${a.note ? `<br><small class="nota">${esc(a.note)}</small>` : ""}</td>
+      ${cella("Anno", a.anno)}${cella("Ente", esc(a.ente))}${cella("Scadenza", fmtData(a.data_scadenza))}${cella("Stato", badge(stato(a)))}
+      <td class="azioni-riga">
         <button class="piccolo secondario" data-modifica="${a.id}">Modifica</button>
         <button class="piccolo pericolo" data-elimina="${a.id}">Elimina</button>
       </td></tr>`).join("")}
@@ -288,7 +290,7 @@ function disegnaRiepilogo() {
 
 function disegnaMatrice() {
   const cols = corsi.filter((c) => !c.e_jolly);
-  $("#matrice").innerHTML = `<table>
+  $("#matrice").innerHTML = `<table class="matrice">
     <tr><th>Persona</th><th>Cod.</th>${cols.map((c) => `<th class="centro">${esc(c.nome)}</th>`).join("")}<th class="centro">Altro</th></tr>
     ${persone.map((p) => `<tr><td>${persona(p)}</td><td>${esc(p.codice)}</td>
       ${cols.map((c) => {
@@ -317,10 +319,10 @@ function righeFiltrate() {
 
 function disegnaLista() {
   const righe = righeFiltrate();
-  $("#lista-tutti").innerHTML = !righe.length ? `<p class="vuoto">Nessun attestato con questi filtri.</p>` : `<table>
+  $("#lista-tutti").innerHTML = !righe.length ? `<p class="vuoto">Nessun attestato con questi filtri.</p>` : `<table class="schede-mobile">
     <tr><th>Cognome e nome</th><th>Cod.</th><th>Corso</th><th>Anno</th><th>Ente</th><th>Scadenza</th><th>Stato</th></tr>
-    ${righe.map((r) => `<tr><td>${persona(r.p, 22)}</td><td>${esc(r.p.codice)}</td>
-      <td>${esc(nomeCorso(r))}</td><td>${r.anno}</td><td>${esc(r.ente)}</td><td>${fmtData(r.data_scadenza)}</td><td>${badge(r.s)}</td></tr>`).join("")}
+    ${righe.map((r) => `<tr><td class="titolo-scheda">${persona(r.p, 22)}</td>${cella("Codice", esc(r.p.codice))}
+      ${cella("Corso", esc(nomeCorso(r)))}${cella("Anno", r.anno)}${cella("Ente", esc(r.ente))}${cella("Scadenza", fmtData(r.data_scadenza))}${cella("Stato", badge(r.s))}</tr>`).join("")}
   </table><p class="nota">${righe.length} attestati</p>`;
 }
 
