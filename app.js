@@ -49,7 +49,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v4";
+  const CHIAVE = "portfolio-demo-v5";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -73,6 +73,9 @@ function creaApiDemo() {
       { id: 10, nome: "ATCN", validita_anni: 4, ordine: 24, e_jolly: false },
       { id: 11, nome: "Master Pronto Soccorso", validita_anni: null, ordine: 45, e_jolly: false },
       { id: 12, nome: "Istruttore IRC ALS", validita_anni: null, ordine: 65, e_jolly: false },
+      { id: 13, nome: "Trauma Bay", validita_anni: null, ordine: 26, e_jolly: false },
+      { id: 14, nome: "Master in Ecografia", validita_anni: null, ordine: 52, e_jolly: false, nota_guida: "Specifica l'ambito del master" },
+      { id: 15, nome: "Istruttore scuola ecografica infermieristica", validita_anni: null, ordine: 75, e_jolly: false, nota_guida: "Indica la Società scientifica" },
       { id: 6, nome: "Altro", validita_anni: null, ordine: 999, e_jolly: true },
     ],
     attestati: [
@@ -108,6 +111,7 @@ function creaApiDemo() {
     async salvaAttestato(a) {
       const c = db.corsi.find((x) => x.id === a.corso_id);
       if (c?.e_jolly && !a.descrizione_altro) throw new Error('Per la voce "Altro" indica il nome del corso');
+      if (c?.nota_guida && !a.note) throw new Error(`Per questo corso compila le note: ${c.nota_guida}`);
       if (a.id) {
         const i = db.attestati.findIndex((x) => x.id === a.id && x.utente_id === io().id);
         if (i < 0) throw new Error("Operazione non consentita.");
@@ -232,6 +236,11 @@ function aggiornaCampoAltro() {
   const c = mappaCorsi[$("#form-attestato [name=corso_id]").value];
   mostra($("#campo-altro"), !!c?.e_jolly);
   $("#form-attestato [name=descrizione_altro]").required = !!c?.e_jolly;
+  // Alcuni corsi chiedono un dettaglio obbligatorio nelle note
+  const note = $("#form-attestato [name=note]");
+  note.required = !!c?.nota_guida;
+  note.placeholder = c?.nota_guida || "";
+  $("#etichetta-note").textContent = c?.nota_guida ? `(obbligatorie: ${c.nota_guida.toLowerCase()})` : "(facoltative)";
 }
 
 // Suggerisce la scadenza per i corsi che scadono (es. ALS/ILS ogni 2 anni)

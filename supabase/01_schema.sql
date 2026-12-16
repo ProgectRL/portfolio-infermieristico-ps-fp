@@ -71,8 +71,16 @@ insert into public.corsi (nome, validita_anni, ordine, e_jolly) values
   ('ATCN', 4, 24, false),
   ('Master Pronto Soccorso', null, 45, false),
   ('Istruttore IRC ALS', null, 65, false),
+  ('Trauma Bay', null, 26, false),
+  ('Master in Ecografia', null, 52, false),
+  ('Istruttore scuola ecografica infermieristica', null, 75, false),
   ('Altro', null, 999, true)
 on conflict (nome) do nothing;
+
+-- Indicazione da mostrare nel campo Note (e note obbligatorie per quei corsi)
+alter table public.corsi add column if not exists nota_guida text;
+update public.corsi set nota_guida = 'Specifica l''ambito del master' where nome = 'Master in Ecografia';
+update public.corsi set nota_guida = 'Indica la Società scientifica' where nome = 'Istruttore scuola ecografica infermieristica';
 
 -- ---------- Attestati (piu' righe per ogni infermiere) ----------
 create table if not exists public.attestati (
@@ -96,6 +104,10 @@ begin
   if (select e_jolly from public.corsi where id = new.corso_id)
      and coalesce(trim(new.descrizione_altro), '') = '' then
     raise exception 'Per la voce "Altro" indica il nome del corso';
+  end if;
+  if (select nota_guida from public.corsi where id = new.corso_id) is not null
+     and coalesce(trim(new.note), '') = '' then
+    raise exception 'Per questo corso compila le note: %', (select nota_guida from public.corsi where id = new.corso_id);
   end if;
   new.aggiornato_il := now();
   return new;

@@ -4,7 +4,7 @@ App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emerg
 
 - **Infermiere**: vede e gestisce solo i propri corsi (aggiunge, modifica, elimina).
 - **Referente** e **Coordinatore**: oltre ai propri, vedono il quadro di tutto il reparto, con filtri, avvisi di scadenza ed esportazione in CSV per Excel.
-- Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, Istruttore IRC BLSD, Istruttore IRC ALS, Istruttore Triage Regione Lombardia, ATLS, ATCN, Master Pronto Soccorso, **Altro** (nome libero).
+- Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, Istruttore IRC BLSD, Istruttore IRC ALS, Istruttore Triage Regione Lombardia, ATLS, ATCN, Trauma Bay, Master Pronto Soccorso, Master in Ecografia (ambito nelle note), Istruttore scuola ecografica infermieristica (Società nelle note), **Altro** (nome libero).
 - Per ogni attestato: anno, ente (facoltativo), scadenza (facoltativa, proposta in automatico: ALS e ILS 2 anni, ATLS e ATCN 4 anni), note.
 - Accesso con codice e password iniziale; ognuno **può** cambiarla quando vuole con il pulsante *Password* in alto.
 - Ognuno ha un **avatar animale** (gatti, cani, orsi, panda, giraffa, leone...), assegnato a caso e modificabile cliccandoci sopra in alto a destra.
