@@ -110,6 +110,29 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
+-- Ruolo dell'utente collegato (null se non attivo)
+create or replace function public.mio_ruolo() returns ruolo_utente
+language sql stable security definer set search_path = public as $$
+  select ruolo from public.profili where id = auth.uid() and attivo;
+$$;
+
+-- Ruolo di una persona qualsiasi (usato dai permessi)
+create or replace function public.ruolo_di(p_id uuid) returns ruolo_utente
+language sql stable security definer set search_path = public as $$
+  select ruolo from public.profili where id = p_id;
+$$;
+
+-- Gerarchia di visibilita':
+--   coordinatore -> vede tutti
+--   referente    -> vede se stesso e tutti gli infermieri (non altri referenti ne' il coordinatore)
+--   infermiere   -> vede solo se stesso
+create or replace function public.puo_vedere(p_id uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select p_id = auth.uid()
+      or public.mio_ruolo() = 'coordinatore'
+      or (public.mio_ruolo() = 'referente' and public.ruolo_di(p_id) = 'infermiere');
+$$;
+
 -- Chiamata dall'app dopo il cambio password al primo accesso
 create or replace function public.password_cambiata() returns void
 language sql security definer set search_path = public as $$
@@ -153,20 +176,20 @@ alter table public.profili   enable row level security;
 alter table public.corsi     enable row level security;
 alter table public.attestati enable row level security;
 
--- Profili: ognuno vede il proprio; referenti e coordinatori vedono tutti.
+-- Profili: secondo la gerarchia (vedi puo_vedere).
 -- Nessuno puo' modificare il proprio profilo dall'app (niente cambio ruolo).
 drop policy if exists profili_lettura on public.profili;
 create policy profili_lettura on public.profili for select to authenticated
-  using (id = auth.uid() or public.e_responsabile());
+  using (public.puo_vedere(id));
 
 -- Catalogo corsi: leggibile da tutti gli utenti collegati
 drop policy if exists corsi_lettura on public.corsi;
 create policy corsi_lettura on public.corsi for select to authenticated using (true);
 
--- Attestati: lettura propri o tutti per i responsabili
+-- Attestati: lettura secondo la gerarchia (vedi puo_vedere)
 drop policy if exists attestati_lettura on public.attestati;
 create policy attestati_lettura on public.attestati for select to authenticated
-  using (utente_id = auth.uid() or public.e_responsabile());
+  using (public.puo_vedere(utente_id));
 
 -- Attestati: ognuno inserisce, modifica e cancella solo i propri
 drop policy if exists attestati_inserimento on public.attestati;
