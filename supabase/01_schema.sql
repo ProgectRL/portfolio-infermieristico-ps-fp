@@ -332,6 +332,36 @@ revoke all on public.biblioteca from anon;
 grant select, insert, update, delete on public.biblioteca to authenticated;
 grant usage on sequence public.biblioteca_id_seq to authenticated;
 
+-- Consigli ("mi piace") sui documenti: uno per persona per voce.
+-- Ognuno vede solo i propri; i totali arrivano dalla funzione conteggio_consigli (senza nomi).
+create table if not exists public.biblioteca_consigli (
+  voce_id    bigint not null references public.biblioteca(id) on delete cascade,
+  utente_id  uuid not null references public.profili(id) on delete cascade default auth.uid(),
+  creato_il  timestamptz not null default now(),
+  primary key (voce_id, utente_id)
+);
+alter table public.biblioteca_consigli enable row level security;
+drop policy if exists consigli_miei_lettura on public.biblioteca_consigli;
+create policy consigli_miei_lettura on public.biblioteca_consigli for select to authenticated
+  using (utente_id = auth.uid());
+drop policy if exists consigli_miei_inserimento on public.biblioteca_consigli;
+create policy consigli_miei_inserimento on public.biblioteca_consigli for insert to authenticated
+  with check (utente_id = auth.uid() and public.mio_ruolo() is not null);
+drop policy if exists consigli_miei_cancellazione on public.biblioteca_consigli;
+create policy consigli_miei_cancellazione on public.biblioteca_consigli for delete to authenticated
+  using (utente_id = auth.uid());
+revoke all on public.biblioteca_consigli from anon;
+grant select, insert, delete on public.biblioteca_consigli to authenticated;
+
+create or replace function public.conteggio_consigli() returns json
+language sql stable security definer set search_path = public as $$
+  select coalesce(json_object_agg(voce_id, n), '{}'::json)
+  from (select voce_id, count(*) as n from public.biblioteca_consigli group by voce_id) t
+  where public.mio_ruolo() is not null;
+$$;
+revoke execute on function public.conteggio_consigli() from public, anon;
+grant execute on function public.conteggio_consigli() to authenticated;
+
 -- Spazio file privato (massimo 25 MB per file); i file si aprono con link temporanei
 do $$ begin
   if to_regclass('storage.buckets') is not null then

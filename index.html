@@ -191,7 +191,14 @@
         <div class="card">
           <h2>Biblioteca</h2>
           <p class="nota">Documenti e link utili da consultare. I file si aprono in una nuova finestra.</p>
-          <input id="cerca-biblioteca" type="search" placeholder="Cerca per titolo, categoria o descrizione">
+          <div class="filtri-biblioteca">
+            <input id="cerca-biblioteca" type="search" placeholder="Cerca per titolo, categoria o descrizione">
+            <select id="ordina-biblioteca" aria-label="Ordina">
+              <option value="categorie">Per categoria</option>
+              <option value="consigli">Più consigliati</option>
+            </select>
+          </div>
+          <p class="nota">Usa 👍 Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
         </div>
       </div>

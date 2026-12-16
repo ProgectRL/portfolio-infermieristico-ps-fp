@@ -61,6 +61,15 @@ async function creaApiSupabase() {
       ok(await sb.from("biblioteca").delete().eq("id", v.id));
       if (v.percorso) await sb.storage.from("biblioteca").remove([v.percorso]);
     },
+    async consigli() {
+      const { data: { user } } = await sb.auth.getUser();
+      const [conteggi, miei] = await Promise.all([sb.rpc("conteggio_consigli"), sb.from("biblioteca_consigli").select("voce_id").eq("utente_id", user.id)]);
+      return { conteggi: ok(conteggi) || {}, miei: (ok(miei) || []).map((x) => x.voce_id) };
+    },
+    async consiglia(voceId, si) {
+      if (si) ok(await sb.from("biblioteca_consigli").insert({ voce_id: voceId }));
+      else ok(await sb.from("biblioteca_consigli").delete().eq("voce_id", voceId).eq("utente_id", (await sb.auth.getUser()).data.user.id));
+    },
     async apriDocumento(v) {
       if (v.tipo === "link") return v.url;
       return ok(await sb.storage.from("biblioteca").createSignedUrl(v.percorso, 3600)).signedUrl;
@@ -69,7 +78,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v7";
+  const CHIAVE = "portfolio-demo-v8";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -111,6 +120,7 @@ function creaApiDemo() {
       { id: 100, titolo: "Linee guida ERC (European Resuscitation Council)", categoria: "Linee guida", descrizione: "Sito ufficiale delle linee guida europee sulla rianimazione", tipo: "link", url: "https://www.erc.edu/" },
       { id: 101, titolo: "Italian Resuscitation Council", categoria: "Linee guida", tipo: "link", url: "https://www.ircouncil.it/" },
     ],
+    consigli: [{ voce_id: 100, utente_id: "i002" }, { voce_id: 100, utente_id: "r001" }, { voce_id: 101, utente_id: "i003" }],
     prossimoId: 200,
   });
   const carica = () => JSON.parse(localStorage.getItem(CHIAVE) || "null") || iniziale();
@@ -178,6 +188,16 @@ function creaApiDemo() {
         voce.percorso = file.name; voce.nome_file = file.name;
       }
       (db.biblioteca ||= []).push(voce); salva();
+    },
+    async consigli() {
+      const c = db.consigli || [], conteggi = {};
+      c.forEach((x) => { conteggi[x.voce_id] = (conteggi[x.voce_id] || 0) + 1; });
+      return { conteggi, miei: c.filter((x) => x.utente_id === io().id).map((x) => x.voce_id) };
+    },
+    async consiglia(voceId, si) {
+      db.consigli = (db.consigli || []).filter((x) => !(x.voce_id === voceId && x.utente_id === io().id));
+      if (si) db.consigli.push({ voce_id: voceId, utente_id: io().id });
+      salva();
     },
     async eliminaDocumento(v) { if (!responsabile()) throw new Error("Non autorizzato."); db.biblioteca = (db.biblioteca || []).filter((x) => x.id !== v.id); salva(); },
     async apriDocumento(v) {
@@ -697,13 +717,21 @@ avvio();
 // =====================================================================
 // Biblioteca: documenti e link (gestiscono coordinatore e referenti)
 // =====================================================================
-let biblioteca = [];
+let biblioteca = [], consigli = { conteggi: {}, miei: new Set() };
+const nConsigli = (v) => Number(consigli.conteggi[v.id] || 0);
+const bottoneConsiglio = (v) => {
+  const mio = consigli.miei.has(v.id), n = nConsigli(v);
+  return `<button class="piccolo consiglio ${mio ? "attivo" : ""}" data-consiglia="${v.id}" aria-pressed="${mio}" title="${mio ? "Togli il tuo consiglio" : "Consiglia ai colleghi"}">👍 ${mio ? "Consigliato" : "Consiglia"}${n ? ` · ${n}` : ""}</button>`;
+};
 const ICONA_FILE = (n = "") => /\.pdf$/i.test(n) ? "📕" : /\.(png|jpe?g|webp)$/i.test(n) ? "🖼️" : /\.(pptx?)$/i.test(n) ? "📊" : /\.(xlsx?)$/i.test(n) ? "📗" : "📄";
 
 async function caricaBiblioteca() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   mostra($("#card-aggiungi-doc"), resp);
-  try { biblioteca = await api.biblioteca(); }
+  try {
+    const [voci, c] = await Promise.all([api.biblioteca(), api.consigli().catch(() => ({ conteggi: {}, miei: [] }))]);
+    biblioteca = voci; consigli = { conteggi: c.conteggi || {}, miei: new Set(c.miei || []) };
+  }
   catch (x) { $("#lista-biblioteca").innerHTML = `<p class="errore">${esc(x.message)}</p>`; return; }
   const categorie = [...new Set(biblioteca.map((v) => v.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   $("#elenco-categorie").innerHTML = categorie.map((c) => `<option value="${esc(c)}">`).join("");
@@ -718,24 +746,30 @@ function disegnaBiblioteca() {
     $("#lista-biblioteca").innerHTML = `<p class="vuoto">${biblioteca.length ? "Nessun risultato." : "La biblioteca è ancora vuota."}</p>`;
     return;
   }
+  const perConsigli = $("#ordina-biblioteca").value === "consigli";
   const gruppi = {};
-  voci.forEach((v) => (gruppi[v.categoria || "Generale"] ||= []).push(v));
+  if (perConsigli) gruppi["Più consigliati"] = [...voci];
+  else voci.forEach((v) => (gruppi[v.categoria || "Generale"] ||= []).push(v));
+  const ordina = (a, b) => perConsigli ? (nConsigli(b) - nConsigli(a) || a.titolo.localeCompare(b.titolo, "it", { numeric: true }))
+                                       : a.titolo.localeCompare(b.titolo, "it", { numeric: true });
   $("#lista-biblioteca").innerHTML = Object.keys(gruppi).sort((a, b) => a.localeCompare(b)).map((g) => `
     <h3 class="categoria-biblioteca">${esc(g)}</h3>
-    <ul class="voci-biblioteca">${gruppi[g].sort((a, b) => a.titolo.localeCompare(b.titolo, "it", { numeric: true })).map((v) => `
+    <ul class="voci-biblioteca">${gruppi[g].sort(ordina).map((v) => `
       <li>
         <span class="icona-doc">${v.tipo === "link" ? "🔗" : ICONA_FILE(v.nome_file)}</span>
         <div class="testo-doc"><strong>${esc(v.titolo)}</strong>
           ${v.descrizione ? `<div class="nota">${esc(v.descrizione)}</div>` : ""}
-          <div class="nota">${v.tipo === "link" ? esc(new URL(v.url).hostname) : esc(v.nome_file || "")}</div></div>
+          <div class="nota">${perConsigli ? esc(v.categoria) + " · " : ""}${v.tipo === "link" ? esc(new URL(v.url).hostname) : esc(v.nome_file || "")}</div></div>
         <div class="azioni-doc">
           <button class="piccolo" data-apri-doc="${v.id}">Apri</button>
+          ${bottoneConsiglio(v)}
           ${resp ? `<button class="piccolo pericolo" data-elimina-doc="${v.id}">Elimina</button>` : ""}
         </div>
       </li>`).join("")}</ul>`).join("");
 }
 
 $("#cerca-biblioteca").addEventListener("input", disegnaBiblioteca);
+$("#ordina-biblioteca").addEventListener("change", disegnaBiblioteca);
 document.querySelectorAll('#form-biblioteca [name=tipo]').forEach((r) => r.addEventListener("change", () => {
   const link = $("#form-biblioteca").tipo.value === "link";
   mostra($("#campo-link"), link); mostra($("#campo-file"), !link);
@@ -765,7 +799,18 @@ $("#form-biblioteca").addEventListener("submit", async (e) => {
 });
 
 $("#lista-biblioteca").addEventListener("click", async (e) => {
-  const apri = e.target.closest("[data-apri-doc]"), eli = e.target.closest("[data-elimina-doc]");
+  const apri = e.target.closest("[data-apri-doc]"), eli = e.target.closest("[data-elimina-doc]"), con = e.target.closest("[data-consiglia]");
+  if (con) {
+    const id = Number(con.dataset.consiglia), si = !consigli.miei.has(id);
+    con.disabled = true;
+    try {
+      await api.consiglia(id, si);
+      if (si) consigli.miei.add(id); else consigli.miei.delete(id);
+      consigli.conteggi[id] = Math.max(0, nConsigli({ id }) + (si ? 1 : -1));
+      disegnaBiblioteca();
+    } catch (x) { con.disabled = false; $("#errore-biblioteca").textContent = x.message; }
+    return;
+  }
   if (apri) {
     const v = biblioteca.find((x) => x.id === Number(apri.dataset.apriDoc));
     // La finestra si apre subito (i telefoni bloccano quelle aperte dopo un'attesa)
