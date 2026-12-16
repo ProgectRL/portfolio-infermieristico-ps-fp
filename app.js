@@ -49,7 +49,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v3";
+  const CHIAVE = "portfolio-demo-v4";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -69,6 +69,10 @@ function creaApiDemo() {
       { id: 5, nome: "Corso perfezionamento ecografico", validita_anni: null, ordine: 50, e_jolly: false },
       { id: 7, nome: "Istruttore IRC BLSD", validita_anni: null, ordine: 60, e_jolly: false },
       { id: 8, nome: "Istruttore Triage Regione Lombardia", validita_anni: null, ordine: 70, e_jolly: false },
+      { id: 9, nome: "ATLS", validita_anni: 4, ordine: 22, e_jolly: false },
+      { id: 10, nome: "ATCN", validita_anni: 4, ordine: 24, e_jolly: false },
+      { id: 11, nome: "Master Pronto Soccorso", validita_anni: null, ordine: 45, e_jolly: false },
+      { id: 12, nome: "Istruttore IRC ALS", validita_anni: null, ordine: 65, e_jolly: false },
       { id: 6, nome: "Altro", validita_anni: null, ordine: 999, e_jolly: true },
     ],
     attestati: [
@@ -184,6 +188,7 @@ async function instrada() {
 
   corsi = await api.corsi();
   mappaCorsi = Object.fromEntries(corsi.map((c) => [c.id, c]));
+  corsi.sort((a, b) => a.ordine - b.ordine);
   $("#form-attestato [name=corso_id]").innerHTML =
     `<option value="">Seleziona...</option>` + corsi.map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join("");
   $("#f-corso").innerHTML = `<option value="">Tutti i corsi</option>` +
