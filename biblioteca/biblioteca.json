@@ -1,0 +1,37 @@
+{
+  "_istruzioni": "Elenco della Biblioteca. Ogni voce: titolo, categoria, tipo ('link' oppure 'documento'), url, e facoltativi descrizione e fonte. Per un documento metti il PDF in biblioteca/documenti/ e scrivi l'url come 'biblioteca/documenti/nome-file.pdf'. Solo materiale liberamente consultabile, senza restrizioni di copyright.",
+  "voci": [
+    {
+      "titolo": "Linee guida ERC 2025: Advanced Life Support (capitolo 5)",
+      "categoria": "Rianimazione",
+      "tipo": "link",
+      "url": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf",
+      "descrizione": "Traduzione italiana IRC del capitolo ALS delle linee guida europee 2025.",
+      "fonte": "Italian Resuscitation Council"
+    },
+    {
+      "titolo": "Linee guida ERC 2025: BLS adulto (capitolo 4)",
+      "categoria": "Rianimazione",
+      "tipo": "link",
+      "url": "https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf",
+      "descrizione": "Traduzione italiana IRC del capitolo sul supporto di base delle funzioni vitali nell'adulto.",
+      "fonte": "Italian Resuscitation Council"
+    },
+    {
+      "titolo": "Linee guida ERC 2025: Sistemi che salvano vite (capitolo 3)",
+      "categoria": "Rianimazione",
+      "tipo": "link",
+      "url": "https://www.ircouncil.it/wp-content/uploads/2026/03/CAPITOLO_3-SISTEMI-CHE-SALVANO-VITE.pdf",
+      "descrizione": "Organizzazione dei sistemi di risposta all'arresto cardiaco.",
+      "fonte": "Italian Resuscitation Council"
+    },
+    {
+      "titolo": "Linee guida ERC 2025: Etica (capitolo 11)",
+      "categoria": "Rianimazione",
+      "tipo": "link",
+      "url": "https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_11-ETICA.pdf",
+      "descrizione": "Etica della rianimazione e decisioni di fine vita.",
+      "fonte": "Italian Resuscitation Council"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 // Service worker: permette l'installazione e apre l'app anche con rete lenta.
 // I dati (Supabase) non vengono mai salvati in cache: si leggono sempre aggiornati.
-const VERSIONE = "portfolio-v11";
+const VERSIONE = "portfolio-v12";
 const FILE = ["./", "index.html", "style.css", "app.js", "avatars.js", "config.js",
-  "manifest.webmanifest", "icone/icona-180.png", "icone/icona-192.png", "icone/icona-512.png"];
+  "manifest.webmanifest", "biblioteca/biblioteca.json", "icone/icona-180.png", "icone/icona-192.png", "icone/icona-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSIONE).then((c) => c.addAll(FILE)).then(() => self.skipWaiting()));

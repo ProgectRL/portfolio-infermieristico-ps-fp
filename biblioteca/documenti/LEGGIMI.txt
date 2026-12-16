@@ -1,0 +1,5 @@
+In questa cartella vanno i documenti (PDF) della Biblioteca.
+Attenzione: tutto cio' che sta qui e' pubblico (chiunque abbia il link lo puo' aprire).
+Mettere solo materiale liberamente consultabile e senza restrizioni di copyright:
+niente manuali dei produttori, documenti interni dell'azienda o foto del reparto.
+Dopo aver aggiunto il file, aggiungere la voce in biblioteca/biblioteca.json.

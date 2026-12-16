@@ -240,8 +240,58 @@ function cambiaScheda(nome) {
   document.querySelectorAll(".schede button").forEach((b) => b.classList.toggle("attiva", b.dataset.scheda === nome));
   mostra($("#scheda-miei"), nome === "miei");
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
+  mostra($("#scheda-biblioteca-contenuto"), nome === "biblioteca");
   if (nome === "panoramica") caricaPanoramica();
+  if (nome === "biblioteca") caricaBiblioteca();
 }
+
+// =====================================================================
+// Biblioteca: elenco statico in biblioteca/biblioteca.json (uguale per tutti)
+// =====================================================================
+let biblioteca = null;
+async function caricaBiblioteca() {
+  mostra($("#nota-biblioteca-coord"), io?.ruolo === "coordinatore");
+  if (!biblioteca) {
+    $("#lista-biblioteca").innerHTML = `<p class="vuoto">Caricamento...</p>`;
+    try {
+      const r = await fetch("biblioteca/biblioteca.json", { cache: "no-cache" });
+      if (!r.ok) throw new Error();
+      biblioteca = ((await r.json()).voci || []).filter((v) => v && v.titolo && v.url && sicuro(v.url));
+    } catch {
+      $("#lista-biblioteca").innerHTML = `<p class="errore">Biblioteca non disponibile. Controlla la connessione e riprova.</p>`;
+      return;
+    }
+    const cat = [...new Set(biblioteca.map((v) => v.categoria || "Altro"))].sort((a, b) => a.localeCompare(b, "it"));
+    $("#b-categoria").innerHTML = `<option value="">Tutte le categorie</option>` +
+      cat.map((c) => `<option>${esc(c)}</option>`).join("");
+  }
+  disegnaBiblioteca();
+}
+// Solo link web o file del sito: niente "javascript:" o simili
+function sicuro(url) {
+  try { return ["https:", "http:"].includes(new URL(url, location.href).protocol); } catch { return false; }
+}
+function disegnaBiblioteca() {
+  if (!biblioteca) return;
+  const t = $("#b-testo").value.trim().toLowerCase(), c = $("#b-categoria").value;
+  const voci = biblioteca.filter((v) => (!c || (v.categoria || "Altro") === c) &&
+    (!t || [v.titolo, v.descrizione, v.fonte, v.categoria].join(" ").toLowerCase().includes(t)));
+  if (!voci.length) { $("#lista-biblioteca").innerHTML = `<p class="vuoto">${biblioteca.length ? "Nessun risultato." : "La biblioteca è ancora vuota."}</p>`; return; }
+  const gruppi = {};
+  voci.forEach((v) => (gruppi[v.categoria || "Altro"] ||= []).push(v));
+  $("#lista-biblioteca").innerHTML = Object.keys(gruppi).sort((a, b) => a.localeCompare(b, "it")).map((g) => `
+    <h3 class="biblio-gruppo">${esc(g)}</h3>
+    <ul class="biblio">${gruppi[g].sort((a, b) => a.titolo.localeCompare(b.titolo, "it")).map((v) => {
+      const doc = v.tipo === "documento";
+      return `<li><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="biblio-icona" aria-hidden="true">${doc ? "📄" : "🔗"}</span>
+        <span class="biblio-testo"><b>${esc(v.titolo)}</b>
+          ${v.descrizione ? `<small>${esc(v.descrizione)}</small>` : ""}
+          <small class="nota">${doc ? "Documento" : "Link esterno"}${v.fonte ? ` · ${esc(v.fonte)}` : ""}</small></span></a></li>`;
+    }).join("")}</ul>`).join("");
+}
+$("#b-testo").addEventListener("input", disegnaBiblioteca);
+$("#b-categoria").addEventListener("change", disegnaBiblioteca);
 
 // =====================================================================
 // I miei corsi

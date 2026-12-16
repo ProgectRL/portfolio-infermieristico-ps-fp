@@ -9,6 +9,8 @@ App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emerg
 - Accesso con codice e password iniziale; ognuno **può** cambiarla quando vuole con il pulsante *Password* in alto.
 - Ognuno ha un **avatar animale** (gatti, cani, orsi, panda, giraffa, leone...), assegnato a caso e modificabile cliccandoci sopra in alto a destra.
 
+- **Biblioteca** (per tutti): documenti e link liberamente consultabili, elencati in [`biblioteca/biblioteca.json`](biblioteca/biblioteca.json); i PDF vanno in `biblioteca/documenti/`. Attenzione: è tutto pubblico, quindi solo materiale senza restrizioni di copyright.
+
 L'interfaccia è pubblicata su **GitHub Pages**; i dati stanno su **Supabase** (database con permessi applicati lato server, server in Europa).
 
 ## Provarla subito (modalità demo)

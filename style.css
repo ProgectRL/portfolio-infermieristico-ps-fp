@@ -186,3 +186,14 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 .griglia-avatar button small { display: block; font-size: .7rem; color: var(--grigio); }
 .consenso { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; font-weight: 600; }
 .consenso input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+/* Biblioteca */
+.biblio-gruppo { font-size: 1rem; color: var(--blu); margin: 16px 0 6px; }
+.biblio { list-style: none; margin: 0; padding: 0; }
+.biblio li { border: 1px solid var(--bordo); border-radius: 8px; margin-bottom: 8px; }
+.biblio a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; color: inherit; text-decoration: none; }
+.biblio a:hover, .biblio a:focus { background: var(--blu-chiaro); }
+.biblio-icona { font-size: 1.4rem; line-height: 1; }
+.biblio-testo { display: flex; flex-direction: column; gap: 2px; }
+.biblio-testo b { color: var(--blu); }
+.biblio-testo .nota { margin: 0; }

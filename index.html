@@ -81,6 +81,7 @@
       <nav class="schede">
         <button data-scheda="miei" class="attiva">I miei corsi</button>
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
+        <button data-scheda="biblioteca">Biblioteca</button>
       </nav>
 
       <div id="scheda-miei">
@@ -152,6 +153,18 @@
             <input id="f-anno" type="number" placeholder="Anno" min="1970" max="2100">
           </div>
           <div id="lista-tutti" class="scorri"></div>
+        </div>
+      </div>
+      <div id="scheda-biblioteca-contenuto" hidden>
+        <div class="card">
+          <h2>Biblioteca</h2>
+          <p class="nota">Documenti da consultare e link utili, liberamente accessibili. Si aprono in una nuova pagina.</p>
+          <div class="filtri">
+            <input id="b-testo" type="search" placeholder="Cerca titolo, descrizione o fonte">
+            <select id="b-categoria"><option value="">Tutte le categorie</option></select>
+          </div>
+          <div id="lista-biblioteca"></div>
+          <p class="nota" id="nota-biblioteca-coord" hidden>Per aggiungere un documento o un link chiedi a Claude, oppure modifica <code>biblioteca/biblioteca.json</code> nel repository. Metti solo materiale senza restrizioni di copyright: tutto ciò che è in Biblioteca è pubblico.</p>
         </div>
       </div>
     </section>
