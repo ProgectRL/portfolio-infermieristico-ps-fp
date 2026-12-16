@@ -82,6 +82,7 @@
         <button data-scheda="miei" class="attiva">I miei corsi</button>
         <button data-scheda="panoramica" id="scheda-panoramica" hidden>Panoramica reparto</button>
         <button data-scheda="biblioteca">Biblioteca</button>
+        <button data-scheda="cambi" id="scheda-cambi" hidden>Cambi turno <span id="ct-bollino" class="bollino" hidden></span></button>
       </nav>
 
       <div id="scheda-miei">
@@ -200,6 +201,95 @@
           </div>
           <p class="nota">Usa 👍 Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
+        </div>
+      </div>
+
+      <!-- Cambi turno: interfaccia qui, motore nell'Apps Script del cambiturno -->
+      <div id="scheda-cambi-contenuto" hidden>
+        <p class="errore" id="ct-errore-generale"></p>
+        <div id="ct-corpo" hidden>
+          <p class="nota">Cambi turno di <b id="ct-chi"></b>. Il collega riceve sempre un'email con i pulsanti Accorda / Rifiuta; poi decide il coordinatore.</p>
+          <div class="card" id="ct-card-email" hidden>
+            <h2>La tua email per i cambi turno</h2>
+            <p class="nota">Serve per ricevere le richieste dei colleghi e gli esiti. Si imposta una volta sola.</p>
+            <form id="ct-form-email" class="riga-form">
+              <input name="email" type="email" required placeholder="nome@esempio.it" autocomplete="email">
+              <button type="submit">Salva</button>
+            </form>
+            <p class="errore" id="ct-errore-email"></p>
+          </div>
+          <nav class="sottoschede" id="ct-sottoschede">
+            <button data-ct="nuova" class="attiva">Nuova</button>
+            <button data-ct="inviate">Inviate<span id="ct-n-inviate"></span></button>
+            <button data-ct="ricevute">Ricevute<span id="ct-n-ricevute"></span></button>
+            <button data-ct="storico">Storico</button>
+            <button data-ct="gestione" id="ct-sotto-gestione" hidden>Gestione<span id="ct-n-gestione"></span></button>
+          </nav>
+
+          <div id="ct-nuova" class="card">
+            <h2>Nuova richiesta di cambio turno</h2>
+            <form id="ct-form" class="griglia">
+              <label class="intera">Collega consenziente
+                <select name="collegaCodice" required></select>
+              </label>
+              <label>Data del cambio
+                <input name="dataCambio" type="date" required>
+              </label>
+              <label>Turno che cedi (il tuo)
+                <select name="turnoCeduto" required></select>
+              </label>
+              <label>Turno che acquisisci
+                <select name="turnoAcquisito" required></select>
+              </label>
+              <label class="intera">Note <span class="facoltativo">(facoltative)</span>
+                <input name="note" maxlength="300" placeholder="Motivazione o note aggiuntive">
+              </label>
+              <div class="azioni intera">
+                <button type="submit">Invia richiesta</button>
+                <span class="errore" id="ct-errore-form"></span>
+              </div>
+              <p class="ok-testo intera" id="ct-ok-form"></p>
+            </form>
+          </div>
+
+          <div id="ct-inviate" class="card" hidden>
+            <h2>Richieste che hai inviato</h2>
+            <p class="nota">Quelle in corso. Le concluse sono nello Storico.</p>
+            <div id="ct-lista-inviate"></div>
+          </div>
+          <div id="ct-ricevute" class="card" hidden>
+            <h2>Richieste ricevute</h2>
+            <p class="nota">Per accordare o rifiutare usa i pulsanti nell'email che hai ricevuto. Senza risposta, dopo 2 giorni arriva un promemoria e dopo 3 la richiesta scade.</p>
+            <div id="ct-lista-ricevute"></div>
+          </div>
+          <div id="ct-storico" class="card" hidden>
+            <div class="intestazione"><h2>Storico</h2>
+              <select id="ct-mese-storico" aria-label="Mese"><option value="">Tutti i mesi</option></select></div>
+            <div id="ct-lista-storico"></div>
+          </div>
+          <p class="errore" id="ct-errore-liste"></p>
+
+          <div id="ct-gestione" hidden>
+            <div class="card">
+              <h2>Gestione richieste</h2>
+              <p class="nota">Tocca un riquadro per filtrare. Si approvano solo le richieste già accordate dal collega; l'esito arriva per email a entrambi.</p>
+              <div id="ct-tessere" class="riepilogo"></div>
+              <div class="filtri">
+                <input id="ct-cerca" type="search" placeholder="Cerca nome o codice">
+                <select id="ct-mese-gestione" aria-label="Mese"><option value="">Tutti i mesi</option></select>
+              </div>
+              <p class="errore" id="ct-errore-gestione"></p>
+              <div id="ct-lista-gestione"></div>
+            </div>
+            <div class="card">
+              <div class="intestazione"><h2>Strumenti</h2>
+                <button id="ct-btn-csv">Esporta CSV (Excel)</button></div>
+              <p class="nota" id="ct-quota"></p>
+              <button id="ct-btn-reinvia" class="secondario piccolo">Reinvia le email non partite</button>
+              <span class="nota" id="ct-esito-reinvio"></span>
+              <details class="ct-dettagli"><summary>Statistiche</summary><div id="ct-statistiche"></div></details>
+            </div>
+          </div>
         </div>
       </div>
     </section>

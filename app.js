@@ -1,5 +1,6 @@
 // Portfolio infermieristico - logica dell'app (nessun framework, nessuna build)
 import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
+import { apriCambiTurno, chiudiCambiTurno, visibileA } from "./cambiturno.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -21,6 +22,8 @@ async function creaApiSupabase() {
   }
   return {
     profilo,
+    // Lasciapassare del login, usato dal cambiturno per sapere chi chiama
+    async token() { return (await sb.auth.getSession()).data.session?.access_token || ""; },
     async accedi(codice, password) {
       ok(await sb.auth.signInWithPassword({ email: email(codice), password }));
       const p = await profilo();
@@ -290,6 +293,7 @@ async function instrada() {
     `<option value="altro">Altro</option>`;
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   mostra($("#scheda-panoramica"), true); // il riepilogo (anonimo per gli infermieri) e' per tutti
+  mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
   mostra($("#vista-principale"), true);
   cambiaScheda("miei");
   await caricaMiei();
@@ -300,6 +304,8 @@ function cambiaScheda(nome) {
   mostra($("#scheda-miei"), nome === "miei");
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
   mostra($("#scheda-biblioteca"), nome === "biblioteca");
+  mostra($("#scheda-cambi-contenuto"), nome === "cambi");
+  if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();
 }
@@ -629,8 +635,8 @@ $("#btn-password").addEventListener("click", () => {
 $("#btn-annulla-password").addEventListener("click", () => {
   $("#form-password").reset(); mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
 });
-$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; resetForm(); instrada(); });
-$("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); io = null; instrada(); });
+$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; chiudiCambiTurno(); resetForm(); instrada(); });
+$("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); localStorage.removeItem("portfolio-demo-cambiturno-v1"); chiudiCambiTurno(); io = null; instrada(); });
 document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));
 
 const form = $("#form-attestato");

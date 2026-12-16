@@ -205,3 +205,32 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 .scelta-tipo input { width: auto; margin: 0; }
 button.consiglio { background: #fff; color: var(--blu); border: 1px solid var(--bordo); }
 button.consiglio.attivo { background: var(--blu-chiaro); border-color: var(--blu); font-weight: 600; }
+
+/* ---------- Cambi turno ---------- */
+.schede { flex-wrap: wrap; }
+.sottoschede { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.sottoschede button { padding: 6px 12px; font-size: .9rem; background: #fff; color: var(--blu); border: 1px solid var(--bordo); }
+.sottoschede button.attiva { background: var(--blu); color: #fff; border-color: var(--blu); }
+.bollino { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--rosso); color: #fff; font-size: .75rem; line-height: 20px; text-align: center; }
+.ct-attesa { background: var(--giallo-bg); color: var(--giallo); }
+.ct-accordato { background: var(--blu-chiaro); color: var(--blu); }
+.ct-approvato { background: var(--verde-bg); color: var(--verde); }
+.ct-rifiutato { background: var(--rosso-bg); color: var(--rosso); }
+.ct-scaduta { background: #eef0f3; color: var(--grigio); }
+.ct-richiesta { border: 1px solid var(--bordo); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.ct-riga1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ct-data { font-weight: 600; }
+.ct-turni { font-size: 1.05rem; }
+.ct-cede, .ct-acquisisce { font-weight: 700; padding: 0 6px; border-radius: 4px; }
+.ct-cede { background: var(--rosso-bg); color: var(--rosso); }
+.ct-acquisisce { background: var(--verde-bg); color: var(--verde); }
+.ct-cronologia { font-size: .8rem; }
+.ct-decisione { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+button.tessera.scelta { border-color: var(--blu); background: var(--blu-chiaro); box-shadow: inset 0 0 0 1px var(--blu); }
+.riga-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.riga-form input { flex: 1 1 200px; }
+.ok-testo { color: var(--verde); font-weight: 500; margin: 6px 0 0; }
+.ct-dettagli { margin-top: 12px; }
+.ct-dettagli summary { cursor: pointer; font-weight: 600; color: var(--blu); }
+.ct-dettagli h3 { font-size: .95rem; margin: 12px 0 4px; }
+table.ct-stat td { padding: 3px 10px 3px 0; border: none; }
