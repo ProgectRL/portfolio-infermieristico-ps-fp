@@ -1,6 +1,6 @@
 // Service worker: permette l'installazione e apre l'app anche con rete lenta.
 // I dati (Supabase) non vengono mai salvati in cache: si leggono sempre aggiornati.
-const VERSIONE = "portfolio-v7";
+const VERSIONE = "portfolio-v8";
 const FILE = ["./", "index.html", "style.css", "app.js", "avatars.js", "config.js",
   "manifest.webmanifest", "icone/icona-180.png", "icone/icona-192.png", "icone/icona-512.png"];
 
@@ -19,7 +19,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    // "no-cache": chiede sempre al server se il file e' cambiato (niente versioni vecchie)
+    fetch(e.request, { cache: "no-cache" })
       .then((r) => { const copia = r.clone(); caches.open(VERSIONE).then((c) => c.put(e.request, copia)); return r; })
       .catch(() => caches.match(e.request))
   );

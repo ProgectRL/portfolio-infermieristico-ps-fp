@@ -536,7 +536,20 @@ const CHIAVE_POPUP = "portfolio-popup-installa-visto";
 const installata = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 let richiestaInstallazione = null;
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Service worker: controlla gli aggiornamenti a ogni apertura e ricarica una volta quando arriva una versione nuova
+if ("serviceWorker" in navigator) {
+  const giaControllata = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+    .then((r) => r.update()).catch(() => {});
+  let ricaricata = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (giaControllata && !ricaricata) { ricaricata = true; location.reload(); }
+  });
+  // Quando l'app torna in primo piano (es. riaperta dal telefono) cerca aggiornamenti
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then((r) => r?.update()).catch(() => {});
+  });
+}
 
 // Android/Chrome: permette un pulsante "Installa ora" diretto
 window.addEventListener("beforeinstallprompt", (e) => {
