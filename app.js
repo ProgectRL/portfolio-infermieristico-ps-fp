@@ -3,6 +3,7 @@ import { AVATAR, svgAvatar, nomeAvatar } from "./avatars.js";
 import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from "./cambiturno.js";
 import { statoQuiz, apriQuiz } from "./quiz.js";
 import { apriPersonale } from "./personale.js";
+import { disegnaHome, iconaPeriodo, azzeraAnteprima } from "./home.js";
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
@@ -337,23 +338,57 @@ async function instrada() {
   mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
   mostra($("#scheda-personale"), io.ruolo === "coordinatore");
   mostra($("#scheda-quiz"), false);
+  const conHome = homeVisibile();
+  mostra($("#scheda-home"), conHome); // in prova: solo per chi e' in HOME_VISIBILE_A
+  $("#icona-periodo").textContent = conHome ? iconaPeriodo() + " " : "";
+  azzeraAnteprima(); statoQuizHome = { visibile: false }; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#vista-principale"), true);
-  cambiaScheda("miei");
+  cambiaScheda(conHome ? "home" : "miei");
   // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
   statoQuiz({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((q) => {
     mostra($("#scheda-quiz"), q.visibile);
     mostra($("#qz-bollino"), q.daFare);
+    statoQuizHome = q; aggiornaHome();
   });
   // Segnalazioni e proposte: anche qui decide il database (in prova: coordinatore)
   statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((s) => {
     mostra($("#scheda-segnalazioni"), s.visibile);
+    segnalazioniHome = !!s.visibile; aggiornaHome();
   });
   await caricaMiei();
+  aggiornaHome();
+}
+
+// =====================================================================
+// Home a tema stagionale
+// =====================================================================
+let statoQuizHome = { visibile: false }, segnalazioniHome = false;
+const homeVisibile = () => (CFG.HOME_VISIBILE_A || ["coordinatore"]).includes(io?.ruolo);
+
+function aggiornaHome() {
+  if ($("#home-contenuto").hidden) return;
+  // solo l'attestato piu' recente di ogni corso conta per le scadenze
+  const attivi = miei.map((a) => ({ a, s: statoIn(a, miei) })).filter((x) => x.s === "scaduto" || x.s === "in-scadenza");
+  attivi.sort((x, y) => String(x.a.data_scadenza).localeCompare(String(y.a.data_scadenza)));
+  disegnaHome({
+    io, svgAvatar, miei: miei.length,
+    stati: {
+      scaduti: attivi.filter((x) => x.s === "scaduto").length,
+      inScadenza: attivi.filter((x) => x.s === "in-scadenza").length,
+      lista: attivi.map((x) => ({ stato: x.s, nome: nomeCorso(x.a), data: fmtData(x.a.data_scadenza) })),
+    },
+    quiz: statoQuizHome,
+    cambi: visibileA(io.ruolo, CFG),
+    segnalazioni: segnalazioniHome,
+    coordinatore: io.ruolo === "coordinatore",
+  });
 }
 
 function cambiaScheda(nome) {
   document.querySelectorAll(".schede button").forEach((b) => b.classList.toggle("attiva", b.dataset.scheda === nome));
+  mostra($("#home-contenuto"), nome === "home");
+  if (nome === "home") aggiornaHome();
   mostra($("#scheda-miei"), nome === "miei");
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
   mostra($("#scheda-biblioteca"), nome === "biblioteca");
@@ -744,6 +779,10 @@ $("#btn-annulla-password").addEventListener("click", () => {
 $("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; chiudiCambiTurno(); fermaSegnalazioni(); resetForm(); instrada(); });
 $("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); localStorage.removeItem("portfolio-demo-cambiturno-v1"); chiudiCambiTurno(); io = null; instrada(); });
 document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));
+$("#home-contenuto").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-vai]");
+  if (t) { cambiaScheda(t.dataset.vai); window.scrollTo({ top: 0, behavior: "smooth" }); }
+});
 
 const form = $("#form-attestato");
 form.corso_id.addEventListener("change", () => { aggiornaCampoAltro(); suggerisciScadenza(); });
