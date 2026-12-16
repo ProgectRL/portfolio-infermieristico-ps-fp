@@ -184,8 +184,9 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 
 .griglia-avatar button.usato { opacity: .6; }
 .griglia-avatar button small { display: block; font-size: .7rem; color: var(--grigio); }
-.consenso { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 8px; font-weight: 600; }
+.consenso { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; margin: 4px 0 8px; font-weight: 600; }
 .consenso input { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.consenso .nota { display: block; font-weight: 400; margin: 2px 0 0; }
 
 /* Biblioteca */
 .filtri-biblioteca { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
