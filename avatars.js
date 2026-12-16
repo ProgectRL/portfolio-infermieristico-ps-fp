@@ -1,4 +1,4 @@
-// Avatar animali disegnati in SVG (nessuna immagine esterna).
+// Icone (animali e soggetti dell'emergenza) disegnate in SVG (nessuna immagine esterna).
 // Gli identificativi devono coincidere con quelli in supabase (funzione avatar_validi).
 
 const NERO = "#2a2a2e";
@@ -220,7 +220,138 @@ for (const [base, d] of Object.entries(DISEGNI)) {
   }
 }
 
+// =====================================================================
+// Icone a tema emergenza: 24 soggetti x 5 colori = 120 (id "em-soggetto--colore")
+// =====================================================================
+const COLORI_EM = {
+  rosso:  { nome: "rosso",  sfondo: "#fde3e3", c: "#d93a3a", s: "#8f1f1f" },
+  blu:    { nome: "blu",    sfondo: "#dceafb", c: "#2f6fc0", s: "#1a3f73" },
+  verde:  { nome: "verde",  sfondo: "#dff3e4", c: "#2e9a55", s: "#1b5e33" },
+  viola:  { nome: "viola",  sfondo: "#ebe2f8", c: "#7c4dc4", s: "#4a2a80" },
+  arancio:{ nome: "arancio",sfondo: "#fdebd6", c: "#e8822e", s: "#9a4c10" },
+};
+const GR = "#5a6570", CH = "#e9edf1", BI = "#ffffff";
+const cuorePath = (cx, cy, k) => `M${cx} ${cy + 22 * k} C${cx - 30 * k} ${cy + 2 * k} ${cx - 26 * k} ${cy - 22 * k} ${cx - 12 * k} ${cy - 22 * k} C${cx - 5 * k} ${cy - 22 * k} ${cx} ${cy - 16 * k} ${cx} ${cy - 12 * k} C${cx} ${cy - 16 * k} ${cx + 5 * k} ${cy - 22 * k} ${cx + 12 * k} ${cy - 22 * k} C${cx + 26 * k} ${cy - 22 * k} ${cx + 30 * k} ${cy + 2 * k} ${cx} ${cy + 22 * k}Z`;
+const ecgLinea = (y, x0, x1, col, w = 3.5) =>
+  `<path d="M${x0} ${y} H${x0 + (x1 - x0) * .3} l4 -6 l4 6 l3 0 l4 -24 l5 38 l4 -14 l3 0 H${x1}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const fulmine = (x, y, k, col) => `<path d="M${x + 2 * k} ${y - 12 * k} L${x - 6 * k} ${y + 2 * k} H${x} L${x - 2 * k} ${y + 12 * k} L${x + 6 * k} ${y - 2 * k} H${x} Z" fill="${col}"/>`;
+
+const SOGGETTI_EM = {
+  "cuore": { nome: "Cuore", svg: (p) => `<path d="${cuorePath(50, 52, 1.25)}" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <ellipse cx="36" cy="38" rx="6" ry="4" fill="#fff" opacity=".45" transform="rotate(-30 36 38)"/>` },
+  "cuore-battito": { nome: "Cuore che batte", svg: (p) => `<path d="${cuorePath(50, 52, 1.2)}" fill="${p.c}"/>
+    ${ecgLinea(52, 10, 90, BI, 4)}` },
+  "traccia-ecg": { nome: "Traccia ECG", svg: (p) => `<rect x="10" y="26" width="80" height="48" rx="6" fill="${BI}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M10 42 H90 M10 58 H90 M30 26 V74 M50 26 V74 M70 26 V74" stroke="${p.c}" stroke-width="1" opacity=".3"/>
+    ${ecgLinea(56, 12, 88, p.c, 3.5)}` },
+  "monitor": { nome: "Monitor", svg: (p) => `<rect x="16" y="22" width="68" height="48" rx="6" fill="${p.s}"/>
+    <rect x="21" y="27" width="58" height="34" rx="3" fill="#10202c"/>
+    ${ecgLinea(46, 23, 62, "#5be37d", 2.5)}
+    <text x="76" y="40" font-size="10" font-family="Arial" font-weight="700" fill="#ffd54a" text-anchor="end">98</text>
+    <text x="76" y="56" font-size="9" font-family="Arial" font-weight="700" fill="#7fd3ff" text-anchor="end">72</text>
+    <circle cx="26" cy="66" r="2" fill="${p.c}"/><circle cx="33" cy="66" r="2" fill="${BI}" opacity=".6"/>
+    <rect x="44" y="70" width="12" height="8" fill="${GR}"/><rect x="32" y="78" width="36" height="5" rx="2" fill="${GR}"/>` },
+  "defibrillatore": { nome: "Defibrillatore", svg: (p) => `<rect x="18" y="24" width="64" height="54" rx="10" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <rect x="38" y="16" width="24" height="10" rx="4" fill="none" stroke="${p.s}" stroke-width="4"/>
+    <path d="${cuorePath(50, 50, .85)}" fill="${BI}"/>${fulmine(50, 50, 1, p.c)}` },
+  "maschera": { nome: "Maschera ossigeno", svg: (p) => `<path d="M14 40 q-6 12 6 18 M86 40 q6 12 -6 18" stroke="${p.s}" stroke-width="2.5" fill="none"/>
+    <path d="M50 18 q-24 10 -28 38 q2 16 28 18 q26 -2 28 -18 q-4 -28 -28 -38z" fill="#d9f0ff" fill-opacity=".85" stroke="${p.c}" stroke-width="3"/>
+    <circle cx="50" cy="56" r="7" fill="${p.c}"/><path d="M50 63 q2 14 -6 24" stroke="${p.c}" stroke-width="5" fill="none" stroke-linecap="round"/>` },
+  "pallone-ambu": { nome: "Pallone Ambu", svg: (p) => `<ellipse cx="60" cy="40" rx="22" ry="16" transform="rotate(-35 60 40)" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <rect x="34" y="52" width="10" height="12" transform="rotate(-35 39 58)" fill="${GR}"/>
+    <path d="M22 64 q-6 8 0 16 q10 8 22 2 q6 -6 2 -14 q-12 -10 -24 -4z" fill="#d9f0ff" stroke="${p.s}" stroke-width="2.5"/>
+    <path d="M70 24 q8 -6 14 -2" stroke="${p.s}" stroke-width="3" fill="none"/>` },
+  "tubo-endotracheale": { nome: "Tubo endotracheale", svg: (p) => `<path d="M30 22 q-2 40 22 56 q8 5 18 2" fill="none" stroke="${p.s}" stroke-width="13" stroke-linecap="round"/>
+    <path d="M30 22 q-2 40 22 56 q8 5 18 2" fill="none" stroke="#e6f4fc" stroke-width="9" stroke-linecap="round"/>
+    <path d="M30 26 q-1 30 10 44" fill="none" stroke="${p.c}" stroke-width="2"/>
+    <ellipse cx="58" cy="80" rx="12" ry="8" transform="rotate(-15 58 80)" fill="${p.c}" opacity=".6" stroke="${p.s}" stroke-width="1.5"/>
+    <rect x="22" y="8" width="16" height="14" rx="3" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M36 40 q22 -6 34 -18" stroke="${p.s}" stroke-width="2" fill="none"/>
+    <ellipse cx="74" cy="18" rx="6" ry="8" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>` },
+  "laringoscopio": { nome: "Laringoscopio", svg: (p) => `<rect x="22" y="40" width="16" height="44" rx="6" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M26 46 h8 M26 52 h8 M26 58 h8 M26 64 h8 M26 70 h8" stroke="${p.s}" stroke-width="1.5"/>
+    <path d="M24 40 V30 q0 -6 8 -8 q30 -4 46 6 l-4 6 q-14 -6 -36 -4 v10z" fill="${CH}" stroke="${GR}" stroke-width="2"/>
+    <circle cx="72" cy="32" r="3" fill="#ffe680"/>` },
+  "siringa": { nome: "Siringa", svg: (p) => `<g transform="rotate(-45 50 50)">
+    <rect x="40" y="26" width="20" height="44" rx="3" fill="${BI}" stroke="${GR}" stroke-width="2.5"/>
+    <rect x="42" y="46" width="16" height="22" fill="${p.c}" opacity=".8"/>
+    <path d="M40 34 h7 M40 42 h7 M40 50 h7 M40 58 h7" stroke="${GR}" stroke-width="1.5"/>
+    <rect x="47" y="12" width="6" height="14" fill="${GR}"/><rect x="38" y="8" width="24" height="5" rx="2" fill="${p.s}"/>
+    <rect x="46" y="70" width="8" height="5" fill="${GR}"/><path d="M50 75 V94" stroke="${GR}" stroke-width="2"/></g>` },
+  "flebo": { nome: "Flebo", svg: (p) => `<path d="M50 8 v6" stroke="${GR}" stroke-width="3"/>
+    <path d="M34 16 h32 v34 q0 10 -16 12 q-16 -2 -16 -12z" fill="${BI}" stroke="${GR}" stroke-width="2.5"/>
+    <path d="M36 32 h28 v18 q0 8 -14 10 q-14 -2 -14 -10z" fill="${p.c}" opacity=".7"/>
+    <path d="M40 22 h20" stroke="${p.s}" stroke-width="2"/>
+    <rect x="46" y="62" width="8" height="12" rx="2" fill="${CH}" stroke="${GR}" stroke-width="2"/>
+    <path d="M50 74 q0 14 14 18" stroke="${GR}" stroke-width="2.5" fill="none"/><circle cx="50" cy="68" r="2" fill="${p.c}"/>` },
+  "sirena": { nome: "Sirena", svg: (p) => `<path d="M30 70 V46 a20 20 0 0 1 40 0 V70z" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <path d="M38 46 a12 12 0 0 1 12 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+    <rect x="22" y="70" width="56" height="12" rx="3" fill="${GR}"/>
+    <g stroke="${p.c}" stroke-width="3.5" stroke-linecap="round"><path d="M50 8 v10 M18 24 l8 6 M82 24 l-8 6 M10 48 h9 M90 48 h-9"/></g>` },
+  "ambulanza": { nome: "Ambulanza", svg: (p) => `<path d="M8 36 h54 v34 H8z" fill="${BI}" stroke="${GR}" stroke-width="2.5"/>
+    <path d="M62 44 h16 l12 14 v12 H62z" fill="${BI}" stroke="${GR}" stroke-width="2.5"/><path d="M66 48 h10 l8 10 H66z" fill="#bfe1f6"/>
+    <path d="M8 58 h82" stroke="${p.c}" stroke-width="5"/>
+    <path d="M30 40 h6 v6 h6 v6 h-6 v6 h-6 v-6 h-6 v-6 h6z" fill="${p.c}"/>
+    <rect x="22" y="28" width="14" height="8" rx="2" fill="${p.c}"/>
+    <circle cx="24" cy="72" r="7" fill="${p.s}"/><circle cx="74" cy="72" r="7" fill="${p.s}"/>
+    <circle cx="24" cy="72" r="3" fill="${CH}"/><circle cx="74" cy="72" r="3" fill="${CH}"/>` },
+  "elisoccorso": { nome: "Elisoccorso", svg: (p) => `<path d="M14 26 h72" stroke="${GR}" stroke-width="4" stroke-linecap="round"/><path d="M50 26 v8" stroke="${GR}" stroke-width="4"/>
+    <path d="M24 46 q4 -12 26 -12 q24 0 28 18 q0 12 -20 12 H34 q-12 0 -10 -18z" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M58 38 q14 2 16 16 H58z" fill="#bfe1f6"/>
+    <path d="M24 48 L6 44 v8 l18 4" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M38 42 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4 v-4 h4z" fill="${BI}"/>
+    <path d="M34 72 h36 M40 64 v8 M62 64 v8" stroke="${GR}" stroke-width="3" stroke-linecap="round"/>` },
+  "stella-della-vita": { nome: "Stella della vita", svg: (p) => `<g fill="${p.c}" stroke="${p.s}" stroke-width="1.5">
+    ${[0, 60, 120].map((r) => `<rect x="41" y="12" width="18" height="76" rx="2" transform="rotate(${r} 50 50)"/>`).join("")}</g>
+    <path d="M50 24 V78" stroke="${BI}" stroke-width="3"/><path d="M50 30 q10 4 0 10 q-10 4 0 10 q10 4 0 10" stroke="${BI}" stroke-width="3" fill="none"/>
+    <circle cx="50" cy="26" r="3" fill="${BI}"/>` },
+  "stetoscopio": { nome: "Stetoscopio", svg: (p) => `<path d="M30 14 v22 q0 18 18 18 q18 0 18 -18 V14" fill="none" stroke="${p.c}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="30" cy="12" r="4" fill="${GR}"/><circle cx="66" cy="12" r="4" fill="${GR}"/>
+    <path d="M48 54 v10 q0 16 16 16" fill="none" stroke="${p.c}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="70" cy="78" r="11" fill="${CH}" stroke="${GR}" stroke-width="3"/><circle cx="70" cy="78" r="5" fill="${p.s}"/>` },
+  "termometro": { nome: "Termometro", svg: (p) => `<g transform="rotate(30 50 50)"><rect x="42" y="10" width="16" height="62" rx="8" fill="${BI}" stroke="${GR}" stroke-width="2.5"/>
+    <circle cx="50" cy="76" r="12" fill="${p.c}" stroke="${GR}" stroke-width="2.5"/>
+    <rect x="46" y="34" width="8" height="40" rx="4" fill="${p.c}"/>
+    <path d="M58 22 h-5 M58 30 h-5 M58 38 h-5 M58 46 h-5" stroke="${GR}" stroke-width="1.5"/></g>` },
+  "cerotto": { nome: "Cerotto", svg: (p) => `<g transform="rotate(-40 50 50)"><rect x="10" y="36" width="80" height="28" rx="14" fill="#f4c99b" stroke="${p.s}" stroke-width="2"/>
+    <rect x="36" y="38" width="28" height="24" rx="3" fill="${p.c}" opacity=".85"/>
+    <g fill="${p.s}" opacity=".5"><circle cx="20" cy="45" r="1.5"/><circle cx="26" cy="55" r="1.5"/><circle cx="74" cy="45" r="1.5"/><circle cx="80" cy="55" r="1.5"/></g></g>` },
+  "polmoni": { nome: "Polmoni", svg: (p) => `<path d="M50 12 V44 M50 44 q-6 4 -12 4 M50 44 q6 4 12 4" stroke="${p.s}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 30 q-24 4 -26 40 q0 14 12 14 q14 0 16 -14 V36 q0 -6 -2 -6z" fill="${p.c}"/>
+    <path d="M60 30 q24 4 26 40 q0 14 -12 14 q-14 0 -16 -14 V36 q0 -6 2 -6z" fill="${p.c}"/>
+    <path d="M30 56 q4 6 10 4 M70 56 q-4 6 -10 4" stroke="${BI}" stroke-width="2" fill="none" opacity=".6"/>` },
+  "bombola-ossigeno": { nome: "Bombola ossigeno", svg: (p) => `<rect x="34" y="28" width="32" height="62" rx="12" fill="${p.c}" stroke="${p.s}" stroke-width="2"/>
+    <rect x="34" y="28" width="32" height="14" rx="7" fill="${BI}" stroke="${p.s}" stroke-width="2"/>
+    <rect x="44" y="16" width="12" height="12" fill="${GR}"/><circle cx="50" cy="12" r="6" fill="${CH}" stroke="${GR}" stroke-width="2"/>
+    <path d="M56 22 h10 q6 0 6 6" stroke="${GR}" stroke-width="3" fill="none"/>
+    <text x="50" y="68" font-size="13" font-family="Arial" font-weight="700" fill="${BI}" text-anchor="middle">O₂</text>` },
+  "cronometro": { nome: "Cronometro", svg: (p) => `<rect x="44" y="10" width="12" height="8" rx="2" fill="${p.s}"/><path d="M70 22 l6 -6" stroke="${p.s}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="54" r="32" fill="${BI}" stroke="${p.c}" stroke-width="6"/>
+    <path d="M50 54 V32 M50 54 l14 8" stroke="${p.s}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="54" r="3.5" fill="${p.c}"/>
+    <g stroke="${GR}" stroke-width="2"><path d="M50 26 v4 M50 78 v4 M22 54 h4 M74 54 h4"/></g>` },
+  "zaino-emergenza": { nome: "Zaino di emergenza", svg: (p) => `<path d="M36 26 q0 -12 14 -12 q14 0 14 12" stroke="${p.s}" stroke-width="5" fill="none"/>
+    <rect x="22" y="24" width="56" height="62" rx="12" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <rect x="30" y="56" width="40" height="24" rx="6" fill="${p.s}" opacity=".35"/>
+    <path d="M45 34 h10 v8 h8 v10 h-8 v8 h-10 v-8 h-8 v-10 h8z" fill="${BI}"/>` },
+  "saturimetro": { nome: "Saturimetro", svg: (p) => `<path d="M30 92 V50 q0 -12 12 -12 q12 0 12 12 v42" fill="#f2c7a0" stroke="#c58f62" stroke-width="2"/>
+    <rect x="22" y="24" width="56" height="40" rx="12" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <rect x="30" y="30" width="40" height="22" rx="3" fill="#10202c"/>
+    <text x="50" y="47" font-size="14" font-family="Arial" font-weight="700" fill="#5be37d" text-anchor="middle">98%</text>` },
+  "collare-cervicale": { nome: "Collare cervicale", svg: (p) => `<path d="M16 38 q34 -16 68 0 v24 q-34 18 -68 0z" fill="${p.c}" stroke="${p.s}" stroke-width="2.5"/>
+    <path d="M42 50 h16 v20 q-8 3 -16 0z" fill="${BI}" stroke="${p.s}" stroke-width="2"/>
+    <path d="M22 44 q28 -12 56 0" stroke="${BI}" stroke-width="2" fill="none" opacity=".6"/>
+    <rect x="72" y="42" width="10" height="16" rx="2" fill="${p.s}" opacity=".6"/>` },
+};
+
+for (const [base, sg] of Object.entries(SOGGETTI_EM)) {
+  for (const [k, p] of Object.entries(COLORI_EM)) {
+    CATALOGO[`em-${base}--${k}`] = { nome: `${sg.nome} ${p.nome}`, sfondo: p.sfondo, svg: () => sg.svg(p), emergenza: true };
+  }
+}
+
 export const AVATAR = Object.keys(CATALOGO);
+export const eEmergenza = (id) => !!CATALOGO[id]?.emergenza;
 export const nomeAvatar = (id) => CATALOGO[id]?.nome || "";
 
 let contatore = 0;

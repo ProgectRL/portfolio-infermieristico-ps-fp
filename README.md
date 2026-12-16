@@ -7,7 +7,7 @@ App web per raccogliere, per ogni infermiere, i corsi e gli attestati di **emerg
 - Catalogo corsi: ALS, ILS, Master coordinamento, Master Area Critica, Corso perfezionamento ecografico, Istruttore IRC BLSD, Istruttore IRC ALS, Istruttore Triage Regione Lombardia, ATLS, ATCN, Trauma Bay, Master Pronto Soccorso, Master in Ecografia (ambito ecografico nelle note), Istruttore scuola ecografica infermieristica (Società nelle note), **Altro** (nome libero).
 - Per ogni attestato: anno, ente (facoltativo), scadenza (facoltativa, proposta in automatico: ALS e ILS 2 anni, ATLS e ATCN 4 anni), note.
 - Accesso con codice e password iniziale; ognuno **può** cambiarla quando vuole con il pulsante *Password* in alto.
-- Ognuno ha un **avatar animale** (gatti, cani, orsi, panda, giraffa, leone...), assegnato a caso e modificabile cliccandoci sopra in alto a destra.
+- Ognuno ha un'**icona** (240: 120 a tema emergenza come cuori, tracce ECG, monitor, sirene, siringhe, e 120 animali), assegnata a caso e modificabile cliccandoci sopra in alto a destra.
 
 L'interfaccia è pubblicata su **GitHub Pages**; i dati stanno su **Supabase** (database con permessi applicati lato server, server in Europa).
 
@@ -148,7 +148,7 @@ Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un 
 
 ```
 index.html, style.css, app.js   interfaccia
-avatars.js                      disegni degli animali (nessuna installazione richiesta)
+avatars.js                      disegni delle icone (nessuna installazione richiesta)
 config.js                       indirizzo e chiave pubblica di Supabase
 supabase/01_schema.sql          tabelle, catalogo corsi, permessi
 supabase/02_comandi_utili.sql   comandi di gestione
