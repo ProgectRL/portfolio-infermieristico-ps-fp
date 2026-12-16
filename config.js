@@ -13,4 +13,9 @@ window.APP_CONFIG = {
   NOME_STRUTTURA: "Pronto Soccorso",
   DOMINIO_EMAIL: "portfolio.local",
   GIORNI_PREAVVISO_SCADENZA: 90,
+  // Cambi turno: indirizzo della web app Apps Script (quello che finisce con /exec)
+  CAMBI_TURNO_URL: "https://script.google.com/macros/s/AKfycbz9U9z6oaFYAydCVxdsELQkWs54udavW453LzBvZyupfUoQB25lr3eccbdoRJFQM0TsZg/exec",
+  // Chi vede la scheda "Cambi turno". Periodo di prova: solo il coordinatore.
+  // Per aprirla a tutti: ["infermiere", "referente", "coordinatore"]
+  CAMBI_TURNO_VISIBILE_A: ["coordinatore"],
 };

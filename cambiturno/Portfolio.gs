@@ -1,0 +1,175 @@
+// ============================================================
+//  PONTE PORTFOLIO -> CAMBI TURNO  (Portfolio.gs)
+//
+//  Da aggiungere come NUOVO FILE nel progetto Apps Script del
+//  cambiturno, accanto a Code.gs. Code.gs NON va modificato:
+//  la vecchia app continua a funzionare esattamente come prima.
+//
+//  Cosa fa: riceve le richieste dal portfolio infermieristico
+//  (doPost), verifica con Supabase CHI le sta facendo (il
+//  "lasciapassare" del login del portfolio) e solo allora usa le
+//  funzioni gia' esistenti di Code.gs (stesso foglio, stesse email,
+//  stesso trigger delle 08:00).
+//
+//  Il richiedente e' sempre quello verificato: nessuno puo'
+//  fingersi un altro, e le funzioni del coordinatore rispondono
+//  solo a chi in Supabase ha ruolo "coordinatore".
+// ============================================================
+
+var PF = {
+  SUPABASE_URL: 'https://qpljwmlgffubciowynmf.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_XttJbCgZKctEfTtyrearBw__0TF9UWE', // chiave pubblica, la stessa del portfolio
+  DOMINIO: 'portfolio.local',
+  // Periodo di prova: true = solo il coordinatore puo' usare il cambiturno dal portfolio.
+  // Quando presenterai la nuova app a tutti, metti false (e "Nuova versione" del deployment).
+  SOLO_COORDINATORE: true,
+  TURNI: ['D', 'D9', 'V', 'Riposo', 'Ferie']
+};
+
+function doPost(e) {
+  var out;
+  try {
+    var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var chi = pfVerifica_(req.token);
+    out = { ok: true, dati: pfEsegui_(chi, String(req.fn || ''), req.args || {}) };
+  } catch (err) {
+    out = { ok: false, errore: String(err && err.message ? err.message : err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---- Chi sta chiamando? (verifica presso Supabase) ----
+
+function pfVerifica_(token) {
+  if (!token) throw new Error('Accesso richiesto: entra nel portfolio.');
+  var cache = CacheService.getScriptCache();
+  var chiave = 'pf_' + Utilities.base64EncodeWebSafe(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, token));
+  var c = cache.get(chiave);
+  if (c) return JSON.parse(c);
+
+  var opz = { headers: { apikey: PF.SUPABASE_KEY, Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
+  var r = UrlFetchApp.fetch(PF.SUPABASE_URL + '/auth/v1/user', opz);
+  if (r.getResponseCode() !== 200) throw new Error('Sessione scaduta: esci dal portfolio e rientra.');
+  var utente = JSON.parse(r.getContentText());
+
+  // Ruolo e stato letti dal database del portfolio (fonte unica)
+  var rp = UrlFetchApp.fetch(PF.SUPABASE_URL + '/rest/v1/profili?select=codice,ruolo,attivo&id=eq.' + encodeURIComponent(utente.id), opz);
+  var prof = rp.getResponseCode() === 200 ? JSON.parse(rp.getContentText())[0] : null;
+  if (!prof || prof.attivo === false) throw new Error('Utente non attivo nel portfolio.');
+
+  var codice = String(prof.codice || String(utente.email || '').split('@')[0]).trim();
+  var riga = pfRigaUtente_(codice);
+  if (!riga) throw new Error('Il tuo codice (' + codice + ') non e\' nell\'elenco del cambiturno. Rivolgiti al coordinatore.');
+
+  var chi = { codice: codice, ruolo: prof.ruolo, nome: riga.nome, email: riga.email, _k: chiave };
+  cache.put(chiave, JSON.stringify(chi), 300); // 5 minuti
+  return chi;
+}
+
+function pfRigaUtente_(codice) {
+  var d = getSheet('Utenti').getDataRange().getValues();
+  for (var i = 1; i < d.length; i++) {
+    if (String(d[i][1]).trim() === String(codice).trim())
+      return { riga: i + 1, nome: String(d[i][0]).trim(), email: String(d[i][3] || '').trim() };
+  }
+  return null;
+}
+
+function pfCoordinatore_(chi) {
+  if (chi.ruolo !== 'coordinatore') throw new Error('Funzione riservata al coordinatore.');
+}
+
+// ---- Funzioni disponibili per il portfolio ----
+
+function pfEsegui_(chi, fn, a) {
+  if (PF.SOLO_COORDINATORE && chi.ruolo !== 'coordinatore')
+    throw new Error('Il cambiturno nel portfolio e\' in prova: per ora continua a usare l\'app Cambi Turno.');
+
+  switch (fn) {
+    case 'io':
+      return { codice: chi.codice, nome: chi.nome, coordinatore: chi.ruolo === 'coordinatore',
+               haEmail: !!chi.email, email: pfMaschera_(chi.email), turni: PF.TURNI };
+
+    case 'impostaEmail': {
+      var email = String(a.email || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Indirizzo email non valido.');
+      var r = pfRigaUtente_(chi.codice);
+      if (r.email) throw new Error('Email gia\' impostata: per cambiarla rivolgiti al coordinatore.');
+      getSheet('Utenti').getRange(r.riga, 4).setValue(email);
+      chi.email = email;
+      CacheService.getScriptCache().put(chi._k, JSON.stringify(chi), 300);
+      return { haEmail: true, email: pfMaschera_(email) };
+    }
+
+    case 'colleghi': {
+      var d = getSheet('Utenti').getDataRange().getValues(), out = [];
+      for (var i = 1; i < d.length; i++) {
+        var cod = String(d[i][1]).trim();
+        if (!d[i][0] || cod === chi.codice) continue;
+        out.push({ codice: cod, nome: String(d[i][0]).trim(), haEmail: !!String(d[i][3] || '').trim() });
+      }
+      out.sort(function (x, y) { return x.nome.localeCompare(y.nome); });
+      return out;
+    }
+
+    case 'mie':
+      return getMyRequests(chi.codice, chi.nome);
+
+    case 'invia': {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(a.dataCambio || ''))) throw new Error('Data del cambio non valida.');
+      if (PF.TURNI.indexOf(a.turnoCeduto) < 0 || PF.TURNI.indexOf(a.turnoAcquisito) < 0) throw new Error('Turno non valido.');
+      if (String(a.collegaCodice) === chi.codice) throw new Error('Non puoi chiedere un cambio a te stesso.');
+      if (!chi.email) throw new Error('Prima imposta la tua email, cosi\' ricevi le risposte.');
+      var col = pfRigaUtente_(a.collegaCodice);
+      if (!col) throw new Error('Collega non trovato.');
+      var lock = LockService.getScriptLock();
+      lock.waitLock(15000);
+      try {
+        return submitCambioTurno({
+          richiedente: chi.nome, matricola: chi.codice, collega: col.nome,
+          dataCambio: a.dataCambio, turnoCeduto: a.turnoCeduto, turnoAcquisito: a.turnoAcquisito,
+          note: String(a.note || '').slice(0, 300)
+        });
+      } finally { lock.releaseLock(); }
+    }
+
+    // ---- Solo coordinatore ----
+    case 'tutte':
+      pfCoordinatore_(chi);
+      return getAllRequests();
+
+    case 'statistiche':
+      pfCoordinatore_(chi);
+      return { conteggi: getStats(), avanzate: getAdvancedStats(), quotaEmail: MailApp.getRemainingDailyQuota() };
+
+    case 'decidi':
+      pfCoordinatore_(chi);
+      if (a.risposta !== 'approve' && a.risposta !== 'reject') throw new Error('Risposta non valida.');
+      return coordinatorRespond(String(a.id), a.risposta, String(a.motivazione || '').slice(0, 300));
+
+    case 'reinvia':
+      pfCoordinatore_(chi);
+      return resendPendingEmails();
+
+    case 'csv':
+      pfCoordinatore_(chi);
+      return exportCSV().getContent();
+
+    default:
+      throw new Error('Funzione non disponibile: ' + fn);
+  }
+}
+
+function pfMaschera_(email) {
+  if (!email || email.indexOf('@') < 0) return '';
+  var p = email.split('@'), u = p[0];
+  return (u.length > 2 ? u[0] + '***' + u[u.length - 1] : u[0] + '*') + '@' + p[1];
+}
+
+// Eseguila UNA volta dall'editor (menu in alto: scegli "pfAutorizza" e premi Esegui):
+// serve solo a concedere allo script il permesso di contattare Supabase.
+function pfAutorizza() {
+  var r = UrlFetchApp.fetch(PF.SUPABASE_URL + '/auth/v1/health', { headers: { apikey: PF.SUPABASE_KEY }, muteHttpExceptions: true });
+  Logger.log('Collegamento a Supabase: risposta ' + r.getResponseCode() + ' (200 = tutto ok)');
+}
