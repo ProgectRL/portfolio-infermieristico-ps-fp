@@ -2,6 +2,7 @@
 // Ognuno vede solo le proprie conversazioni (controllo nelle funzioni seg_* del database).
 // In modalita' demo le conversazioni restano nel browser.
 import { svgAvatar } from "./avatars.js";
+import { icona } from "./pro.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -12,7 +13,7 @@ const quando = (iso) => {
   return oggi ? `oggi ${d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}`
     : d.toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" });
 };
-const TIPI = { segnalazione: "⚠️ Segnalazione", proposta: "💡 Proposta" };
+const TIPI = { get segnalazione() { return `${icona("attenzione", "⚠️", 15)} Segnalazione`; }, get proposta() { return `${icona("idea", "💡", 15)} Proposta`; } };
 const STATI = { aperta: "Nuova", in_corso: "In lavorazione", chiusa: "Chiusa" };
 const CLASSE_STATO = { aperta: "stato-in-scadenza", in_corso: "ct-accordato", chiusa: "stato-nessuna" };
 
@@ -178,10 +179,10 @@ async function caricaElenco() {
     : !vista.length ? `<p class="vuoto">Nessuna conversazione con questo filtro.</p>`
     : vista.map((c) => `<button class="sg-voce ${c.non_letti ? "nuova" : ""}" data-conv="${c.id}">
         <span class="sg-riga1">
-          ${coord && !c.mia ? `<span class="persona">${svgAvatar(c.persona.avatar, 24)}<b>${esc(c.persona.cognome)} ${esc(c.persona.nome)}</b></span>` : `<b>${esc(TIPI[c.tipo])}</b>`}
+          ${coord && !c.mia ? `<span class="persona">${svgAvatar(c.persona.avatar, 24)}<b>${esc(c.persona.cognome)} ${esc(c.persona.nome)}</b></span>` : `<b>${(TIPI[c.tipo] ?? esc(c.tipo))}</b>`}
           <span class="sg-quando">${quando(c.aggiornato)}</span>
         </span>
-        <span class="sg-oggetto">${coord && !c.mia ? `${esc(TIPI[c.tipo])} · ` : ""}${esc(c.oggetto)}</span>
+        <span class="sg-oggetto">${coord && !c.mia ? `${(TIPI[c.tipo] ?? esc(c.tipo))} · ` : ""}${esc(c.oggetto)}</span>
         <span class="sg-anteprima">${esc(c.ultimo)}</span>
         <span class="sg-riga1"><span class="badge ${CLASSE_STATO[c.stato]}">${STATI[c.stato]}</span>
           ${c.non_letti ? `<span class="bollino">${c.non_letti}</span>` : `<span class="nota">${c.n_messaggi} ${c.n_messaggi === 1 ? "messaggio" : "messaggi"}</span>`}</span>
@@ -197,7 +198,7 @@ async function caricaConversazione(id, silenzioso) {
   box.innerHTML = `<div class="card">
     <button class="secondario piccolo" id="sg-indietro">← Tutte le conversazioni</button>
     <div class="intestazione sg-testa">
-      <div><div class="nota">${esc(TIPI[c.tipo])} · aperta ${quando(c.creato)}</div><h2>${esc(c.oggetto)}</h2>
+      <div><div class="nota">${(TIPI[c.tipo] ?? esc(c.tipo))} · aperta ${quando(c.creato)}</div><h2>${esc(c.oggetto)}</h2>
         ${coord ? `<span class="persona">${svgAvatar(c.persona.avatar, 26)}${esc(c.persona.cognome)} ${esc(c.persona.nome)} <span class="nota">(${esc(c.persona.codice)})</span></span>` : ""}</div>
       ${coord ? `<label>Stato <select id="sg-stato">${Object.entries(STATI).map(([k, v]) => `<option value="${k}" ${k === c.stato ? "selected" : ""}>${v}</option>`).join("")}</select></label>`
         : `<span class="badge ${CLASSE_STATO[c.stato]}">${STATI[c.stato]}</span>`}

@@ -12,7 +12,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Portfolio PS">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="font/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pro.css">
 </head>
 <body>
   <header id="barra" hidden>
@@ -223,7 +225,7 @@
               <option value="consigli">Più consigliati</option>
             </select>
           </div>
-          <p class="nota">Usa 👍 Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
+          <p class="nota">Usa <span class="emo">👍 </span>Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
         </div>
       </div>
@@ -277,8 +279,8 @@
             <p class="nota">Hai notato un problema nell'app o hai un'idea per migliorarla? Scrivilo qui: lo legge solo il coordinatore, che ti risponde in questa pagina.</p>
             <form id="sg-form-nuova" class="griglia">
               <div class="intera scelta-tipo">
-                <label><input type="radio" name="tipo" value="segnalazione" checked> ⚠️ Segnalazione (qualcosa non va)</label>
-                <label><input type="radio" name="tipo" value="proposta"> 💡 Proposta (un'idea)</label>
+                <label><input type="radio" name="tipo" value="segnalazione" checked> <span class="emo">⚠️ </span>Segnalazione (qualcosa non va)</label>
+                <label><input type="radio" name="tipo" value="proposta"> <span class="emo">💡 </span>Proposta (un'idea)</label>
               </div>
               <label class="intera">Oggetto
                 <input name="oggetto" required minlength="3" maxlength="120" placeholder="es. Non riesco a salvare un corso">
@@ -451,7 +453,10 @@
     </div>
   </div>
 
-  <footer>Ognuno vede solo i propri dati; il riepilogo del reparto è anonimo. Referenti e coordinatore vedono il quadro per persona.</footer>
+  <footer>
+    <span class="footer-pro">Strumento del Coordinamento infermieristico del Pronto Soccorso · Quiz basato sulle Linee guida ERC 2025 recepite da IRC</span>
+    <span>Ognuno vede solo i propri dati; il riepilogo del reparto è anonimo. Referenti e coordinatore vedono il quadro per persona.</span>
+  </footer>
 
   <script src="config.js"></script>
   <script type="module" src="app.js"></script>

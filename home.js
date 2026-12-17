@@ -1,5 +1,7 @@
 // Home page con abbellimenti automatici secondo il periodo dell'anno.
 // Nessun dato nel database: il tema si calcola dalla data del telefono.
+import { stileProAttivo, ic } from "./pro.js";
+
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -15,61 +17,73 @@ export function pasqua(anno) {
 // Ogni tema: periodo, colori, decorazioni (emoji animate) e messaggio
 export const TEMI = {
   natale: {
+    accento: "#b91c1c", messaggioPro: "Buone feste dal Coordinamento. Grazie a chi è in turno.",
     nome: "Natale", icona: "🎄", sfondo: "linear-gradient(135deg, #7f1d1d 0%, #b91c1c 45%, #14532d 100%)",
     particelle: ["❄️", "❄", "✨", "❄️", "⭐"], moto: "cade", ornamenti: "🎄 🎁 🔔 ⭐",
     titolo: "Buone Feste!", messaggio: "Un grazie a chi passa le feste in Pronto Soccorso: anche a Natale, il reparto siamo noi.",
   },
   capodanno: {
+    accento: "#4c1d95", messaggioPro: "Buon anno. Gennaio è un buon momento per verificare le scadenze del portfolio.",
     nome: "Capodanno", icona: "🎆", sfondo: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #4c1d95 100%)",
     particelle: ["✨", "🎆", "🎇", "⭐", "🥂", "🎉"], moto: "brilla", ornamenti: "🎆 🥂 🎉 🕛",
     titolo: "Buon anno!", messaggio: "Nuovo anno, nuovi corsi: è il momento giusto per aggiornare il tuo portfolio.",
   },
   epifania: {
+    accento: "#1e3a8a", messaggioPro: "Buona Epifania a chi è in turno e a chi è a riposo.",
     nome: "Epifania", icona: "🧦", sfondo: "linear-gradient(135deg, #1e3a8a 0%, #4338ca 60%, #a16207 100%)",
     particelle: ["⭐", "✨", "🍬", "🌟", "🍫"], moto: "cade", ornamenti: "🧹 🧦 🍬 ⭐",
     titolo: "Buona Epifania!", messaggio: "L'Epifania tutte le feste porta via… speriamo nella calza ci sia un turno libero!",
   },
   carnevale: {
+    accento: "#7c3aed", messaggioPro: "Buon Carnevale a tutto il gruppo.",
     nome: "Carnevale", icona: "🎭", sfondo: "linear-gradient(135deg, #be185d 0%, #7c3aed 50%, #0891b2 100%)",
     particelle: ["🎊", "🎉", "🟡", "🔵", "🟣", "🟢"], moto: "cade", ornamenti: "🎭 🎊 🎉 🤡",
     titolo: "Buon Carnevale!", messaggio: "A Carnevale ogni scherzo vale… tranne in triage!",
   },
   pasqua: {
+    accento: "#15803d", messaggioPro: "Buona Pasqua dal Coordinamento, in reparto e a casa.",
     nome: "Pasqua", icona: "🐣", sfondo: "linear-gradient(135deg, #a7f3d0 0%, #fde68a 50%, #fbcfe8 100%)", testoScuro: true,
     particelle: ["🌸", "🌼", "🥚", "🌷", "🐣"], moto: "cade", ornamenti: "🐣 🥚 🌷 🕊️",
     titolo: "Buona Pasqua!", messaggio: "Auguri di una serena Pasqua a tutto il gruppo, in reparto e a casa.",
   },
   infermiere: {
+    accento: "#1d4ed8", messaggioPro: "12 maggio, Giornata internazionale dell'infermiere. Grazie per il lavoro di ogni giorno.",
     nome: "Giornata dell'infermiere", icona: "🩺", sfondo: "linear-gradient(135deg, #1f4e79 0%, #2563eb 60%, #0ea5e9 100%)",
     particelle: ["💙", "🩺", "✨", "💙", "⭐"], moto: "sale", ornamenti: "🩺 💙 🏥 ⭐",
     titolo: "Buona Giornata internazionale dell'infermiere!", messaggio: "12 maggio, nel giorno di Florence Nightingale: grazie per il lavoro di ogni giorno.",
   },
   repubblica: {
+    accento: "#15803d", messaggioPro: "2 giugno, Festa della Repubblica. Buon turno a chi lavora oggi.",
     nome: "Festa della Repubblica", icona: "🇮🇹", sfondo: "linear-gradient(90deg, #15803d 0%, #15803d 33%, #f8fafc 33%, #f8fafc 66%, #b91c1c 66%)", testoScuro: true,
     particelle: ["🇮🇹", "✨", "⭐"], moto: "sale", ornamenti: "🇮🇹",
     titolo: "Buona Festa della Repubblica!", messaggio: "2 giugno: auguri a tutti, in turno e a riposo.",
   },
   ferragosto: {
+    accento: "#0284c7", messaggioPro: "Buon Ferragosto. Idratazione e pause, anche in turno.",
     nome: "Ferragosto", icona: "🍉", sfondo: "linear-gradient(135deg, #0284c7 0%, #06b6d4 55%, #fbbf24 100%)",
     particelle: ["🍉", "☀️", "🌊", "🍦", "🏖️"], moto: "sale", ornamenti: "☀️ 🍉 🏖️ 🍦",
     titolo: "Buon Ferragosto!", messaggio: "Acqua, crema solare e… un pensiero per chi è di turno oggi.",
   },
   estate: {
+    accento: "#0284c7", messaggioPro: "Periodo di ferie: verifica le scadenze prima di partire.",
     nome: "Estate", icona: "☀️", sfondo: "linear-gradient(135deg, #0ea5e9 0%, #38bdf8 50%, #fcd34d 100%)",
     particelle: ["☀️", "🌊", "🐚", "🍦", "🌴"], moto: "sale", ornamenti: "☀️ 🌴 🌊 🕶️",
     titolo: "Buona estate!", messaggio: "Ricordati di bere, anche durante il turno. Buone ferie a chi parte!",
   },
   autunno: {
+    accento: "#c2410c", messaggioPro: "Riprendono i corsi: controlla le scadenze del tuo portfolio.",
     nome: "Autunno", icona: "🍂", sfondo: "linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #ca8a04 100%)",
     particelle: ["🍂", "🍁", "🍂", "🌰"], moto: "cade", ornamenti: "🍂 🍁 🌰 🍄",
     titolo: "Buon autunno!", messaggio: "Tempo di nuovi corsi: dai un'occhiata alle scadenze del tuo portfolio.",
   },
   inverno: {
+    accento: "#1e40af", messaggioPro: "Picco influenzale: verifica la validità di ALS e ILS.",
     nome: "Inverno", icona: "❄️", sfondo: "linear-gradient(135deg, #1e3a8a 0%, #3b82f6 55%, #bfdbfe 100%)",
     particelle: ["❄️", "❄", "✨"], moto: "cade", ornamenti: "❄️ ☕ 🧣",
     titolo: "Buon inverno!", messaggio: "Stagione di influenza e accessi in aumento: forza, gruppo!",
   },
   primavera: {
+    accento: "#15803d", messaggioPro: "Buona primavera a tutto il reparto.",
     nome: "Primavera", icona: "🌷", sfondo: "linear-gradient(135deg, #22c55e 0%, #86efac 50%, #f9a8d4 100%)", testoScuro: true,
     particelle: ["🌸", "🌼", "🦋", "🌷", "🍃"], moto: "cade", ornamenti: "🌷 🌸 🦋 🌼",
     titolo: "Buona primavera!", messaggio: "Le giornate si allungano: buon lavoro a tutto il reparto.",
@@ -96,6 +110,12 @@ export function temaPerData(d = new Date()) {
   if (md >= 923 && md <= 1207) return "autunno";
   if (md >= 321 && md <= 620) return "primavera";
   return "inverno";
+}
+
+// Saluto sobrio dello stile professionale: di notte "Buon turno"
+function salutoPro(d = new Date()) {
+  const h = d.getHours();
+  return h < 5 || h >= 22 ? "Buon turno" : h < 13 ? "Buongiorno" : h < 18 ? "Buon pomeriggio" : "Buonasera";
 }
 
 function saluto(d = new Date()) {
@@ -127,6 +147,7 @@ let ultimoContesto = null;
 // ctx: { io, svgAvatar, miei, stati: {scaduti, inScadenza, lista}, quiz: {visibile, daFare}, cambi: bool, coordinatore: bool }
 export function disegnaHome(ctx) {
   ultimoContesto = ctx;
+  if (stileProAttivo()) return disegnaHomePro(ctx);
   const oggi = new Date();
   const id = anteprima || temaPerData(oggi);
   const t = TEMI[id];
@@ -176,6 +197,66 @@ export function disegnaHome(ctx) {
       <select id="home-anteprima">
         <option value="">Automatico (oggi: ${esc(TEMI[temaPerData(oggi)].nome)})</option>
         ${Object.entries(TEMI).map(([k, v]) => `<option value="${k}"${k === anteprima ? " selected" : ""}>${v.icona} ${esc(v.nome)}</option>`).join("")}
+      </select>
+    </div>` : ""}`;
+
+  const sel = $("#home-anteprima");
+  if (sel) sel.addEventListener("change", () => { anteprima = sel.value; disegnaHome(ultimoContesto); });
+}
+
+// Home nello stile professionale: niente animazioni ne' emoji, prima cio' che scade
+function disegnaHomePro(ctx) {
+  const oggi = new Date();
+  const id = anteprima || temaPerData(oggi);
+  const t = TEMI[id];
+  const dataTxt = oggi.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const { io, stati, quiz, cambi } = ctx;
+  const lista = stati.lista || [];
+
+  const situazione = lista.length
+    ? `<div class="card pro-stato allerta">
+        <div class="pro-stato-testa">${ic("attenzione", 20)}<h2>Da rinnovare</h2></div>
+        <ul class="pro-scadenze">${lista.slice(0, 4).map((s) => `<li>
+          <span class="pro-scad-nome">${esc(s.nome)}</span>
+          <span class="badge stato-${s.stato}">${s.stato === "scaduto" ? "Scaduto" : "In scadenza"}</span>
+          ${s.data ? `<span class="pro-scad-data">${esc(s.data)}</span>` : ""}</li>`).join("")}</ul>
+        <button type="button" class="pro-link" data-vai="miei">Apri il portfolio ${ic("freccia", 16)}</button>
+      </div>`
+    : `<div class="card pro-stato ok"><div class="pro-stato-testa">${ic("esatta", 20)}
+        <h2>${ctx.miei ? "Nessuna certificazione in scadenza" : "Portfolio ancora vuoto"}</h2></div>
+        <p class="nota">${ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato registrato" : "attestati registrati"}. Ti avvisiamo 90 giorni prima di ogni scadenza.`
+          : "Registra i tuoi corsi e attestati: bastano pochi secondi ciascuno."}</p></div>`;
+
+  const tessere = [
+    { scheda: "miei", icona: "portfolio", nome: "Portfolio",
+      testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}` : "Registra il primo attestato" },
+    quiz?.visibile && { scheda: "quiz", icona: "quiz", nome: "Quiz del giorno",
+      testo: quiz.daFare ? "Domanda di oggi da fare" : "Fatto per oggi", allerta: quiz.daFare },
+    cambi && { scheda: "cambi", icona: "cambi", nome: "Cambi turno", testo: "Richieste e approvazioni" },
+    { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
+    { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", testo: "Linee guida e documenti" },
+    ctx.segnalazioni && { scheda: "segnalazioni", icona: "segnalazioni", nome: "Segnalazioni", testo: "Proposte al coordinatore" },
+  ].filter(Boolean);
+
+  $("#home-contenuto").innerHTML = `
+    <section class="pro-intro" style="--accento:${t.accento}">
+      <div class="pro-data">${esc(dataTxt)}</div>
+      <h1 class="pro-saluto">${salutoPro(oggi)}, ${esc(io.nome)}</h1>
+      <p class="pro-periodo"><span class="pro-punto" aria-hidden="true"></span>${esc(t.messaggioPro)}</p>
+    </section>
+    ${situazione}
+    <div class="pro-tessere">
+      ${tessere.map((x) => `<button type="button" class="pro-tessera${x.allerta ? " allerta" : ""}" data-vai="${x.scheda}">
+        <span class="pro-tessera-icona">${ic(x.icona, 22)}</span>
+        <span class="pro-tessera-testo"><b>${esc(x.nome)}</b><small>${esc(x.testo)}</small></span>
+        ${x.allerta ? '<span class="pro-bollino-punto" aria-label="da fare"></span>' : ""}</button>`).join("")}
+    </div>
+    ${ctx.coordinatore ? `<div class="card home-prova">
+      <div class="intestazione"><h2>Anteprima periodi</h2><span class="badge stato-nessuna">solo coordinatore</span></div>
+      <p class="nota">Il messaggio della Home cambia da solo con la data. Qui puoi vedere come appare negli altri periodi.</p>
+      <select id="home-anteprima">
+        <option value="">Automatico (oggi: ${esc(TEMI[temaPerData(oggi)].nome)})</option>
+        ${Object.entries(TEMI).map(([k, v]) => `<option value="${k}"${k === anteprima ? " selected" : ""}>${esc(v.nome)}</option>`).join("")}
       </select>
     </div>` : ""}`;
 

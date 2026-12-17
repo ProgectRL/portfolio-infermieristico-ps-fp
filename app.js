@@ -4,6 +4,7 @@ import { apriCambiTurno, chiudiCambiTurno, visibileA, motoreCambiTurno } from ".
 import { statoQuiz, apriQuiz } from "./quiz.js";
 import { apriPersonale } from "./personale.js";
 import { disegnaHome, iconaPeriodo, azzeraAnteprima } from "./home.js";
+import { preparaStilePro, applicaStilePro, icona, stileProAttivo } from "./pro.js";
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
@@ -305,6 +306,7 @@ const nomeCorso = (a) => {
 };
 
 async function avvio() {
+  preparaStilePro();
   mostra($("#avviso-demo"), DEMO);
   $("#struttura").textContent = CFG.NOME_STRUTTURA ? `· ${CFG.NOME_STRUTTURA}` : "";
   try {
@@ -321,11 +323,12 @@ async function instrada() {
   ["#vista-login", "#vista-consenso", "#vista-password", "#vista-principale", "#avviso-uso"].forEach((s) => mostra($(s), false));
   mostra($("#barra"), !!io);
   mostra($("#btn-password"), true); impostaVistaPassword(false);
-  if (!io) { mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); return; }
+  if (!io) { applicaStilePro(null, CFG); mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); return; }
   mostra($("#avviso-uso"), false);
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
   $("#utente-ruolo").textContent = ETICHETTE_RUOLO[io.ruolo];
+  applicaStilePro(io, CFG);
   // Consenso: una sola volta. Se la colonna non c'e' ancora nel database (SQL non eseguito) non si blocca nessuno.
   if ("consenso_il" in io && !io.consenso_il) { mostra($("#btn-password"), false); mostra($("#vista-consenso"), true); return; }
   if (io.primo_accesso) { apriPrimoAccesso(); return; }
@@ -345,7 +348,7 @@ async function instrada() {
   mostra($("#scheda-quiz"), false);
   const conHome = homeVisibile();
   mostra($("#scheda-home"), conHome); // in prova: solo per chi e' in HOME_VISIBILE_A
-  $("#icona-periodo").textContent = conHome ? iconaPeriodo() + " " : "";
+  $("#icona-periodo").textContent = conHome && !stileProAttivo() ? iconaPeriodo() + " " : "";
   azzeraAnteprima(); statoQuizHome = { visibile: false }; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#vista-principale"), true);
@@ -892,9 +895,10 @@ let biblioteca = [], consigli = { conteggi: {}, miei: new Set() };
 const nConsigli = (v) => Number(consigli.conteggi[v.id] || 0);
 const bottoneConsiglio = (v) => {
   const mio = consigli.miei.has(v.id), n = nConsigli(v);
-  return `<button class="piccolo consiglio ${mio ? "attivo" : ""}" data-consiglia="${v.id}" aria-pressed="${mio}" title="${mio ? "Togli il tuo consiglio" : "Consiglia ai colleghi"}">👍 ${mio ? "Consigliato" : "Consiglia"}${n ? ` · ${n}` : ""}</button>`;
+  return `<button class="piccolo consiglio ${mio ? "attivo" : ""}" data-consiglia="${v.id}" aria-pressed="${mio}" title="${mio ? "Togli il tuo consiglio" : "Consiglia ai colleghi"}">${icona("pollice", "👍", 15)} ${mio ? "Consigliato" : "Consiglia"}${n ? ` · ${n}` : ""}</button>`;
 };
-const ICONA_FILE = (n = "") => /\.pdf$/i.test(n) ? "📕" : /\.(png|jpe?g|webp)$/i.test(n) ? "🖼️" : /\.(pptx?)$/i.test(n) ? "📊" : /\.(xlsx?)$/i.test(n) ? "📗" : "📄";
+const ICONA_FILE = (n = "") => /\.pdf$/i.test(n) ? icona("pdf", "📕", 22) : /\.(png|jpe?g|webp)$/i.test(n) ? icona("immagine", "🖼️", 22)
+  : /\.(pptx?)$/i.test(n) ? icona("presentazione", "📊", 22) : /\.(xlsx?)$/i.test(n) ? icona("foglio", "📗", 22) : icona("file", "📄", 22);
 
 async function caricaBiblioteca() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
@@ -927,7 +931,7 @@ function disegnaBiblioteca() {
     <h3 class="categoria-biblioteca">${esc(g)}</h3>
     <ul class="voci-biblioteca">${gruppi[g].sort(ordina).map((v) => `
       <li>
-        <span class="icona-doc">${v.tipo === "link" ? "🔗" : ICONA_FILE(v.nome_file)}</span>
+        <span class="icona-doc">${v.tipo === "link" ? icona("link", "🔗", 22) : ICONA_FILE(v.nome_file)}</span>
         <div class="testo-doc"><strong>${esc(v.titolo)}</strong>
           ${v.descrizione ? `<div class="nota">${esc(v.descrizione)}</div>` : ""}
           <div class="nota">${perConsigli ? esc(v.categoria) + " · " : ""}${v.tipo === "link" ? esc(new URL(v.url).hostname) : esc(v.nome_file || "")}</div></div>
