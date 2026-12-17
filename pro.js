@@ -3,7 +3,7 @@
 // intestazione compatta con menu, tema scuro. Nessun dato e nessuna logica cambiano:
 // i pulsanti nuovi "premono" quelli originali, che restano nascosti nella pagina.
 //
-// Chi lo vede: config.js -> STILE_PRO_VISIBILE_A (in prova solo il coordinatore).
+// Chi lo vede: config.js -> STILE_PRO_VISIBILE_A (aperto a tutti dal 17/12/2026).
 // Il coordinatore puo' tornare allo stile classico dal menu per confrontare.
 import { ICONE } from "./icone-linea.js";
 
@@ -161,8 +161,7 @@ function costruisciMenu(si, io, ammesso) {
         ${[["auto", "Auto", "auto"], ["chiaro", "Chiaro", "sole"], ["scuro", "Scuro", "luna"]].map(([k, n, i]) =>
           `<button type="button" data-tema="${k}" class="${tema() === k ? "attiva" : ""}" aria-pressed="${tema() === k}">${ic(i, 16)}${n}</button>`).join("")}
       </div>
-      ${io.ruolo === "coordinatore" ? `<button type="button" role="menuitem" data-m="stile">${ic("stile")}Torna allo stile classico</button>
-        <small class="pro-menu-nota">Nuovo stile in prova: lo vedi solo tu.</small>` : ""}
+      ${io.ruolo === "coordinatore" ? `<button type="button" role="menuitem" data-m="stile">${ic("stile")}Torna allo stile classico</button>` : ""}
       <button type="button" role="menuitem" data-m="esci" class="pro-menu-esci">${ic("esci")}Esci</button>`;
   };
   disegna();
