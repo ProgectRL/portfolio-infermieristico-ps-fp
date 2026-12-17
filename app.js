@@ -7,6 +7,7 @@ import { disegnaHome, iconaPeriodo, azzeraAnteprima } from "./home.js";
 import { preparaStilePro, applicaStilePro, icona, stileProAttivo } from "./pro.js";
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
 import { statoCasi, apriCasi } from "./casi.js";
+import { statoAllenamento, apriAllenamento, applicaPremi } from "./allenamento.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -353,6 +354,7 @@ async function instrada() {
   azzeraAnteprima(); statoQuizHome = { visibile: false }; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#scheda-casi"), false);
+  mostra($("#scheda-allenamento"), false);
   mostra($("#vista-principale"), true);
   cambiaScheda(conHome ? "home" : "miei");
   // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
@@ -370,6 +372,10 @@ async function instrada() {
   // Casi clinici: decide il database (all'inizio: coordinatore e referenti)
   statoCasi({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((c) => {
     mostra($("#scheda-casi"), c.visibile);
+  });
+  // Allenamento: decide il database (all'inizio: coordinatore e referenti). Applica anche i premi scelti.
+  statoAllenamento({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((a) => {
+    mostra($("#scheda-allenamento"), a.visibile);
   });
   avviaControlloBiblioteca();
   await caricaMiei();
@@ -419,6 +425,8 @@ function cambiaScheda(nome) {
   if (nome === "segnalazioni") apriSegnalazioni();
   mostra($("#scheda-casi-contenuto"), nome === "casi");
   if (nome === "casi") apriCasi();
+  mostra($("#scheda-allenamento-contenuto"), nome === "allenamento");
+  if (nome === "allenamento") apriAllenamento();
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();
@@ -718,6 +726,7 @@ $("#griglia-avatar").addEventListener("click", async (e) => {
     await api.impostaAvatar(b.dataset.avatar);
     io.avatar = b.dataset.avatar;
     $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
+    applicaPremi(); // eventuale icona premio o cornice dell'Allenamento
     mostra($("#scelta-avatar"), false);
     if (!$("#scheda-panoramica-contenuto").hidden) caricaPanoramica();
   } catch (x) { $("#errore-avatar").textContent = x.message; }
