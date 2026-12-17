@@ -156,7 +156,10 @@
 }
 .pro[data-tema="scuro"] header { background: #0f1828; border-bottom: 1px solid var(--bordo); }
 @media (prefers-color-scheme: dark) { .pro[data-tema="auto"] header { background: #0f1828; border-bottom: 1px solid var(--bordo); } }
-.pro header .titolo, .pro #utente-nome, .pro #utente-ruolo, .pro #btn-password, .pro #btn-esci, .pro #btn-avatar { display: none; }
+.pro header .titolo, .pro #utente-ruolo, .pro #btn-password, .pro #btn-esci, .pro #btn-avatar { display: none; }
+/* Nome e cognome restano visibili in alto (richiesta di Lodovico 17/12), accanto all'icona */
+.pro #utente-nome { display: block; flex: 0 1 auto; order: -1; color: #fff; font-size: .9rem; font-weight: 600; text-align: right; line-height: 1.2;
+  max-width: 42vw; overflow-wrap: anywhere; }
 .pro .pro-marchio { display: flex; align-items: center; gap: 10px; color: #fff; min-width: 0; }
 .pro .pro-logo { width: 34px; height: 34px; border-radius: 9px; background: var(--emergenza); color: #fff; display: grid; place-items: center; flex: none; }
 .pro .pro-nomi { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
