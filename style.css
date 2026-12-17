@@ -199,7 +199,9 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 .icona-doc { font-size: 1.5rem; line-height: 1; }
 .testo-doc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .testo-doc .nota { margin: 2px 0 0; }
-.azioni-doc { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.azioni-doc { display: grid; grid-template-columns: auto minmax(136px, auto); gap: 6px; flex: none; align-items: start; }
+.azioni-doc button { white-space: nowrap; }
+.azioni-doc [data-elimina-doc] { grid-column: 2; }
 .scelta-tipo { display: flex; gap: 18px; flex-wrap: wrap; margin: 4px 0 10px; }
 .scelta-tipo label { display: flex; gap: 6px; align-items: center; font-weight: 400; }
 .schede { flex-wrap: wrap; }
