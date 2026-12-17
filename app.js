@@ -6,6 +6,7 @@ import { apriPersonale } from "./personale.js";
 import { disegnaHome, iconaPeriodo, azzeraAnteprima } from "./home.js";
 import { preparaStilePro, applicaStilePro, icona, stileProAttivo } from "./pro.js";
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
+import { statoCasi, apriCasi } from "./casi.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -351,6 +352,7 @@ async function instrada() {
   $("#icona-periodo").textContent = conHome && !stileProAttivo() ? iconaPeriodo() + " " : "";
   azzeraAnteprima(); statoQuizHome = { visibile: false }; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
+  mostra($("#scheda-casi"), false);
   mostra($("#vista-principale"), true);
   cambiaScheda(conHome ? "home" : "miei");
   // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
@@ -364,6 +366,10 @@ async function instrada() {
     avvisaCoordinatore: (id) => motoreCambiTurno({ demo: false, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.() }).chiama("segnalazione", { id }) }).then((s) => {
     mostra($("#scheda-segnalazioni"), s.visibile);
     segnalazioniHome = !!s.visibile; aggiornaHome();
+  });
+  // Casi clinici: decide il database (all'inizio: coordinatore e referenti)
+  statoCasi({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((c) => {
+    mostra($("#scheda-casi"), c.visibile);
   });
   avviaControlloBiblioteca();
   await caricaMiei();
@@ -411,6 +417,8 @@ function cambiaScheda(nome) {
   if (nome === "quiz") apriQuiz();
   mostra($("#scheda-segnalazioni-contenuto"), nome === "segnalazioni");
   if (nome === "segnalazioni") apriSegnalazioni();
+  mostra($("#scheda-casi-contenuto"), nome === "casi");
+  if (nome === "casi") apriCasi();
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();

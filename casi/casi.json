@@ -1,0 +1,124 @@
+[
+  {
+    "codice": "stemi-fv-notte",
+    "titolo": "Dolore toracico alle tre di notte",
+    "sottotitolo": "Dall'ECG in triage all'arresto in FV monitorizzato, fino al ROSC",
+    "area": "ALS · Sindrome coronarica acuta",
+    "autore": "Coordinamento infermieristico PS (caso di esempio)",
+    "durata": "8 minuti",
+    "avvertenza": "Caso didattico inventato a scopo formativo: nessun riferimento a pazienti reali. Le scelte cliniche seguono le linee guida ERC 2025 (recepite da IRC) e ESC 2023 sulle sindromi coronariche acute; i protocolli aziendali restano il riferimento operativo.",
+    "presentazione": {
+      "testo": "Ore 03:10. Un uomo di 62 anni arriva in Pronto Soccorso a piedi, accompagnato dalla moglie. Da circa 40 minuti ha un dolore oppressivo dietro lo sterno che si irradia al braccio sinistro e alla mandibola. È pallido e sudato. Fuma da 30 anni, è iperteso e prende ramipril. Nessuna allergia nota.",
+      "parametri": { "FC": "62", "PA": "110/70", "SpO2": "96%", "FR": "20", "GCS": "15", "Dolore": "8/10" }
+    },
+    "tappe": [
+      {
+        "titolo": "Triage",
+        "situazione": "Sei l'infermiere di triage. In sala d'attesa ci sono altri sei pazienti. I parametri del signore, per ora, sono nella norma.",
+        "parametri": { "FC": "62", "PA": "110/70", "SpO2": "96%", "FR": "20", "GCS": "15", "Dolore": "8/10" },
+        "domanda": "Qual è la tua priorità?",
+        "opzioni": [
+          { "testo": "ECG a 12 derivazioni entro 10 minuti dal primo contatto, mostrato subito al medico", "corretta": true,
+            "commento": "Giusto. Nel dolore toracico sospetto l'ECG va registrato e letto entro 10 minuti: è l'esame che decide la strada della riperfusione." },
+          { "testo": "Prelievo per la troponina e attesa del risultato prima di fare l'ECG", "corretta": false,
+            "commento": "No. La troponina serve, ma non deve mai ritardare l'ECG né la riperfusione di uno STEMI." },
+          { "testo": "Nitroglicerina sublinguale subito, poi rivalutazione del dolore", "corretta": false,
+            "commento": "No. Prima serve l'ECG: senza sapere che infarto è (e quale ventricolo coinvolge) i nitrati possono essere pericolosi." },
+          { "testo": "Sala d'attesa con rivalutazione tra 30 minuti, visto che i parametri sono stabili", "corretta": false,
+            "commento": "No. Parametri normali non escludono un infarto in corso: il rischio di aritmie maligne è massimo nelle prime ore." }
+        ],
+        "spiegazione": "Le linee guida ESC 2023 chiedono un ECG a 12 derivazioni interpretato entro 10 minuti dal primo contatto sanitario in ogni paziente con sospetta sindrome coronarica acuta. Il dolore toracico tipico ha alta priorità secondo il protocollo di triage in uso, anche con parametri vitali normali."
+      },
+      {
+        "titolo": "L'ECG",
+        "situazione": "L'ECG mostra un sopraslivellamento del tratto ST in II, III e aVF, con sottoslivellamento speculare in I e aVL: STEMI inferiore. Il medico attiva la rete per l'angioplastica primaria. Il paziente è in sala emergenza, monitorizzato, con un accesso venoso. La pressione scende un po'.",
+        "parametri": { "FC": "56", "PA": "98/62", "SpO2": "96%", "FR": "20", "GCS": "15", "Dolore": "8/10" },
+        "domanda": "Mentre si organizza il trasferimento in emodinamica, cosa fai?",
+        "opzioni": [
+          { "testo": "Ossigeno con maschera reservoir a 15 L/min: nell'infarto serve sempre", "corretta": false,
+            "commento": "No. Con SpO2 al 96% l'ossigeno non serve: si dà solo se la saturazione scende sotto il 90%." },
+          { "testo": "Registro le derivazioni destre (V4R), applico le piastre adesive del defibrillatore e non do ossigeno di routine", "corretta": true,
+            "commento": "Giusto. V4R cerca l'infarto del ventricolo destro, le piastre già applicate permettono lo shock immediato in caso di aritmia." },
+          { "testo": "Nitroglicerina sublinguale per il dolore", "corretta": false,
+            "commento": "No. Pressione ai limiti e possibile coinvolgimento del ventricolo destro: i nitrati possono provocare un'ipotensione grave." },
+          { "testo": "Stacco il monitor per guadagnare tempo nel trasferimento", "corretta": false,
+            "commento": "No. Il paziente deve restare monitorizzato, con defibrillatore pronto, per tutto il percorso." }
+        ],
+        "spiegazione": "Secondo ESC 2023 l'ossigeno è indicato solo se la SpO2 è inferiore al 90%. Nello STEMI inferiore va cercato il coinvolgimento del ventricolo destro (derivazioni destre, V4R): in quel caso nitrati e farmaci che riducono il precarico vanno evitati. Un paziente con STEMI in fase acuta è ad alto rischio di fibrillazione ventricolare: monitor continuo e piastre applicate."
+      },
+      {
+        "titolo": "Ore 03:32",
+        "situazione": "Mentre lo spostate sulla barella per il trasferimento, il paziente dice «mi gira la testa» e perde coscienza. Al monitor compare una fibrillazione ventricolare. Le piastre sono già applicate e il defibrillatore è acceso accanto al letto.",
+        "parametri": { "Ritmo": "FV", "FC": "—", "PA": "—", "SpO2": "—", "GCS": "3" },
+        "domanda": "Arresto testimoniato e monitorizzato, defibrillatore pronto. Cosa fai per primo?",
+        "opzioni": [
+          { "testo": "Fino a tre shock in rapida successione, controllando il ritmo dopo ognuno; se la FV persiste, compressioni subito", "corretta": true,
+            "commento": "Giusto. È la situazione in cui le linee guida ammettono gli shock in sequenza: ogni secondo di ritardo riduce la probabilità che lo shock funzioni." },
+          { "testo": "Due minuti di RCP e solo dopo il primo shock", "corretta": false,
+            "commento": "No. Con il defibrillatore già collegato lo shock va erogato subito, senza un ciclo di RCP prima." },
+          { "testo": "Adrenalina 1 mg in vena subito, poi lo shock", "corretta": false,
+            "commento": "No. Nei ritmi defibrillabili l'adrenalina arriva solo dopo il terzo shock." },
+          { "testo": "Cerco il polso carotideo per 30 secondi prima di decidere", "corretta": false,
+            "commento": "No. Il controllo del polso non deve superare i 10 secondi, e qui ritmo e quadro clinico sono già chiari." }
+        ],
+        "spiegazione": "ERC 2025 (capitolo ALS): in un arresto testimoniato e monitorizzato con defibrillatore subito disponibile si possono considerare fino a tre shock in rapida successione. Questi shock iniziali contano come il primo shock dell'algoritmo. Energia del primo shock: 130-150 J per le onde bifasiche pulsate, almeno 150 J per le altre bifasiche (secondo il defibrillatore in uso), con possibile aumento dopo uno shock inefficace."
+      },
+      {
+        "titolo": "FV che non cede",
+        "situazione": "I tre shock iniziali non hanno interrotto la fibrillazione ventricolare. Il team ha iniziato le compressioni toraciche, si ventila con pallone e maschera, l'accesso venoso funziona.",
+        "parametri": { "Ritmo": "FV", "FC": "—", "PA": "—", "SpO2": "—", "GCS": "3" },
+        "domanda": "Quando somministri adrenalina e amiodarone?",
+        "opzioni": [
+          { "testo": "Subito tutti e due, perché sono già stati erogati tre shock", "corretta": false,
+            "commento": "No. È l'errore più frequente: i tre shock in sequenza valgono come il primo shock dell'algoritmo." },
+          { "testo": "Dopo il terzo shock dell'algoritmo: adrenalina 1 mg e amiodarone 300 mg (i tre shock iniziali contano come il primo)", "corretta": true,
+            "commento": "Giusto. Adrenalina poi ogni 3-5 minuti; amiodarone 150 mg dopo il quinto shock." },
+          { "testo": "Adrenalina subito e poi ogni 2 minuti; l'amiodarone non serve", "corretta": false,
+            "commento": "No. Adrenalina dopo il terzo shock e poi ogni 3-5 minuti; l'amiodarone è indicato nella FV refrattaria." },
+          { "testo": "Amiodarone 150 mg dopo ogni shock", "corretta": false,
+            "commento": "No. Amiodarone 300 mg dopo il terzo shock e 150 mg dopo il quinto, non a ogni shock." }
+        ],
+        "spiegazione": "ERC 2025: nei ritmi defibrillabili adrenalina 1 mg dopo il terzo shock, ripetuta ogni 3-5 minuti; amiodarone 300 mg dopo il terzo shock e 150 mg dopo il quinto. Se l'amiodarone non è disponibile si può usare lidocaina 100 mg (ulteriori 50 mg dopo il quinto shock). Se la FV persiste dopo tre shock falliti si può considerare di spostare le piastre in posizione antero-posteriore (cambio di vettore). Intanto si cercano le cause reversibili (4 I e 4 T): qui la causa è la trombosi coronarica."
+      },
+      {
+        "titolo": "Il ROSC",
+        "situazione": "Dopo il secondo shock dell'algoritmo compare un ritmo organizzato e c'è polso: ritorno della circolazione spontanea (ROSC). Il paziente resta incosciente e l'anestesista lo intuba. È ventilato con ossigeno al 100%.",
+        "parametri": { "Ritmo": "Sinusale", "FC": "98", "PA": "85/50", "PAM": "62", "SpO2": "100%", "EtCO2": "38", "GCS": "3 (sedato)", "T": "36,4 °C" },
+        "domanda": "Quali obiettivi imposti nelle prime ore dopo il ROSC?",
+        "opzioni": [
+          { "testo": "SpO2 al 100% con ossigeno al massimo: più ossigeno protegge il cervello", "corretta": false,
+            "commento": "No. Dopo il ROSC si evitano sia l'ipossia sia l'iperossia: l'ossigeno va ridotto appena la SpO2 è affidabile." },
+          { "testo": "SpO2 94-98%, pressione arteriosa media sopra 60-65 mmHg, ECG a 12 derivazioni e coronarografia immediata, prevenzione della febbre", "corretta": true,
+            "commento": "Giusto. Sono gli obiettivi ERC-ESICM 2025; con un sopraslivellamento ST chiaro la coronarografia ha la precedenza." },
+          { "testo": "Coronarografia rimandata di 24 ore: prima si stabilizza in terapia intensiva", "corretta": false,
+            "commento": "No. Con ST sopraslivellato all'ECG la coronarografia è immediata: l'arresto è stato causato proprio dall'occlusione coronarica." },
+          { "testo": "Raffreddamento rapido fino a 30 °C", "corretta": false,
+            "commento": "No. Le linee guida chiedono di prevenire la febbre (temperatura fino a 37,5 °C), non di raggiungere un'ipotermia profonda." }
+        ],
+        "spiegazione": "ERC-ESICM 2025 (cure post-rianimazione): titolare l'ossigeno per una SpO2 del 94-98%, evitare l'ipotensione con una pressione arteriosa media sopra 60-65 mmHg, dare priorità alla coronarografia immediata quando l'ECG mostra un chiaro sopraslivellamento ST, e nei pazienti che restano in coma prevenire la febbre (temperatura fino a 37,5 °C) per 36-72 ore."
+      }
+    ],
+    "debriefing": {
+      "testo": "Il paziente è stato portato in emodinamica alle 04:05: occlusione della coronaria destra, trattata con angioplastica e stent. Estubato in terza giornata, senza deficit neurologici. Il fattore che ha fatto la differenza: l'arresto è avvenuto con il paziente monitorizzato e le piastre già applicate, e il primo shock è partito in pochi secondi.",
+      "punti": [
+        "Dolore toracico sospetto: ECG a 12 derivazioni entro 10 minuti, anche con parametri vitali normali.",
+        "Ossigeno solo se la SpO2 è sotto il 90%. Nello STEMI inferiore si registra V4R prima di pensare ai nitrati.",
+        "STEMI in fase acuta = paziente ad alto rischio di FV: monitor continuo e piastre applicate, anche durante i trasferimenti.",
+        "FV testimoniata e monitorizzata con defibrillatore pronto: fino a tre shock in rapida successione, che contano come il primo shock dell'algoritmo.",
+        "Adrenalina 1 mg e amiodarone 300 mg dopo il terzo shock; adrenalina ogni 3-5 minuti; amiodarone 150 mg dopo il quinto.",
+        "Dopo il ROSC: SpO2 94-98%, pressione arteriosa media sopra 60-65 mmHg, coronarografia immediata se c'è ST sopraslivellato, prevenzione della febbre."
+      ],
+      "domande_briefing": [
+        "Nel nostro PS quanto tempo passa davvero tra l'arrivo e l'ECG di un dolore toracico?",
+        "Chi decide di applicare le piastre a un paziente con STEMI, e quando?",
+        "Il nostro defibrillatore usa un'onda bifasica pulsata o un'altra bifasica? Con quale energia parte?"
+      ],
+      "fonti": [
+        { "titolo": "ERC Guidelines 2025 - Adult advanced life support (Resuscitation)", "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00281-3/fulltext" },
+        { "titolo": "IRC - Cap. 5 Advanced Life Support per adulti (traduzione italiana)", "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf" },
+        { "titolo": "ERC-ESICM Guidelines 2025 - Adult post-resuscitation care (Resuscitation)", "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext" },
+        { "titolo": "ESC Guidelines 2023 for the management of acute coronary syndromes (European Heart Journal)", "link": "https://doi.org/10.1093/eurheartj/ehad191" }
+      ]
+    }
+  }
+]
