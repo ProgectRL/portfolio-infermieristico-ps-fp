@@ -2,6 +2,7 @@
 // L'interfaccia e' qui; il "motore" resta l'Apps Script del cambiturno (foglio Google,
 // email con i link Accorda/Rifiuta, promemoria e scadenze automatiche).
 // Ogni chiamata porta il lasciapassare del login del portfolio, che l'Apps Script verifica.
+import { icona } from "./pro.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -227,12 +228,12 @@ async function caricaColleghi() {
 function schedaRichiesta(r, { vista }) {
   const altro = vista === "ricevuta" ? `da <b>${esc(r.richiedente)}</b>` : vista === "inviata" ? `a <b>${esc(r.collega)}</b>` : `<b>${esc(r.richiedente)}</b> → <b>${esc(r.collega)}</b>`;
   return `<div class="ct-richiesta">
-    <div class="ct-riga1"><span class="ct-data">📅 ${esc(fmt(r.dataCambio))}</span>${badgeStato(r.stato)}</div>
+    <div class="ct-riga1"><span class="ct-data">${icona("calendario", "📅", 16)} ${esc(fmt(r.dataCambio))}</span>${badgeStato(r.stato)}</div>
     <div>${altro}</div>
     <div class="ct-turni"><span class="ct-cede">${esc(r.turnoCeduto)}</span> → <span class="ct-acquisisce">${esc(r.turnoAcquisito)}</span>
       <small class="nota">(${vista === "ricevuta" ? "il collega cede / acquisisce" : "ceduto / acquisito"})</small></div>
-    ${r.note ? `<div class="nota">📝 ${esc(r.note)}</div>` : ""}
-    ${r.noteCoordinatore ? `<div class="nota">⚖️ Nota del coordinatore: ${esc(r.noteCoordinatore)}</div>` : ""}
+    ${r.note ? `<div class="nota">${icona("nota", "📝", 15)} ${esc(r.note)}</div>` : ""}
+    ${r.noteCoordinatore ? `<div class="nota">${icona("bilancia", "⚖️", 15)} Nota del coordinatore: ${esc(r.noteCoordinatore)}</div>` : ""}
     <div class="nota ct-cronologia">Inviata ${esc(fmt(r.timestamp))}${r.dataRisposta ? ` · ultimo aggiornamento ${esc(fmt(r.dataRisposta))}` : ""}${r.emailInviata === "NO" ? " · <b>email al collega non partita</b>" : ""}</div>
     ${vista === "gestione" && r.stato === "Accordato con collega" ? `<div class="ct-decisione">
         <input class="ct-motivazione" maxlength="300" placeholder="Nota per i due colleghi (facoltativa)">

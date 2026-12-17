@@ -1,6 +1,7 @@
 // Quiz del giorno (linee guida ERC 2025 / IRC): una domanda al giorno per tutti.
 // Le soluzioni stanno nel database e arrivano solo dopo aver risposto (funzioni quiz_*).
 // In modalita' demo le domande si leggono da quiz/domande.json e le risposte restano nel browser.
+import { icona } from "./pro.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -119,7 +120,7 @@ function bloccoSoluzione(r, opzioni) {
   const perc = r.colleghi?.risposte ? Math.round((100 * r.colleghi.esatte) / r.colleghi.risposte) : null;
   const fonteLink = linkSicuro(r.link);
   return `<div class="qz-esito ${r.esatta ? "giusta" : "sbagliata"}">
-      ${r.esatta ? "✅ Risposta esatta!" : `❌ Risposta non corretta. Quella giusta è la <b>${LETTERE[r.corretta]}</b>: ${esc(opzioni[r.corretta])}`}
+      ${r.esatta ? `${icona("esatta", "✅")} Risposta esatta!` : `${icona("errata", "❌")} Risposta non corretta. Quella giusta è la <b>${LETTERE[r.corretta]}</b>: ${esc(opzioni[r.corretta])}`}
     </div>
     <div class="qz-spiegazione"><h3>Spiegazione</h3><p>${esc(r.spiegazione)}</p>
       <p class="qz-fonte"><b>Fonte:</b> ${esc(r.fonte)}${fonteLink ? ` <a href="${esc(fonteLink)}" target="_blank" rel="noopener">Apri la fonte</a>` : ""}</p>
@@ -146,7 +147,7 @@ async function caricaOggi() {
   box.innerHTML = `<div class="card">
     <div class="intestazione"><h2>Domanda del ${fmtData(o.giorno)}</h2>
       <span class="badge stato-nessuna">${esc(d.area)}</span></div>
-    ${d.approvata === false ? `<p class="nota">⚠️ Domanda non ancora approvata: la vedi solo tu (revisione).</p>` : ""}
+    ${d.approvata === false ? `<p class="nota">${icona("attenzione", "⚠️", 15)} Domanda non ancora approvata: la vedi solo tu (revisione).</p>` : ""}
     <p class="qz-testo">${esc(d.testo)}</p>
     ${opzioniHtml(d.opzioni, r, !r)}
     ${r ? bloccoSoluzione(r, d.opzioni) : `<p class="nota">Una sola risposta al giorno: scegli con calma. Dopo la risposta vedrai spiegazione e fonte.</p>`}
@@ -170,7 +171,7 @@ async function caricaStorico() {
   const esatte = v.filter((x) => x.esatta).length;
   box.innerHTML = `<div class="card"><h2>Le mie risposte</h2>
     <p class="nota">${esatte} esatte su ${v.length}. Tocca una domanda per rivedere spiegazione e fonte.</p>
-    ${v.map((x) => `<details class="qz-voce"><summary>${x.esatta ? "✅" : "❌"} <b>${fmtData(x.giorno)}</b> · ${esc(x.testo)}</summary>
+    ${v.map((x) => `<details class="qz-voce"><summary>${x.esatta ? icona("esatta", "✅", 16) : icona("errata", "❌", 16)} <b>${fmtData(x.giorno)}</b> · ${esc(x.testo)}</summary>
       ${opzioniHtml(x.opzioni, { corretta: x.corretta, scelta: x.scelta }, false)}
       ${bloccoSoluzione({ ...x, colleghi: null }, x.opzioni)}</details>`).join("")}
   </div>`;
