@@ -21,7 +21,7 @@ window.APP_CONFIG = {
   // Chi vede la Home a tema stagionale (aperta a tutti dal 16/12/2026).
   // Per aprirla a tutti: ["infermiere", "referente", "coordinatore"]
   HOME_VISIBILE_A: ["infermiere", "referente", "coordinatore"],
-  // Nuovo stile professionale (icone a linea, barra in basso, tema scuro). In prova: solo il coordinatore.
-  // Per aprirlo a tutti: ["infermiere", "referente", "coordinatore"]
-  STILE_PRO_VISIBILE_A: ["coordinatore"],
+  // Nuovo stile professionale (icone a linea, barra in basso, tema scuro). Aperto a tutti dal 17/12/2026.
+  // Per tornare alla prova solo per il coordinatore: ["coordinatore"]
+  STILE_PRO_VISIBILE_A: ["infermiere", "referente", "coordinatore"],
 };
