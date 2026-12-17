@@ -142,7 +142,7 @@ function bannerAuguri(ctx, id, oggi) {
 let anteprima = ""; // solo per il coordinatore: prova un tema diverso da quello di oggi
 let ultimoContesto = null;
 
-// ctx: { io, svgAvatar, miei, stati: {scaduti, inScadenza, lista}, quiz: {visibile, daFare}, cambi: bool, coordinatore: bool }
+// ctx: { io, svgAvatar, miei, stati: {scaduti, inScadenza, lista}, quiz: {visibile, daFare}, cambi: bool, biblioteca: n. documenti nuovi, coordinatore: bool }
 export function disegnaHome(ctx) {
   ultimoContesto = ctx;
   if (stileProAttivo()) return disegnaHomePro(ctx);
@@ -164,7 +164,8 @@ export function disegnaHome(ctx) {
     cambi && { scheda: "cambi", icona: "🔁", nome: "Cambi turno", testo: "Chiedi o controlla un cambio turno" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
     { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
-    { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", testo: "Linee guida e documenti utili" },
+    { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", allerta: !!ctx.biblioteca,
+      testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti utili" },
   ].filter(Boolean);
 
   const scadenze = (stati.lista || []).slice(0, 4).map((s) =>
@@ -221,7 +222,8 @@ function disegnaHomePro(ctx) {
       testo: quiz.daFare ? "Domanda di oggi da fare" : "Fatto per oggi", allerta: quiz.daFare },
     cambi && { scheda: "cambi", icona: "cambi", nome: "Cambi turno", testo: "Richieste e approvazioni" },
     { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
-    { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", testo: "Linee guida e documenti" },
+    { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", allerta: !!ctx.biblioteca,
+      testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "segnalazioni", nome: "Segnalazioni", testo: "Proposte al coordinatore" },
   ].filter(Boolean);
 

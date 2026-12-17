@@ -332,3 +332,4 @@ button.sg-voce.nuova { border-left: 4px solid var(--rosso); }
 .sg-autore { font-size: .75rem; color: var(--grigio); margin-bottom: 2px; }
 .sg-testo { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; }
 .sg-letto { font-size: .72rem; color: var(--verde); text-align: right; margin-top: 2px; }
+.badge.doc-nuovo { background: var(--rosso); color: #fff; font-size: .7rem; vertical-align: middle; }

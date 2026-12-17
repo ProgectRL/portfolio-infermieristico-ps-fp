@@ -227,7 +227,7 @@ function creaApiDemo() {
     async biblioteca() { return copia(db.biblioteca || []); },
     async aggiungiDocumento(v, file) {
       if (!responsabile()) throw new Error("Solo coordinatore e referenti possono aggiungere documenti.");
-      const voce = { ...v, id: db.prossimoId++, creato_il: new Date().toISOString() };
+      const voce = { ...v, id: db.prossimoId++, creato_da: io().id, creato_il: new Date().toISOString() };
       if (v.tipo === "file") {
         if (file.size > 1.5e6) throw new Error("In modalità prova i file devono essere sotto 1,5 MB.");
         voce.dati = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
@@ -365,6 +365,7 @@ async function instrada() {
     mostra($("#scheda-segnalazioni"), s.visibile);
     segnalazioniHome = !!s.visibile; aggiornaHome();
   });
+  avviaControlloBiblioteca();
   await caricaMiei();
   aggiornaHome();
 }
@@ -390,6 +391,7 @@ function aggiornaHome() {
     quiz: statoQuizHome,
     cambi: visibileA(io.ruolo, CFG),
     segnalazioni: segnalazioniHome,
+    biblioteca: nuoviBiblioteca,
     coordinatore: io.ruolo === "coordinatore",
   });
 }
@@ -400,6 +402,7 @@ function cambiaScheda(nome) {
   if (nome === "home") aggiornaHome();
   mostra($("#scheda-miei"), nome === "miei");
   mostra($("#scheda-panoramica-contenuto"), nome === "panoramica");
+  if (nome !== "biblioteca") segnatiNuovi.clear();
   mostra($("#scheda-biblioteca"), nome === "biblioteca");
   mostra($("#scheda-cambi-contenuto"), nome === "cambi");
   mostra($("#scheda-personale-contenuto"), nome === "personale");
@@ -799,7 +802,7 @@ $("#btn-password").addEventListener("click", () => {
 $("#btn-annulla-password").addEventListener("click", () => {
   $("#form-password").reset(); mostra($("#vista-password"), false); mostra($("#vista-principale"), true);
 });
-$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; chiudiCambiTurno(); fermaSegnalazioni(); resetForm(); instrada(); });
+$("#btn-esci").addEventListener("click", async () => { await api.esci(); io = null; clearInterval(timerBiblioteca); timerBiblioteca = null; chiudiCambiTurno(); fermaSegnalazioni(); resetForm(); instrada(); });
 $("#btn-reset-demo").addEventListener("click", async () => { api.reset?.(); localStorage.removeItem("portfolio-demo-cambiturno-v1"); chiudiCambiTurno(); io = null; instrada(); });
 document.querySelectorAll(".schede button").forEach((b) => b.addEventListener("click", () => cambiaScheda(b.dataset.scheda)));
 $("#home-contenuto").addEventListener("click", (e) => {
@@ -900,6 +903,40 @@ const bottoneConsiglio = (v) => {
 const ICONA_FILE = (n = "") => /\.pdf$/i.test(n) ? icona("pdf", "📕", 22) : /\.(png|jpe?g|webp)$/i.test(n) ? icona("immagine", "🖼️", 22)
   : /\.(pptx?)$/i.test(n) ? icona("presentazione", "📊", 22) : /\.(xlsx?)$/i.test(n) ? icona("foglio", "📗", 22) : icona("file", "📄", 22);
 
+// Novità: un numerino sulla voce Biblioteca conta i documenti aggiunti da altri dopo l'ultima visita.
+// L'ultima visita e' salvata su questo telefono (localStorage) come data del documento piu' recente visto,
+// cosi' non conta l'orologio del telefono. Al primo controllo si parte da zero (niente numerino per i 26 iniziali).
+let nuoviBiblioteca = 0, segnatiNuovi = new Set(), timerBiblioteca = null;
+const chiaveVisto = () => `biblioteca-visto-${io.id}`;
+const ultimoDocumento = (voci) => voci.reduce((m, v) => (v.creato_il && v.creato_il > m ? v.creato_il : m), "");
+const docNuovi = (voci, visto) => voci.filter((v) => v.creato_il && v.creato_il > visto && v.creato_da !== io.id);
+
+function mostraNuoviBiblioteca(n) {
+  const cambiato = n !== nuoviBiblioteca;
+  nuoviBiblioteca = n;
+  $("#bib-bollino").textContent = n > 9 ? "9+" : String(n || "");
+  mostra($("#bib-bollino"), n > 0);
+  if (cambiato) aggiornaHome();
+}
+
+async function controllaBiblioteca() {
+  if (!io || document.hidden || !$("#scheda-biblioteca").hidden) return;
+  try {
+    const voci = await api.biblioteca();
+    const visto = localStorage.getItem(chiaveVisto());
+    if (visto === null) { localStorage.setItem(chiaveVisto(), ultimoDocumento(voci)); return mostraNuoviBiblioteca(0); }
+    mostraNuoviBiblioteca(docNuovi(voci, visto).length);
+  } catch { /* rete assente: si riprova al giro dopo */ }
+}
+
+function avviaControlloBiblioteca() {
+  clearInterval(timerBiblioteca);
+  nuoviBiblioteca = 0; mostra($("#bib-bollino"), false);
+  controllaBiblioteca();
+  timerBiblioteca = setInterval(controllaBiblioteca, 5 * 60000); // ogni 5 minuti con l'app aperta
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && timerBiblioteca) controllaBiblioteca(); });
+
 async function caricaBiblioteca() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   mostra($("#card-aggiungi-doc"), resp);
@@ -908,6 +945,12 @@ async function caricaBiblioteca() {
     biblioteca = voci; consigli = { conteggi: c.conteggi || {}, miei: new Set(c.miei || []) };
   }
   catch (x) { $("#lista-biblioteca").innerHTML = `<p class="errore">${esc(x.message)}</p>`; return; }
+  // I documenti nuovi restano segnati "Nuovo" finche' si resta nella scheda; il numerino si azzera
+  const visto = localStorage.getItem(chiaveVisto());
+  if (visto !== null) docNuovi(biblioteca, visto).forEach((v) => segnatiNuovi.add(v.id));
+  const recente = ultimoDocumento(biblioteca);
+  if (visto === null || recente > visto) localStorage.setItem(chiaveVisto(), recente);
+  mostraNuoviBiblioteca(0);
   const categorie = [...new Set(biblioteca.map((v) => v.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   $("#elenco-categorie").innerHTML = categorie.map((c) => `<option value="${esc(c)}">`).join("");
   disegnaBiblioteca();
@@ -932,7 +975,7 @@ function disegnaBiblioteca() {
     <ul class="voci-biblioteca">${gruppi[g].sort(ordina).map((v) => `
       <li>
         <span class="icona-doc">${v.tipo === "link" ? icona("link", "🔗", 22) : ICONA_FILE(v.nome_file)}</span>
-        <div class="testo-doc"><strong>${esc(v.titolo)}</strong>
+        <div class="testo-doc"><strong>${esc(v.titolo)}</strong>${segnatiNuovi.has(v.id) ? ' <span class="badge doc-nuovo">Nuovo</span>' : ""}
           ${v.descrizione ? `<div class="nota">${esc(v.descrizione)}</div>` : ""}
           <div class="nota">${perConsigli ? esc(v.categoria) + " · " : ""}${v.tipo === "link" ? esc(new URL(v.url).hostname) : esc(v.nome_file || "")}</div></div>
         <div class="azioni-doc">
