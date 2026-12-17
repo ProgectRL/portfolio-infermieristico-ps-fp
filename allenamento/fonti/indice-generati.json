@@ -1,0 +1,2059 @@
+[
+ {
+  "id": "G-SR-01",
+  "origine": "generato",
+  "scheda": "SR",
+  "ritmo": "Ritmo sinusale",
+  "seme": 20261218,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 86,
+   "rr_min_s": 0.68,
+   "rr_max_s": 0.7,
+   "regolarita": "regolare",
+   "complessi_qrs": 15,
+   "fc_atriale": 86,
+   "onde_p": 15,
+   "pr_s": [
+    0.12,
+    0.15
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-SR-01.png",
+  "monitor": "monitor/G-SR-01.png",
+  "dati": "dati/G-SR-01.json"
+ },
+ {
+  "id": "G-SR-02",
+  "origine": "generato",
+  "scheda": "SR",
+  "ritmo": "Ritmo sinusale",
+  "seme": 20261219,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 69,
+   "rr_min_s": 0.85,
+   "rr_max_s": 0.87,
+   "regolarita": "regolare",
+   "complessi_qrs": 11,
+   "fc_atriale": 69,
+   "onde_p": 12,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-SR-02.png",
+  "monitor": "monitor/G-SR-02.png",
+  "dati": "dati/G-SR-02.json"
+ },
+ {
+  "id": "G-SR-03",
+  "origine": "generato",
+  "scheda": "SR",
+  "ritmo": "Ritmo sinusale",
+  "seme": 20261220,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 64,
+   "rr_min_s": 0.93,
+   "rr_max_s": 0.95,
+   "regolarita": "regolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 64,
+   "onde_p": 11,
+   "pr_s": [
+    0.13,
+    0.15
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-SR-03.png",
+  "monitor": "monitor/G-SR-03.png",
+  "dati": "dati/G-SR-03.json"
+ },
+ {
+  "id": "G-BS-01",
+  "origine": "generato",
+  "scheda": "BS",
+  "ritmo": "Bradicardia sinusale",
+  "seme": 20261221,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 51,
+   "rr_min_s": 1.15,
+   "rr_max_s": 1.23,
+   "regolarita": "regolare",
+   "complessi_qrs": 9,
+   "fc_atriale": 51,
+   "onde_p": 9,
+   "pr_s": [
+    0.12,
+    0.15
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BS-01.png",
+  "monitor": "monitor/G-BS-01.png",
+  "dati": "dati/G-BS-01.json"
+ },
+ {
+  "id": "G-BS-02",
+  "origine": "generato",
+  "scheda": "BS",
+  "ritmo": "Bradicardia sinusale",
+  "seme": 20261222,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 46,
+   "rr_min_s": 1.22,
+   "rr_max_s": 1.35,
+   "regolarita": "regolare",
+   "complessi_qrs": 8,
+   "fc_atriale": 46,
+   "onde_p": 7,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BS-02.png",
+  "monitor": "monitor/G-BS-02.png",
+  "dati": "dati/G-BS-02.json"
+ },
+ {
+  "id": "G-BS-03",
+  "origine": "generato",
+  "scheda": "BS",
+  "ritmo": "Bradicardia sinusale",
+  "seme": 20261223,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 47,
+   "rr_min_s": 1.25,
+   "rr_max_s": 1.32,
+   "regolarita": "regolare",
+   "complessi_qrs": 8,
+   "fc_atriale": 47,
+   "onde_p": 8,
+   "pr_s": [
+    0.14,
+    0.17
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BS-03.png",
+  "monitor": "monitor/G-BS-03.png",
+  "dati": "dati/G-BS-03.json"
+ },
+ {
+  "id": "G-TS-01",
+  "origine": "generato",
+  "scheda": "TS",
+  "ritmo": "Tachicardia sinusale",
+  "seme": 20261224,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 136,
+   "rr_min_s": 0.44,
+   "rr_max_s": 0.45,
+   "regolarita": "regolare",
+   "complessi_qrs": 23,
+   "fc_atriale": 136,
+   "onde_p": 22,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-TS-01.png",
+  "monitor": "monitor/G-TS-01.png",
+  "dati": "dati/G-TS-01.json"
+ },
+ {
+  "id": "G-TS-02",
+  "origine": "generato",
+  "scheda": "TS",
+  "ritmo": "Tachicardia sinusale",
+  "seme": 20261225,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 138,
+   "rr_min_s": 0.43,
+   "rr_max_s": 0.44,
+   "regolarita": "regolare",
+   "complessi_qrs": 23,
+   "fc_atriale": 138,
+   "onde_p": 23,
+   "pr_s": [
+    0.15,
+    0.2
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-TS-02.png",
+  "monitor": "monitor/G-TS-02.png",
+  "dati": "dati/G-TS-02.json"
+ },
+ {
+  "id": "G-TS-03",
+  "origine": "generato",
+  "scheda": "TS",
+  "ritmo": "Tachicardia sinusale",
+  "seme": 20261226,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 123,
+   "rr_min_s": 0.48,
+   "rr_max_s": 0.5,
+   "regolarita": "regolare",
+   "complessi_qrs": 21,
+   "fc_atriale": 123,
+   "onde_p": 21,
+   "pr_s": [
+    0.15,
+    0.17
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-TS-03.png",
+  "monitor": "monitor/G-TS-03.png",
+  "dati": "dati/G-TS-03.json"
+ },
+ {
+  "id": "G-FA-R-01",
+  "origine": "generato",
+  "scheda": "FA",
+  "ritmo": "Fibrillazione atriale ad alta risposta",
+  "seme": 20261227,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 149,
+   "rr_min_s": 0.33,
+   "rr_max_s": 0.74,
+   "regolarita": "irregolare",
+   "complessi_qrs": 25,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FA-R-01.png",
+  "monitor": "monitor/G-FA-R-01.png",
+  "dati": "dati/G-FA-R-01.json"
+ },
+ {
+  "id": "G-FA-R-02",
+  "origine": "generato",
+  "scheda": "FA",
+  "ritmo": "Fibrillazione atriale ad alta risposta",
+  "seme": 20261228,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 150,
+   "rr_min_s": 0.33,
+   "rr_max_s": 0.58,
+   "regolarita": "irregolare",
+   "complessi_qrs": 25,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FA-R-02.png",
+  "monitor": "monitor/G-FA-R-02.png",
+  "dati": "dati/G-FA-R-02.json"
+ },
+ {
+  "id": "G-FA-R-03",
+  "origine": "generato",
+  "scheda": "FA",
+  "ritmo": "Fibrillazione atriale ad alta risposta",
+  "seme": 20261229,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 135,
+   "rr_min_s": 0.33,
+   "rr_max_s": 0.92,
+   "regolarita": "irregolare",
+   "complessi_qrs": 22,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FA-R-03.png",
+  "monitor": "monitor/G-FA-R-03.png",
+  "dati": "dati/G-FA-R-03.json"
+ },
+ {
+  "id": "G-FA-C-01",
+  "origine": "generato",
+  "scheda": "FA",
+  "ritmo": "Fibrillazione atriale a frequenza controllata",
+  "seme": 20261230,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 99,
+   "rr_min_s": 0.33,
+   "rr_max_s": 1.06,
+   "regolarita": "irregolare",
+   "complessi_qrs": 17,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FA-C-01.png",
+  "monitor": "monitor/G-FA-C-01.png",
+  "dati": "dati/G-FA-C-01.json"
+ },
+ {
+  "id": "G-FA-C-02",
+  "origine": "generato",
+  "scheda": "FA",
+  "ritmo": "Fibrillazione atriale a frequenza controllata",
+  "seme": 20261231,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 83,
+   "rr_min_s": 0.34,
+   "rr_max_s": 0.98,
+   "regolarita": "irregolare",
+   "complessi_qrs": 14,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FA-C-02.png",
+  "monitor": "monitor/G-FA-C-02.png",
+  "dati": "dati/G-FA-C-02.json"
+ },
+ {
+  "id": "G-FLA-21-01",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale 2:1",
+  "seme": 20261232,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 151,
+   "rr_min_s": 0.4,
+   "rr_max_s": 0.4,
+   "regolarita": "regolare",
+   "complessi_qrs": 26,
+   "fc_atriale": 303,
+   "onde_p": 50,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-21-01.png",
+  "monitor": "monitor/G-FLA-21-01.png",
+  "dati": "dati/G-FLA-21-01.json"
+ },
+ {
+  "id": "G-FLA-21-02",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale 2:1",
+  "seme": 20261233,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 148,
+   "rr_min_s": 0.41,
+   "rr_max_s": 0.41,
+   "regolarita": "regolare",
+   "complessi_qrs": 25,
+   "fc_atriale": 296,
+   "onde_p": 49,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-21-02.png",
+  "monitor": "monitor/G-FLA-21-02.png",
+  "dati": "dati/G-FLA-21-02.json"
+ },
+ {
+  "id": "G-FLA-41-01",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale 4:1",
+  "seme": 20261234,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 71,
+   "rr_min_s": 0.84,
+   "rr_max_s": 0.84,
+   "regolarita": "regolare",
+   "complessi_qrs": 12,
+   "fc_atriale": 285,
+   "onde_p": 48,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-41-01.png",
+  "monitor": "monitor/G-FLA-41-01.png",
+  "dati": "dati/G-FLA-41-01.json"
+ },
+ {
+  "id": "G-FLA-41-02",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale 4:1",
+  "seme": 20261235,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 80,
+   "rr_min_s": 0.75,
+   "rr_max_s": 0.75,
+   "regolarita": "regolare",
+   "complessi_qrs": 13,
+   "fc_atriale": 319,
+   "onde_p": 53,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-41-02.png",
+  "monitor": "monitor/G-FLA-41-02.png",
+  "dati": "dati/G-FLA-41-02.json"
+ },
+ {
+  "id": "G-FLA-VAR-01",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale a conduzione variabile",
+  "seme": 20261236,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 94,
+   "rr_min_s": 0.39,
+   "rr_max_s": 0.78,
+   "regolarita": "irregolare",
+   "complessi_qrs": 15,
+   "fc_atriale": 309,
+   "onde_p": 51,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-VAR-01.png",
+  "monitor": "monitor/G-FLA-VAR-01.png",
+  "dati": "dati/G-FLA-VAR-01.json"
+ },
+ {
+  "id": "G-FLA-VAR-02",
+  "origine": "generato",
+  "scheda": "FLA",
+  "ritmo": "Flutter atriale a conduzione variabile",
+  "seme": 20261237,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 96,
+   "rr_min_s": 0.43,
+   "rr_max_s": 0.85,
+   "regolarita": "irregolare",
+   "complessi_qrs": 16,
+   "fc_atriale": 281,
+   "onde_p": 47,
+   "qrs": "stretto"
+  },
+  "png": "png/G-FLA-VAR-02.png",
+  "monitor": "monitor/G-FLA-VAR-02.png",
+  "dati": "dati/G-FLA-VAR-02.json"
+ },
+ {
+  "id": "G-TPSV-01",
+  "origine": "generato",
+  "scheda": "TPSV",
+  "ritmo": "Tachicardia parossistica sopraventricolare",
+  "seme": 20261238,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 209,
+   "rr_min_s": 0.28,
+   "rr_max_s": 0.29,
+   "regolarita": "regolare",
+   "complessi_qrs": 35,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-TPSV-01.png",
+  "monitor": "monitor/G-TPSV-01.png",
+  "dati": "dati/G-TPSV-01.json"
+ },
+ {
+  "id": "G-TPSV-02",
+  "origine": "generato",
+  "scheda": "TPSV",
+  "ritmo": "Tachicardia parossistica sopraventricolare",
+  "seme": 20261239,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 201,
+   "rr_min_s": 0.3,
+   "rr_max_s": 0.3,
+   "regolarita": "regolare",
+   "complessi_qrs": 34,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-TPSV-02.png",
+  "monitor": "monitor/G-TPSV-02.png",
+  "dati": "dati/G-TPSV-02.json"
+ },
+ {
+  "id": "G-TPSV-P-01",
+  "origine": "generato",
+  "scheda": "TPSV",
+  "ritmo": "TPSV con P retrograda",
+  "seme": 20261240,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 200,
+   "rr_min_s": 0.3,
+   "rr_max_s": 0.3,
+   "regolarita": "regolare",
+   "complessi_qrs": 34,
+   "onde_p": 0,
+   "qrs": "stretto"
+  },
+  "png": "png/G-TPSV-P-01.png",
+  "monitor": "monitor/G-TPSV-P-01.png",
+  "dati": "dati/G-TPSV-P-01.json"
+ },
+ {
+  "id": "G-BAV1-01",
+  "origine": "generato",
+  "scheda": "BAV1",
+  "ritmo": "BAV di I grado",
+  "seme": 20261241,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 56,
+   "rr_min_s": 1.04,
+   "rr_max_s": 1.07,
+   "regolarita": "regolare",
+   "complessi_qrs": 9,
+   "fc_atriale": 57,
+   "onde_p": 10,
+   "pr_s": [
+    0.35,
+    0.38
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV1-01.png",
+  "monitor": "monitor/G-BAV1-01.png",
+  "dati": "dati/G-BAV1-01.json"
+ },
+ {
+  "id": "G-BAV1-02",
+  "origine": "generato",
+  "scheda": "BAV1",
+  "ritmo": "BAV di I grado",
+  "seme": 20261242,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 78,
+   "rr_min_s": 0.76,
+   "rr_max_s": 0.78,
+   "regolarita": "regolare",
+   "complessi_qrs": 13,
+   "fc_atriale": 78,
+   "onde_p": 13,
+   "pr_s": [
+    0.37,
+    0.4
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV1-02.png",
+  "monitor": "monitor/G-BAV1-02.png",
+  "dati": "dati/G-BAV1-02.json"
+ },
+ {
+  "id": "G-BAV1-03",
+  "origine": "generato",
+  "scheda": "BAV1",
+  "ritmo": "BAV di I grado",
+  "seme": 20261243,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 56,
+   "rr_min_s": 1.04,
+   "rr_max_s": 1.09,
+   "regolarita": "regolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 56,
+   "onde_p": 10,
+   "pr_s": [
+    0.28,
+    0.3
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV1-03.png",
+  "monitor": "monitor/G-BAV1-03.png",
+  "dati": "dati/G-BAV1-03.json"
+ },
+ {
+  "id": "G-BAV2-M1-01",
+  "origine": "generato",
+  "scheda": "BAV2M1",
+  "ritmo": "BAV II grado Mobitz 1 (Luciani-Wenckebach)",
+  "seme": 20261244,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 47,
+   "rr_min_s": 0.92,
+   "rr_max_s": 1.54,
+   "regolarita": "irregolare",
+   "complessi_qrs": 8,
+   "fc_atriale": 73,
+   "onde_p": 13,
+   "pr_s": [
+    0.18,
+    0.28
+   ],
+   "qrs": "stretto",
+   "conduzione": "3:2"
+  },
+  "png": "png/G-BAV2-M1-01.png",
+  "monitor": "monitor/G-BAV2-M1-01.png",
+  "dati": "dati/G-BAV2-M1-01.json"
+ },
+ {
+  "id": "G-BAV2-M1-02",
+  "origine": "generato",
+  "scheda": "BAV2M1",
+  "ritmo": "BAV II grado Mobitz 1 (Luciani-Wenckebach)",
+  "seme": 20261245,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 63,
+   "rr_min_s": 0.77,
+   "rr_max_s": 1.28,
+   "regolarita": "irregolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 84,
+   "onde_p": 14,
+   "pr_s": [
+    0.22,
+    0.36
+   ],
+   "qrs": "stretto",
+   "conduzione": "4:3"
+  },
+  "png": "png/G-BAV2-M1-02.png",
+  "monitor": "monitor/G-BAV2-M1-02.png",
+  "dati": "dati/G-BAV2-M1-02.json"
+ },
+ {
+  "id": "G-BAV2-M1-03",
+  "origine": "generato",
+  "scheda": "BAV2M1",
+  "ritmo": "BAV II grado Mobitz 1 (Luciani-Wenckebach)",
+  "seme": 20261246,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 58,
+   "rr_min_s": 0.82,
+   "rr_max_s": 1.41,
+   "regolarita": "irregolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 76,
+   "onde_p": 12,
+   "pr_s": [
+    0.28,
+    0.36
+   ],
+   "qrs": "stretto",
+   "conduzione": "5:4"
+  },
+  "png": "png/G-BAV2-M1-03.png",
+  "monitor": "monitor/G-BAV2-M1-03.png",
+  "dati": "dati/G-BAV2-M1-03.json"
+ },
+ {
+  "id": "G-BAV2-M2-01",
+  "origine": "generato",
+  "scheda": "BAV2M2",
+  "ritmo": "BAV II grado Mobitz 2",
+  "seme": 20261247,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 70,
+   "rr_min_s": 0.68,
+   "rr_max_s": 1.36,
+   "regolarita": "irregolare",
+   "complessi_qrs": 12,
+   "fc_atriale": 89,
+   "onde_p": 15,
+   "pr_s": [
+    0.15,
+    0.17
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV2-M2-01.png",
+  "monitor": "monitor/G-BAV2-M2-01.png",
+  "dati": "dati/G-BAV2-M2-01.json"
+ },
+ {
+  "id": "G-BAV2-M2-02",
+  "origine": "generato",
+  "scheda": "BAV2M2",
+  "ritmo": "BAV II grado Mobitz 2",
+  "seme": 20261248,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 52,
+   "rr_min_s": 0.84,
+   "rr_max_s": 1.69,
+   "regolarita": "irregolare",
+   "complessi_qrs": 9,
+   "fc_atriale": 71,
+   "onde_p": 12,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV2-M2-02.png",
+  "monitor": "monitor/G-BAV2-M2-02.png",
+  "dati": "dati/G-BAV2-M2-02.json"
+ },
+ {
+  "id": "G-BAV2-M2L-01",
+  "origine": "generato",
+  "scheda": "BAV2M2",
+  "ritmo": "BAV II grado Mobitz 2 con QRS largo",
+  "seme": 20261249,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 62,
+   "rr_min_s": 0.74,
+   "rr_max_s": 1.48,
+   "regolarita": "irregolare",
+   "complessi_qrs": 11,
+   "fc_atriale": 81,
+   "onde_p": 14,
+   "pr_s": [
+    0.17,
+    0.18
+   ],
+   "qrs": "largo"
+  },
+  "png": "png/G-BAV2-M2L-01.png",
+  "monitor": "monitor/G-BAV2-M2L-01.png",
+  "dati": "dati/G-BAV2-M2L-01.json"
+ },
+ {
+  "id": "G-BAV2-M2L-02",
+  "origine": "generato",
+  "scheda": "BAV2M2",
+  "ritmo": "BAV II grado Mobitz 2 con QRS largo",
+  "seme": 20261250,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 50,
+   "rr_min_s": 0.88,
+   "rr_max_s": 1.76,
+   "regolarita": "irregolare",
+   "complessi_qrs": 9,
+   "fc_atriale": 68,
+   "onde_p": 12,
+   "pr_s": [
+    0.17,
+    0.18
+   ],
+   "qrs": "largo"
+  },
+  "png": "png/G-BAV2-M2L-02.png",
+  "monitor": "monitor/G-BAV2-M2L-02.png",
+  "dati": "dati/G-BAV2-M2L-02.json"
+ },
+ {
+  "id": "G-BAV2-21-01",
+  "origine": "generato",
+  "scheda": "BAV21",
+  "ritmo": "BAV II grado 2:1",
+  "seme": 20261251,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 37,
+   "rr_min_s": 1.64,
+   "rr_max_s": 1.64,
+   "regolarita": "regolare",
+   "complessi_qrs": 6,
+   "fc_atriale": 73,
+   "onde_p": 13,
+   "pr_s": [
+    0.22,
+    0.24
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV2-21-01.png",
+  "monitor": "monitor/G-BAV2-21-01.png",
+  "dati": "dati/G-BAV2-21-01.json"
+ },
+ {
+  "id": "G-BAV2-21-02",
+  "origine": "generato",
+  "scheda": "BAV21",
+  "ritmo": "BAV II grado 2:1",
+  "seme": 20261252,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 45,
+   "rr_min_s": 1.34,
+   "rr_max_s": 1.34,
+   "regolarita": "regolare",
+   "complessi_qrs": 7,
+   "fc_atriale": 90,
+   "onde_p": 15,
+   "pr_s": [
+    0.2,
+    0.22
+   ],
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV2-21-02.png",
+  "monitor": "monitor/G-BAV2-21-02.png",
+  "dati": "dati/G-BAV2-21-02.json"
+ },
+ {
+  "id": "G-BAV3-S-01",
+  "origine": "generato",
+  "scheda": "BAV3",
+  "ritmo": "BAV III grado con scappamento a QRS stretto",
+  "seme": 20261253,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 47,
+   "rr_min_s": 1.26,
+   "rr_max_s": 1.31,
+   "regolarita": "regolare",
+   "complessi_qrs": 8,
+   "fc_atriale": 98,
+   "onde_p": 17,
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV3-S-01.png",
+  "monitor": "monitor/G-BAV3-S-01.png",
+  "dati": "dati/G-BAV3-S-01.json"
+ },
+ {
+  "id": "G-BAV3-S-02",
+  "origine": "generato",
+  "scheda": "BAV3",
+  "ritmo": "BAV III grado con scappamento a QRS stretto",
+  "seme": 20261254,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 39,
+   "rr_min_s": 1.55,
+   "rr_max_s": 1.57,
+   "regolarita": "regolare",
+   "complessi_qrs": 7,
+   "fc_atriale": 93,
+   "onde_p": 15,
+   "qrs": "stretto"
+  },
+  "png": "png/G-BAV3-S-02.png",
+  "monitor": "monitor/G-BAV3-S-02.png",
+  "dati": "dati/G-BAV3-S-02.json"
+ },
+ {
+  "id": "G-BAV3-L-01",
+  "origine": "generato",
+  "scheda": "BAV3",
+  "ritmo": "BAV III grado con scappamento a QRS largo",
+  "seme": 20261255,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 32,
+   "rr_min_s": 1.85,
+   "rr_max_s": 1.88,
+   "regolarita": "regolare",
+   "complessi_qrs": 5,
+   "fc_atriale": 91,
+   "onde_p": 15,
+   "qrs": "largo"
+  },
+  "png": "png/G-BAV3-L-01.png",
+  "monitor": "monitor/G-BAV3-L-01.png",
+  "dati": "dati/G-BAV3-L-01.json"
+ },
+ {
+  "id": "G-BAV3-L-02",
+  "origine": "generato",
+  "scheda": "BAV3",
+  "ritmo": "BAV III grado con scappamento a QRS largo",
+  "seme": 20261256,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 37,
+   "rr_min_s": 1.61,
+   "rr_max_s": 1.65,
+   "regolarita": "regolare",
+   "complessi_qrs": 6,
+   "fc_atriale": 89,
+   "onde_p": 15,
+   "qrs": "largo"
+  },
+  "png": "png/G-BAV3-L-02.png",
+  "monitor": "monitor/G-BAV3-L-02.png",
+  "dati": "dati/G-BAV3-L-02.json"
+ },
+ {
+  "id": "G-GIUNZ-01",
+  "origine": "generato",
+  "scheda": "GIUNZ",
+  "ritmo": "Ritmo giunzionale",
+  "seme": 20261257,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 57,
+   "rr_min_s": 1.05,
+   "rr_max_s": 1.07,
+   "regolarita": "regolare",
+   "complessi_qrs": 9,
+   "onde_p": 0,
+   "qrs": "stretto",
+   "p_retrograda": false
+  },
+  "png": "png/G-GIUNZ-01.png",
+  "monitor": "monitor/G-GIUNZ-01.png",
+  "dati": "dati/G-GIUNZ-01.json"
+ },
+ {
+  "id": "G-GIUNZ-02",
+  "origine": "generato",
+  "scheda": "GIUNZ",
+  "ritmo": "Ritmo giunzionale",
+  "seme": 20261258,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 47,
+   "rr_min_s": 1.25,
+   "rr_max_s": 1.3,
+   "regolarita": "regolare",
+   "complessi_qrs": 8,
+   "onde_p": 0,
+   "qrs": "stretto",
+   "p_retrograda": true
+  },
+  "png": "png/G-GIUNZ-02.png",
+  "monitor": "monitor/G-GIUNZ-02.png",
+  "dati": "dati/G-GIUNZ-02.json"
+ },
+ {
+  "id": "G-GIUNZ-03",
+  "origine": "generato",
+  "scheda": "GIUNZ",
+  "ritmo": "Ritmo giunzionale",
+  "seme": 20261259,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 41,
+   "rr_min_s": 1.44,
+   "rr_max_s": 1.5,
+   "regolarita": "regolare",
+   "complessi_qrs": 7,
+   "onde_p": 0,
+   "qrs": "stretto",
+   "p_retrograda": false
+  },
+  "png": "png/G-GIUNZ-03.png",
+  "monitor": "monitor/G-GIUNZ-03.png",
+  "dati": "dati/G-GIUNZ-03.json"
+ },
+ {
+  "id": "G-IDIOV-01",
+  "origine": "generato",
+  "scheda": "IDIOV",
+  "ritmo": "Ritmo idioventricolare",
+  "seme": 20261260,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 31,
+   "rr_min_s": 1.92,
+   "rr_max_s": 1.96,
+   "regolarita": "regolare",
+   "complessi_qrs": 5,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-IDIOV-01.png",
+  "monitor": "monitor/G-IDIOV-01.png",
+  "dati": "dati/G-IDIOV-01.json"
+ },
+ {
+  "id": "G-IDIOV-02",
+  "origine": "generato",
+  "scheda": "IDIOV",
+  "ritmo": "Ritmo idioventricolare",
+  "seme": 20261261,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 36,
+   "rr_min_s": 1.65,
+   "rr_max_s": 1.7,
+   "regolarita": "regolare",
+   "complessi_qrs": 5,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-IDIOV-02.png",
+  "monitor": "monitor/G-IDIOV-02.png",
+  "dati": "dati/G-IDIOV-02.json"
+ },
+ {
+  "id": "G-IDIOV-A-01",
+  "origine": "generato",
+  "scheda": "IDIOV",
+  "ritmo": "Ritmo idioventricolare accelerato",
+  "seme": 20261262,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 87,
+   "rr_min_s": 0.67,
+   "rr_max_s": 0.7,
+   "regolarita": "regolare",
+   "complessi_qrs": 14,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-IDIOV-A-01.png",
+  "monitor": "monitor/G-IDIOV-A-01.png",
+  "dati": "dati/G-IDIOV-A-01.json"
+ },
+ {
+  "id": "G-IDIOV-A-02",
+  "origine": "generato",
+  "scheda": "IDIOV",
+  "ritmo": "Ritmo idioventricolare accelerato",
+  "seme": 20261263,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 74,
+   "rr_min_s": 0.8,
+   "rr_max_s": 0.83,
+   "regolarita": "regolare",
+   "complessi_qrs": 12,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-IDIOV-A-02.png",
+  "monitor": "monitor/G-IDIOV-A-02.png",
+  "dati": "dati/G-IDIOV-A-02.json"
+ },
+ {
+  "id": "G-BEV-01",
+  "origine": "generato",
+  "scheda": "BEV",
+  "ritmo": "Ritmo sinusale con extrasistoli ventricolari",
+  "seme": 20261264,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 70,
+   "rr_min_s": 0.51,
+   "rr_max_s": 1.26,
+   "regolarita": "irregolare",
+   "complessi_qrs": 11,
+   "onde_p": 8,
+   "pr_s": [
+    0.12,
+    0.14
+   ],
+   "qrs": "largo/stretto",
+   "schema_bev": "isolate"
+  },
+  "png": "png/G-BEV-01.png",
+  "monitor": "monitor/G-BEV-01.png",
+  "dati": "dati/G-BEV-01.json"
+ },
+ {
+  "id": "G-BEV-02",
+  "origine": "generato",
+  "scheda": "BEV",
+  "ritmo": "Ritmo sinusale con extrasistoli ventricolari",
+  "seme": 20261265,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 85,
+   "rr_min_s": 0.39,
+   "rr_max_s": 1.02,
+   "regolarita": "irregolare",
+   "complessi_qrs": 14,
+   "onde_p": 10,
+   "pr_s": [
+    0.15,
+    0.17
+   ],
+   "qrs": "largo/stretto",
+   "schema_bev": "isolate"
+  },
+  "png": "png/G-BEV-02.png",
+  "monitor": "monitor/G-BEV-02.png",
+  "dati": "dati/G-BEV-02.json"
+ },
+ {
+  "id": "G-BEV-BIG-01",
+  "origine": "generato",
+  "scheda": "BEV",
+  "ritmo": "Bigeminismo ventricolare",
+  "seme": 20261266,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 72,
+   "rr_min_s": 0.46,
+   "rr_max_s": 1.2,
+   "regolarita": "irregolare",
+   "complessi_qrs": 13,
+   "onde_p": 6,
+   "pr_s": [
+    0.12,
+    0.15
+   ],
+   "qrs": "largo/stretto",
+   "schema_bev": "bigeminismo"
+  },
+  "png": "png/G-BEV-BIG-01.png",
+  "monitor": "monitor/G-BEV-BIG-01.png",
+  "dati": "dati/G-BEV-BIG-01.json"
+ },
+ {
+  "id": "G-BEV-BIG-02",
+  "origine": "generato",
+  "scheda": "BEV",
+  "ritmo": "Bigeminismo ventricolare",
+  "seme": 20261267,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 88,
+   "rr_min_s": 0.39,
+   "rr_max_s": 1.02,
+   "regolarita": "irregolare",
+   "complessi_qrs": 14,
+   "onde_p": 8,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "largo/stretto",
+   "schema_bev": "bigeminismo"
+  },
+  "png": "png/G-BEV-BIG-02.png",
+  "monitor": "monitor/G-BEV-BIG-02.png",
+  "dati": "dati/G-BEV-BIG-02.json"
+ },
+ {
+  "id": "G-TV-01",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "Tachicardia ventricolare monomorfa",
+  "seme": 20261268,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 170,
+   "rr_min_s": 0.35,
+   "rr_max_s": 0.36,
+   "regolarita": "regolare",
+   "complessi_qrs": 29,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-TV-01.png",
+  "monitor": "monitor/G-TV-01.png",
+  "dati": "dati/G-TV-01.json"
+ },
+ {
+  "id": "G-TV-02",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "Tachicardia ventricolare monomorfa",
+  "seme": 20261269,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 150,
+   "rr_min_s": 0.39,
+   "rr_max_s": 0.4,
+   "regolarita": "regolare",
+   "complessi_qrs": 25,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-TV-02.png",
+  "monitor": "monitor/G-TV-02.png",
+  "dati": "dati/G-TV-02.json"
+ },
+ {
+  "id": "G-TV-03",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "Tachicardia ventricolare monomorfa",
+  "seme": 20261270,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 178,
+   "rr_min_s": 0.33,
+   "rr_max_s": 0.34,
+   "regolarita": "regolare",
+   "complessi_qrs": 30,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-TV-03.png",
+  "monitor": "monitor/G-TV-03.png",
+  "dati": "dati/G-TV-03.json"
+ },
+ {
+  "id": "G-TV-04",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "Tachicardia ventricolare monomorfa",
+  "seme": 20261271,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 197,
+   "rr_min_s": 0.3,
+   "rr_max_s": 0.31,
+   "regolarita": "regolare",
+   "complessi_qrs": 33,
+   "onde_p": 0,
+   "qrs": "largo"
+  },
+  "png": "png/G-TV-04.png",
+  "monitor": "monitor/G-TV-04.png",
+  "dati": "dati/G-TV-04.json"
+ },
+ {
+  "id": "G-TV-DISS-01",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "TV monomorfa con dissociazione AV",
+  "seme": 20261272,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 151,
+   "rr_min_s": 0.39,
+   "rr_max_s": 0.4,
+   "regolarita": "regolare",
+   "complessi_qrs": 25,
+   "fc_atriale": 89,
+   "onde_p": 15,
+   "qrs": "largo",
+   "dissociazione_av": true
+  },
+  "png": "png/G-TV-DISS-01.png",
+  "monitor": "monitor/G-TV-DISS-01.png",
+  "dati": "dati/G-TV-DISS-01.json"
+ },
+ {
+  "id": "G-TV-DISS-02",
+  "origine": "generato",
+  "scheda": "TV",
+  "ritmo": "TV monomorfa con dissociazione AV",
+  "seme": 20261273,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 163,
+   "rr_min_s": 0.36,
+   "rr_max_s": 0.37,
+   "regolarita": "regolare",
+   "complessi_qrs": 27,
+   "fc_atriale": 85,
+   "onde_p": 14,
+   "qrs": "largo",
+   "dissociazione_av": true
+  },
+  "png": "png/G-TV-DISS-02.png",
+  "monitor": "monitor/G-TV-DISS-02.png",
+  "dati": "dati/G-TV-DISS-02.json"
+ },
+ {
+  "id": "G-TDP-01",
+  "origine": "generato",
+  "scheda": "TDP",
+  "ritmo": "Torsione di punta (TV polimorfa con QT lungo)",
+  "seme": 20261274,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 212,
+   "rr_min_s": 0.26,
+   "rr_max_s": 0.89,
+   "regolarita": "irregolare",
+   "complessi_qrs": 34,
+   "onde_p": 2,
+   "pr_s": [
+    0.18,
+    0.18
+   ],
+   "qrs": "largo/stretto",
+   "qt_base_s": 0.58,
+   "autolimitante": false
+  },
+  "png": "png/G-TDP-01.png",
+  "monitor": "monitor/G-TDP-01.png",
+  "dati": "dati/G-TDP-01.json"
+ },
+ {
+  "id": "G-TDP-02",
+  "origine": "generato",
+  "scheda": "TDP",
+  "ritmo": "Torsione di punta (TV polimorfa con QT lungo)",
+  "seme": 20261275,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 160,
+   "rr_min_s": 0.27,
+   "rr_max_s": 1.19,
+   "regolarita": "irregolare",
+   "complessi_qrs": 25,
+   "onde_p": 4,
+   "pr_s": [
+    0.18,
+    0.18
+   ],
+   "qrs": "largo/stretto",
+   "qt_base_s": 0.58,
+   "autolimitante": true
+  },
+  "png": "png/G-TDP-02.png",
+  "monitor": "monitor/G-TDP-02.png",
+  "dati": "dati/G-TDP-02.json"
+ },
+ {
+  "id": "G-TDP-03",
+  "origine": "generato",
+  "scheda": "TDP",
+  "ritmo": "Torsione di punta (TV polimorfa con QT lungo)",
+  "seme": 20261276,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 195,
+   "rr_min_s": 0.28,
+   "rr_max_s": 0.97,
+   "regolarita": "irregolare",
+   "complessi_qrs": 30,
+   "onde_p": 2,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "largo/stretto",
+   "qt_base_s": 0.58,
+   "autolimitante": false
+  },
+  "png": "png/G-TDP-03.png",
+  "monitor": "monitor/G-TDP-03.png",
+  "dati": "dati/G-TDP-03.json"
+ },
+ {
+  "id": "G-TDP-04",
+  "origine": "generato",
+  "scheda": "TDP",
+  "ritmo": "Torsione di punta (TV polimorfa con QT lungo)",
+  "seme": 20261277,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 167,
+   "rr_min_s": 0.25,
+   "rr_max_s": 1.09,
+   "regolarita": "irregolare",
+   "complessi_qrs": 25,
+   "onde_p": 4,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "largo/stretto",
+   "qt_base_s": 0.58,
+   "autolimitante": true
+  },
+  "png": "png/G-TDP-04.png",
+  "monitor": "monitor/G-TDP-04.png",
+  "dati": "dati/G-TDP-04.json"
+ },
+ {
+  "id": "G-FV-G-01",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare grossolana",
+  "seme": 20261278,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 285
+  },
+  "png": "png/G-FV-G-01.png",
+  "monitor": "monitor/G-FV-G-01.png",
+  "dati": "dati/G-FV-G-01.json"
+ },
+ {
+  "id": "G-FV-G-02",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare grossolana",
+  "seme": 20261279,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 281
+  },
+  "png": "png/G-FV-G-02.png",
+  "monitor": "monitor/G-FV-G-02.png",
+  "dati": "dati/G-FV-G-02.json"
+ },
+ {
+  "id": "G-FV-G-03",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare grossolana",
+  "seme": 20261280,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 268
+  },
+  "png": "png/G-FV-G-03.png",
+  "monitor": "monitor/G-FV-G-03.png",
+  "dati": "dati/G-FV-G-03.json"
+ },
+ {
+  "id": "G-FV-G-04",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare grossolana",
+  "seme": 20261281,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 287
+  },
+  "png": "png/G-FV-G-04.png",
+  "monitor": "monitor/G-FV-G-04.png",
+  "dati": "dati/G-FV-G-04.json"
+ },
+ {
+  "id": "G-FV-F-01",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare fine",
+  "seme": 20261282,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 361
+  },
+  "png": "png/G-FV-F-01.png",
+  "monitor": "monitor/G-FV-F-01.png",
+  "dati": "dati/G-FV-F-01.json"
+ },
+ {
+  "id": "G-FV-F-02",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare fine",
+  "seme": 20261283,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 388
+  },
+  "png": "png/G-FV-F-02.png",
+  "monitor": "monitor/G-FV-F-02.png",
+  "dati": "dati/G-FV-F-02.json"
+ },
+ {
+  "id": "G-FV-F-03",
+  "origine": "generato",
+  "scheda": "FV",
+  "ritmo": "Fibrillazione ventricolare fine",
+  "seme": 20261284,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0,
+   "frequenza_oscillazioni_min": 385
+  },
+  "png": "png/G-FV-F-03.png",
+  "monitor": "monitor/G-FV-F-03.png",
+  "dati": "dati/G-FV-F-03.json"
+ },
+ {
+  "id": "G-ASIS-01",
+  "origine": "generato",
+  "scheda": "ASIS",
+  "ritmo": "Asistolia",
+  "seme": 20261285,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0
+  },
+  "png": "png/G-ASIS-01.png",
+  "monitor": "monitor/G-ASIS-01.png",
+  "dati": "dati/G-ASIS-01.json"
+ },
+ {
+  "id": "G-ASIS-02",
+  "origine": "generato",
+  "scheda": "ASIS",
+  "ritmo": "Asistolia",
+  "seme": 20261286,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "onde_p": 0
+  },
+  "png": "png/G-ASIS-02.png",
+  "monitor": "monitor/G-ASIS-02.png",
+  "dati": "dati/G-ASIS-02.json"
+ },
+ {
+  "id": "G-ASIS-P-01",
+  "origine": "generato",
+  "scheda": "ASISP",
+  "ritmo": "Asistolia con sole onde P (arresto ventricolare)",
+  "seme": 20261287,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "fc_atriale": 62,
+   "onde_p": 11
+  },
+  "png": "png/G-ASIS-P-01.png",
+  "monitor": "monitor/G-ASIS-P-01.png",
+  "dati": "dati/G-ASIS-P-01.json"
+ },
+ {
+  "id": "G-ASIS-P-02",
+  "origine": "generato",
+  "scheda": "ASISP",
+  "ritmo": "Asistolia con sole onde P (arresto ventricolare)",
+  "seme": 20261288,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "fc_atriale": 67,
+   "onde_p": 11
+  },
+  "png": "png/G-ASIS-P-02.png",
+  "monitor": "monitor/G-ASIS-P-02.png",
+  "dati": "dati/G-ASIS-P-02.json"
+ },
+ {
+  "id": "G-ASIS-P-03",
+  "origine": "generato",
+  "scheda": "ASISP",
+  "ritmo": "Asistolia con sole onde P (arresto ventricolare)",
+  "seme": 20261289,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 0,
+   "complessi_qrs": 0,
+   "fc_atriale": 69,
+   "onde_p": 11
+  },
+  "png": "png/G-ASIS-P-03.png",
+  "monitor": "monitor/G-ASIS-P-03.png",
+  "dati": "dati/G-ASIS-P-03.json"
+ },
+ {
+  "id": "G-PEA-01",
+  "origine": "generato",
+  "scheda": "PEA",
+  "ritmo": "Attività elettrica senza polso (PEA)",
+  "seme": 20261290,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 64,
+   "rr_min_s": 0.91,
+   "rr_max_s": 0.96,
+   "regolarita": "regolare",
+   "complessi_qrs": 11,
+   "fc_atriale": 64,
+   "onde_p": 11,
+   "pr_s": [
+    0.14,
+    0.16
+   ],
+   "qrs": "stretto",
+   "variante_pea": "sinusale"
+  },
+  "png": "png/G-PEA-01.png",
+  "monitor": "monitor/G-PEA-01.png",
+  "dati": "dati/G-PEA-01.json"
+ },
+ {
+  "id": "G-PEA-02",
+  "origine": "generato",
+  "scheda": "PEA",
+  "ritmo": "Attività elettrica senza polso (PEA)",
+  "seme": 20261291,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 134,
+   "rr_min_s": 0.44,
+   "rr_max_s": 0.45,
+   "regolarita": "regolare",
+   "complessi_qrs": 22,
+   "fc_atriale": 134,
+   "onde_p": 22,
+   "pr_s": [
+    0.13,
+    0.16
+   ],
+   "qrs": "stretto",
+   "variante_pea": "tachicardia sinusale"
+  },
+  "png": "png/G-PEA-02.png",
+  "monitor": "monitor/G-PEA-02.png",
+  "dati": "dati/G-PEA-02.json"
+ },
+ {
+  "id": "G-PEA-03",
+  "origine": "generato",
+  "scheda": "PEA",
+  "ritmo": "Attività elettrica senza polso (PEA)",
+  "seme": 20261292,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 28,
+   "rr_min_s": 2.08,
+   "rr_max_s": 2.17,
+   "regolarita": "regolare",
+   "complessi_qrs": 4,
+   "onde_p": 0,
+   "qrs": "largo",
+   "variante_pea": "lento a QRS largo"
+  },
+  "png": "png/G-PEA-03.png",
+  "monitor": "monitor/G-PEA-03.png",
+  "dati": "dati/G-PEA-03.json"
+ },
+ {
+  "id": "G-PM-VVI-01",
+  "origine": "generato",
+  "scheda": "PM",
+  "ritmo": "Ritmo da pacemaker ventricolare",
+  "seme": 20261293,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 65,
+   "rr_min_s": 0.92,
+   "rr_max_s": 0.92,
+   "regolarita": "regolare",
+   "complessi_qrs": 10,
+   "onde_p": 0,
+   "qrs": "pm",
+   "spike_pacemaker": 11,
+   "sottostante": "FA"
+  },
+  "png": "png/G-PM-VVI-01.png",
+  "monitor": "monitor/G-PM-VVI-01.png",
+  "dati": "dati/G-PM-VVI-01.json"
+ },
+ {
+  "id": "G-PM-VVI-02",
+  "origine": "generato",
+  "scheda": "PM",
+  "ritmo": "Ritmo da pacemaker ventricolare",
+  "seme": 20261294,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 60,
+   "rr_min_s": 1.0,
+   "rr_max_s": 1.0,
+   "regolarita": "regolare",
+   "complessi_qrs": 10,
+   "onde_p": 0,
+   "qrs": "pm",
+   "spike_pacemaker": 10,
+   "sottostante": "FA"
+  },
+  "png": "png/G-PM-VVI-02.png",
+  "monitor": "monitor/G-PM-VVI-02.png",
+  "dati": "dati/G-PM-VVI-02.json"
+ },
+ {
+  "id": "G-PM-DDD-01",
+  "origine": "generato",
+  "scheda": "PM",
+  "ritmo": "Ritmo da pacemaker bicamerale",
+  "seme": 20261295,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 75,
+   "rr_min_s": 0.8,
+   "rr_max_s": 0.8,
+   "regolarita": "regolare",
+   "complessi_qrs": 13,
+   "fc_atriale": 75,
+   "onde_p": 13,
+   "qrs": "pm",
+   "spike_pacemaker": 26,
+   "ritardo_av_s": 0.18
+  },
+  "png": "png/G-PM-DDD-01.png",
+  "monitor": "monitor/G-PM-DDD-01.png",
+  "dati": "dati/G-PM-DDD-01.json"
+ },
+ {
+  "id": "G-PM-DDD-02",
+  "origine": "generato",
+  "scheda": "PM",
+  "ritmo": "Ritmo da pacemaker bicamerale",
+  "seme": 20261296,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 70,
+   "rr_min_s": 0.86,
+   "rr_max_s": 0.86,
+   "regolarita": "regolare",
+   "complessi_qrs": 11,
+   "fc_atriale": 70,
+   "onde_p": 11,
+   "qrs": "pm",
+   "spike_pacemaker": 22,
+   "ritardo_av_s": 0.15
+  },
+  "png": "png/G-PM-DDD-02.png",
+  "monitor": "monitor/G-PM-DDD-02.png",
+  "dati": "dati/G-PM-DDD-02.json"
+ },
+ {
+  "id": "G-PM-AAI-01",
+  "origine": "generato",
+  "scheda": "PM",
+  "ritmo": "Ritmo da pacemaker atriale",
+  "seme": 20261297,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 80,
+   "rr_min_s": 0.75,
+   "rr_max_s": 0.75,
+   "regolarita": "regolare",
+   "complessi_qrs": 13,
+   "fc_atriale": 80,
+   "onde_p": 14,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "stretto",
+   "spike_pacemaker": 14
+  },
+  "png": "png/G-PM-AAI-01.png",
+  "monitor": "monitor/G-PM-AAI-01.png",
+  "dati": "dati/G-PM-AAI-01.json"
+ },
+ {
+  "id": "G-PM-NOCAT-01",
+  "origine": "generato",
+  "scheda": "PMNC",
+  "ritmo": "Pacemaker: mancata cattura ventricolare",
+  "seme": 20261298,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 57,
+   "rr_min_s": 0.86,
+   "rr_max_s": 1.71,
+   "regolarita": "irregolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 81,
+   "onde_p": 14,
+   "qrs": "pm",
+   "spike_pacemaker": 12,
+   "spike_senza_cattura": 2
+  },
+  "png": "png/G-PM-NOCAT-01.png",
+  "monitor": "monitor/G-PM-NOCAT-01.png",
+  "dati": "dati/G-PM-NOCAT-01.json"
+ },
+ {
+  "id": "G-PM-NOCAT-02",
+  "origine": "generato",
+  "scheda": "PMNC",
+  "ritmo": "Pacemaker: mancata cattura ventricolare",
+  "seme": 20261299,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 57,
+   "rr_min_s": 0.86,
+   "rr_max_s": 1.71,
+   "regolarita": "irregolare",
+   "complessi_qrs": 10,
+   "fc_atriale": 78,
+   "onde_p": 13,
+   "qrs": "pm",
+   "spike_pacemaker": 12,
+   "spike_senza_cattura": 2
+  },
+  "png": "png/G-PM-NOCAT-02.png",
+  "monitor": "monitor/G-PM-NOCAT-02.png",
+  "dati": "dati/G-PM-NOCAT-02.json"
+ },
+ {
+  "id": "G-ART-01",
+  "origine": "generato",
+  "scheda": "ART",
+  "ritmo": "Artefatto che simula FV (ritmo sinusale sotto)",
+  "seme": 20261300,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 82,
+   "rr_min_s": 0.72,
+   "rr_max_s": 0.75,
+   "regolarita": "regolare",
+   "complessi_qrs": 13,
+   "fc_atriale": 82,
+   "onde_p": 14,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "stretto",
+   "artefatto_da_s": 2.2,
+   "artefatto_a_s": 7.3
+  },
+  "png": "png/G-ART-01.png",
+  "monitor": "monitor/G-ART-01.png",
+  "dati": "dati/G-ART-01.json"
+ },
+ {
+  "id": "G-ART-02",
+  "origine": "generato",
+  "scheda": "ART",
+  "ritmo": "Artefatto che simula FV (ritmo sinusale sotto)",
+  "seme": 20261301,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 85,
+   "rr_min_s": 0.69,
+   "rr_max_s": 0.72,
+   "regolarita": "regolare",
+   "complessi_qrs": 14,
+   "fc_atriale": 85,
+   "onde_p": 14,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "stretto",
+   "artefatto_da_s": 2.5,
+   "artefatto_a_s": 7.9
+  },
+  "png": "png/G-ART-02.png",
+  "monitor": "monitor/G-ART-02.png",
+  "dati": "dati/G-ART-02.json"
+ },
+ {
+  "id": "G-ART-03",
+  "origine": "generato",
+  "scheda": "ART",
+  "ritmo": "Artefatto che simula FV (ritmo sinusale sotto)",
+  "seme": 20261302,
+  "fs": 250,
+  "durata_s": 10.0,
+  "derivazione": "II (simulata)",
+  "misure": {
+   "fc_ventricolare": 76,
+   "rr_min_s": 0.78,
+   "rr_max_s": 0.8,
+   "regolarita": "regolare",
+   "complessi_qrs": 12,
+   "fc_atriale": 76,
+   "onde_p": 13,
+   "pr_s": [
+    0.16,
+    0.18
+   ],
+   "qrs": "stretto",
+   "artefatto_da_s": 2.6,
+   "artefatto_a_s": 7.0
+  },
+  "png": "png/G-ART-03.png",
+  "monitor": "monitor/G-ART-03.png",
+  "dati": "dati/G-ART-03.json"
+ }
+]

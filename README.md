@@ -139,6 +139,20 @@ Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un 
 - Freno anti-raffica: massimo 30 messaggi in 24 ore per persona (non vale per il coordinatore).
 - Avviso email al coordinatore a ogni nuovo messaggio (tramite lo script del cambiturno, `Portfolio.gs`, funzione `segnalazione`; massimo uno ogni 10 minuti per conversazione).
 
+## Allenamento (sfida personale)
+
+Sezione separata dal quiz del giorno, con tre modalità: **Riconosci il ritmo** (10 tracciati al monitor o su carta, poi la scheda con la condotta ERC 2025),
+**Sopravvivenza** (3 vite, difficoltà crescente, ogni 10 esatte di fila si recupera una vita) e **Livelli per area** (ALS, SCA, Trauma, Ritmi:
+3 livelli da 10 domande, si supera con 8). Premi 1-5 solo estetici e privati (strumenti, gradi, cornici, colori d'accento, temi).
+
+- Contenuti: `allenamento/fonti/` + `quiz/domande.json`; `python3 allenamento/genera.py [cartella riconosci-ritmo]` rigenera
+  `supabase/10_allenamento.sql`, `allenamento/schede.json`, `allenamento/premi.json` e i tracciati (`allenamento/tracciati/`, nomi casuali).
+- Eseguire `supabase/10_allenamento.sql` nel SQL Editor (rieseguibile, non tocca partite e premi già ottenuti).
+- Visibilità decisa dal database (`allen_impostazioni.aperto_a`, all'inizio coordinatore e referenti); il coordinatore apre a tutti dalla sezione.
+- Le soluzioni arrivano solo dopo la risposta (funzioni `allen_*`). In modalità demo la sezione non compare.
+- Tracciati reali: PhysioNet (MIT-BIH Arrhythmia, MIT-BIH Malignant Ventricular Ectopy, CU Ventricular Tachyarrhythmia), licenza ODC-By 1.0:
+  l'attribuzione è nella sezione, sotto «Fonti e licenze».
+
 ## Privacy
 
 - I dati sono in un database UE; ogni infermiere vede solo i propri, i permessi sono applicati dal database (Row Level Security) e non dalla pagina.

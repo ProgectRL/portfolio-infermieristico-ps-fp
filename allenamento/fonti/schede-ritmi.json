@@ -1,0 +1,360 @@
+[
+ {
+  "codice": "SR",
+  "nome": "Ritmo sinusale",
+  "gruppo": "Ritmi di base",
+  "criteri": [
+   "FC 60-100/min, regolare",
+   "Un'onda P positiva in II prima di ogni QRS",
+   "PR costante 0,12-0,20 s",
+   "QRS stretto (< 0,12 s)"
+  ],
+  "trappole": [
+   "Nell'arresto un ritmo organizzato senza polso è una PEA: il monitor non basta, serve il polso"
+  ],
+  "condotta": "Nessun trattamento del ritmo. Se il paziente non ha polso è una PEA (vedi scheda PEA).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 15, Fig. 2 p. 9"
+ },
+ {
+  "codice": "BS",
+  "nome": "Bradicardia sinusale",
+  "gruppo": "Bradicardie",
+  "criteri": [
+   "Come il sinusale ma FC < 60/min",
+   "P prima di ogni QRS, PR normale"
+  ],
+  "trappole": [
+   "Pause > 3 s rientrano nel 'rischio di asistolia' della Fig. 9"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "TS",
+  "nome": "Tachicardia sinusale",
+  "gruppo": "Tachicardie a QRS stretto",
+  "criteri": [
+   "FC > 100/min (di solito fino a 150)",
+   "P visibile prima di ogni QRS",
+   "Regolare, QRS stretto"
+  ],
+  "trappole": [
+   "A frequenze alte la P si avvicina alla T precedente: non confonderla con una TPSV"
+  ],
+  "condotta": "Trattare la causa (ipovolemia, febbre, dolore, shock...). Le LG chiedono di non usare l'algoritmo delle tachiaritmie per la tachicardia sinusale e di non cercare di normalizzare la frequenza con farmaci o cardioversione (nota della Fig. 8 p. 63; p. 62).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 62, Fig. 8 p. 63"
+ },
+ {
+  "codice": "FA",
+  "nome": "Fibrillazione atriale",
+  "gruppo": "Tachicardie a QRS stretto",
+  "criteri": [
+   "Ritmo irregolarmente irregolare",
+   "Nessuna onda P: linea di base ondulata (onde f) o quasi piatta",
+   "QRS stretto (se non c'è blocco di branca)"
+  ],
+  "trappole": [
+   "Ad alta frequenza sembra regolare: misurare più intervalli RR",
+   "Il flutter a conduzione variabile è irregolare ma ha onde F regolari"
+  ],
+  "condotta": "Se instabile (shock, sincope, ischemia miocardica, insufficienza cardiaca grave, oppure subito dopo il ROSC): cardioversione elettrica sincronizzata fino a 3 tentativi, con sedazione se cosciente; se inefficace amiodarone 300 mg EV in 10-20 min (o procainamide) e nuovo tentativo (p. 17-18; Fig. 8 p. 63). Nella FA lo shock sincronizzato alla massima energia è ragionevole (p. 17). Se stabile: controllo della frequenza (FE > 40%: beta-bloccanti, verapamil, diltiazem o digossina; FE < 40%: beta-bloccanti o digossina), anticoagulante se durata > 24 h (Fig. 8).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 17-18, Fig. 8 p. 63"
+ },
+ {
+  "codice": "FLA",
+  "nome": "Flutter atriale",
+  "gruppo": "Tachicardie a QRS stretto",
+  "criteri": [
+   "Onde F 'a dente di sega' regolari a circa 300/min, negative in II",
+   "Conduzione 2:1 (FC circa 150), 3:1, 4:1 (circa 75) o variabile",
+   "QRS stretto"
+  ],
+  "trappole": [
+   "Nel 2:1 un'onda F si nasconde nel QRS o nella T: una FC fissa intorno a 150 deve far pensare al flutter"
+  ],
+  "condotta": "Se instabile (shock, sincope, ischemia miocardica, insufficienza cardiaca grave, oppure subito dopo il ROSC): cardioversione elettrica sincronizzata fino a 3 tentativi, con sedazione se cosciente; se inefficace amiodarone 300 mg EV in 10-20 min (o procainamide) e nuovo tentativo (p. 17-18; Fig. 8 p. 63). Per flutter e TPSV primo shock 70-120 J, poi incrementi graduali (p. 17).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 17-18, Fig. 8 p. 63"
+ },
+ {
+  "codice": "TPSV",
+  "nome": "Tachicardia parossistica sopraventricolare (TPSV)",
+  "gruppo": "Tachicardie a QRS stretto",
+  "criteri": [
+   "FC di solito 150-250/min, molto regolare",
+   "QRS stretto",
+   "Onde P non visibili o retrograde subito dopo il QRS"
+  ],
+  "trappole": [
+   "Distinguere da flutter 2:1 e da tachicardia sinusale (che sale e scende gradualmente)"
+  ],
+  "condotta": "Se instabile (shock, sincope, ischemia miocardica, insufficienza cardiaca grave, oppure subito dopo il ROSC): cardioversione elettrica sincronizzata fino a 3 tentativi, con sedazione se cosciente; se inefficace amiodarone 300 mg EV in 10-20 min (o procainamide) e nuovo tentativo (p. 17-18; Fig. 8 p. 63). Se stabile: manovre vagali (Valsalva modificata), poi adenosina 6 mg EV rapida, poi 12 mg, considerare 18 mg, solo se l'ECG a riposo non mostra pre-eccitazione; poi verapamil o beta-bloccanti; poi cardioversione sincronizzata (Fig. 8; p. 65). Energia iniziale 70-120 J (p. 17).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 17, 65, Fig. 8 p. 63"
+ },
+ {
+  "codice": "BAV1",
+  "nome": "BAV di I grado",
+  "gruppo": "Blocchi AV",
+  "criteri": [
+   "PR > 0,20 s, costante",
+   "Ogni P è seguita da un QRS"
+  ],
+  "trappole": [
+   "Con PR molto lungo la P cade sulla T precedente"
+  ],
+  "condotta": "Di solito nessun trattamento in urgenza; se bradicardia con segni avversi seguire la Fig. 9. ",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) Fig. 9 p. 64"
+ },
+ {
+  "codice": "BAV2M1",
+  "nome": "BAV di II grado Mobitz 1 (Luciani-Wenckebach)",
+  "gruppo": "Blocchi AV",
+  "criteri": [
+   "PR che si allunga progressivamente finché una P non è condotta",
+   "Poi il ciclo ricomincia (raggruppamento dei QRS)",
+   "P regolari"
+  ],
+  "trappole": [
+   "Confrontare il PR del primo e dell'ultimo battito del gruppo"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "BAV2M2",
+  "nome": "BAV di II grado Mobitz 2",
+  "gruppo": "Blocchi AV",
+  "criteri": [
+   "PR costante nei battiti condotti",
+   "Improvvisamente una P non è seguita dal QRS",
+   "Spesso QRS largo"
+  ],
+  "trappole": [
+   "È nella lista 'rischio di asistolia' della Fig. 9: anche se stabile serve l'esperto e il pacing pronto"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9). Atropina inefficace e potenzialmente dannosa nei blocchi AV di alto grado con QRS largo (p. 18).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "BAV21",
+  "nome": "BAV di II grado 2:1",
+  "gruppo": "Blocchi AV",
+  "criteri": [
+   "Due P per ogni QRS, a intervalli regolari",
+   "PR costante nei battiti condotti",
+   "FC ventricolare pari a metà di quella atriale"
+  ],
+  "trappole": [
+   "Con il 2:1 non si può dire se è Mobitz 1 o 2; la P bloccata è spesso vicino alla T"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "BAV3",
+  "nome": "BAV di III grado (completo)",
+  "gruppo": "Blocchi AV",
+  "criteri": [
+   "P regolari e QRS regolari, ma indipendenti tra loro (PR sempre diverso)",
+   "FC ventricolare bassa: 40-60 se scappamento giunzionale (QRS stretto), 20-40 se ventricolare (QRS largo)",
+   "Più P che QRS"
+  ],
+  "trappole": [
+   "Alcune P si nascondono nel QRS o nella T: \"marciare\" le P con il compasso"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9). Non dare atropina nei blocchi di alto grado con QRS largo (p. 18). Pacing transvenoso precoce nell'instabile; transcutaneo come ponte (p. 18).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "GIUNZ",
+  "nome": "Ritmo giunzionale",
+  "gruppo": "Bradicardie",
+  "criteri": [
+   "FC 40-60/min, regolare",
+   "QRS stretto",
+   "P assente oppure negativa in II, subito prima o subito dopo il QRS"
+  ],
+  "trappole": [],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, Fig. 9 p. 64"
+ },
+ {
+  "codice": "IDIOV",
+  "nome": "Ritmo idioventricolare",
+  "gruppo": "Bradicardie",
+  "criteri": [
+   "QRS larghi e regolari, senza P correlate",
+   "20-40/min (scappamento) oppure 50-100/min (accelerato)"
+  ],
+  "trappole": [
+   "Il ritmo idioventricolare lento in un paziente senza polso è una PEA"
+  ],
+  "condotta": "Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9). Nota didattica, non ERC: la forma accelerata è spesso transitoria (per esempio dopo riperfusione) e di solito non va soppressa.",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) Fig. 9 p. 64"
+ },
+ {
+  "codice": "BEV",
+  "nome": "Extrasistoli ventricolari / bigeminismo",
+  "gruppo": "Ectopie",
+  "criteri": [
+   "Battito prematuro a QRS largo e bizzarro, senza P, con T opposta al QRS",
+   "Pausa compensatoria",
+   "Bigeminismo: un battito sinusale e un'extrasistole alternati"
+  ],
+  "trappole": [
+   "Contare la FC sul polso: le extrasistoli possono non essere percepite"
+  ],
+  "condotta": "Le LG ERC 2025 ALS non danno indicazioni specifiche. Nota didattica, non ERC: valutare il paziente e le cause (elettroliti, ischemia, farmaci), ECG 12 derivazioni.",
+  "fonte": "nessuna indicazione specifica nelle LG"
+ },
+ {
+  "codice": "TV",
+  "nome": "Tachicardia ventricolare",
+  "gruppo": "Tachicardie a QRS largo",
+  "criteri": [
+   "QRS largo (>= 0,12 s), regolare, FC > 100 (di solito 140-250)",
+   "Nessuna P correlata; a volte P dissociate visibili",
+   "Monomorfa: tutti i complessi uguali"
+  ],
+  "trappole": [
+   "Senza polso è un ritmo defibrillabile (TVsp)",
+   "Una tachicardia regolare a QRS largo va trattata come TV finché non si dimostra il contrario"
+  ],
+  "condotta": "Ritmo DEFIBRILLABILE se il paziente è in arresto: shock singolo, poi subito RCP per 2 minuti e nuova valutazione del ritmo (p. 14; Fig. 2 p. 9). Adrenalina 1 mg EV/IO dopo il 3o shock, poi ogni 3-5 min; amiodarone 300 mg dopo 3 shock e 150 mg dopo 5 shock; lidocaina 100 mg (+50 mg) se amiodarone non disponibile (p. 15). CON polso: Se instabile (shock, sincope, ischemia miocardica, insufficienza cardiaca grave, oppure subito dopo il ROSC): cardioversione elettrica sincronizzata fino a 3 tentativi, con sedazione se cosciente; se inefficace amiodarone 300 mg EV in 10-20 min (o procainamide) e nuovo tentativo (p. 17-18; Fig. 8 p. 63). TV con polso: shock iniziale 120-150 J (p. 17). TV monomorfa stabile con cardiopatia strutturale o dubbia: cardioversione raccomandata anche se stabile; farmaci se rischio di sedazione alto (procainamide, poi amiodarone 300 mg in 10-60 min) (p. 17-18; Fig. 8).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 14-15, 17-18, Fig. 8 p. 63"
+ },
+ {
+  "codice": "TDP",
+  "nome": "Torsione di punta (TV polimorfa con QT lungo)",
+  "gruppo": "Tachicardie a QRS largo",
+  "criteri": [
+   "QRS larghi a frequenza 200-250/min",
+   "Ampiezza e polarità che 'ruotano' intorno alla linea di base",
+   "Prima dell'episodio: QT lungo, spesso sequenza breve-lunga"
+  ],
+  "trappole": [
+   "Può autolimitarsi e recidivare, o degenerare in FV"
+  ],
+  "condotta": "Ritmo DEFIBRILLABILE se il paziente è in arresto: shock singolo, poi subito RCP per 2 minuti e nuova valutazione del ritmo (p. 14; Fig. 2 p. 9). Adrenalina 1 mg EV/IO dopo il 3o shock, poi ogni 3-5 min; amiodarone 300 mg dopo 3 shock e 150 mg dopo 5 shock; lidocaina 100 mg (+50 mg) se amiodarone non disponibile (p. 15). CON polso (Fig. 8): magnesio 2 g EV in 10 min, considerare isoprenalina o pacing temporaneo per aumentare la FC, EVITARE l'amiodarone; correggere elettroliti.",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 14-15, Fig. 8 p. 63"
+ },
+ {
+  "codice": "FV",
+  "nome": "Fibrillazione ventricolare",
+  "gruppo": "Ritmi dell'arresto",
+  "criteri": [
+   "Attività elettrica caotica e irregolare",
+   "Nessun QRS riconoscibile",
+   "Ampiezza variabile: grossolana o fine"
+  ],
+  "trappole": [
+   "Controllare elettrodi e guadagno: un artefatto può simularla",
+   "La FV fine può sembrare asistolia"
+  ],
+  "condotta": "Ritmo DEFIBRILLABILE se il paziente è in arresto: shock singolo, poi subito RCP per 2 minuti e nuova valutazione del ritmo (p. 14; Fig. 2 p. 9). Adrenalina 1 mg EV/IO dopo il 3o shock, poi ogni 3-5 min; amiodarone 300 mg dopo 3 shock e 150 mg dopo 5 shock; lidocaina 100 mg (+50 mg) se amiodarone non disponibile (p. 15). Defibrillare la FV di qualsiasi ampiezza, anche molto fine (p. 13). Shock in sequenza (fino a 3) solo se arresto testimoniato e monitorizzato con defibrillatore subito pronto (p. 14).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 13-15, Fig. 2 p. 9"
+ },
+ {
+  "codice": "ASIS",
+  "nome": "Asistolia",
+  "gruppo": "Ritmi dell'arresto",
+  "criteri": [
+   "Linea quasi piatta, nessun QRS",
+   "Possibili lievi ondulazioni della linea di base"
+  ],
+  "trappole": [
+   "Controllare collegamenti, derivazione e guadagno",
+   "Cercare le onde P (vedi scheda successiva)",
+   "La FV molto fine si defibrilla"
+  ],
+  "condotta": "Ritmo NON defibrillabile: RCP 30:2, adrenalina 1 mg EV/IO il prima possibile e poi ogni 3-5 min, rivalutazione ogni 2 min, ricerca e trattamento delle cause reversibili (ipossia, ipovolemia, iper/ipokaliemia, ipo/ipertermia, tossici, tamponamento, pneumotorace iperteso, trombosi) (p. 15; Fig. 2 p. 9). Ogni volta che si diagnostica asistolia controllare l'ECG per la presenza di onde P (p. 18).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 15, 18, Fig. 2 p. 9"
+ },
+ {
+  "codice": "ASISP",
+  "nome": "Asistolia con sole onde P (arresto ventricolare)",
+  "gruppo": "Ritmi dell'arresto",
+  "criteri": [
+   "Onde P regolari",
+   "Nessun QRS"
+  ],
+  "trappole": [
+   "È diversa dall'asistolia 'vera': può rispondere al pacing"
+  ],
+  "condotta": "Ritmo NON defibrillabile: RCP 30:2, adrenalina 1 mg EV/IO il prima possibile e poi ogni 3-5 min, rivalutazione ogni 2 min, ricerca e trattamento delle cause reversibili (ipossia, ipovolemia, iper/ipokaliemia, ipo/ipertermia, tossici, tamponamento, pneumotorace iperteso, trombosi) (p. 15; Fig. 2 p. 9). Con onde P presenti il pacing ha maggiori probabilità di funzionare; senza onde P il pacing non è indicato (p. 18, 67).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 18, 67"
+ },
+ {
+  "codice": "PEA",
+  "nome": "Attività elettrica senza polso (PEA)",
+  "gruppo": "Ritmi dell'arresto",
+  "criteri": [
+   "Ritmo organizzato al monitor (anche sinusale)",
+   "Paziente in arresto: nessun polso, nessun segno di vita",
+   "La diagnosi è CLINICA, non solo del tracciato"
+  ],
+  "trappole": [
+   "Nel gioco va proposta sempre con il contesto clinico ('il paziente non ha polso')"
+  ],
+  "condotta": "Ritmo NON defibrillabile: RCP 30:2, adrenalina 1 mg EV/IO il prima possibile e poi ogni 3-5 min, rivalutazione ogni 2 min, ricerca e trattamento delle cause reversibili (ipossia, ipovolemia, iper/ipokaliemia, ipo/ipertermia, tossici, tamponamento, pneumotorace iperteso, trombosi) (p. 15; Fig. 2 p. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 15, Fig. 2 p. 9"
+ },
+ {
+  "codice": "PM",
+  "nome": "Ritmo da pacemaker",
+  "gruppo": "Pacemaker",
+  "criteri": [
+   "Spike verticale stretto prima della P (atriale) e/o del QRS (ventricolare)",
+   "Stimolazione ventricolare: QRS largo dopo lo spike",
+   "Frequenza fissa o minima programmata"
+  ],
+  "trappole": [
+   "Alcuni monitor e registrazioni filtrate attenuano gli spike"
+  ],
+  "condotta": "In arresto: placche ad almeno 8 cm dal dispositivo o in posizione alternativa (p. 13-14). Ritmo stimolato regolare: nessun trattamento del ritmo.",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) p. 13-14"
+ },
+ {
+  "codice": "PMNC",
+  "nome": "Pacemaker: mancata cattura",
+  "gruppo": "Pacemaker",
+  "criteri": [
+   "Spike non seguiti dal QRS (o dalla P)",
+   "Pause e bradicardia"
+  ],
+  "trappole": [
+   "Mancata cattura (spike senza risposta) e mancato sensing (spike che cadono a caso nel ritmo proprio) sono problemi diversi"
+  ],
+  "condotta": "Le LG non trattano il malfunzionamento del pacemaker. Nota didattica: si gestisce come bradicardia (Fig. 9) e si chiama l'esperto. Con segni avversi (shock, sincope, ischemia, insufficienza cardiaca grave, o subito dopo il ROSC): atropina 500 mcg EV, ripetibile fino a 3 mg; se inefficace isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min e/o pacing transcutaneo, chiamare l'esperto (p. 18; Fig. 9 p. 64). Senza segni avversi valutare il rischio di asistolia (asistolia recente, BAV 2 Mobitz II, BAV completo con QRS largo, pausa ventricolare > 3 s) (Fig. 9).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) Fig. 9 p. 64"
+ },
+ {
+  "codice": "ART",
+  "nome": "Artefatto (simula una FV)",
+  "gruppo": "Trappole",
+  "criteri": [
+   "Disturbo ampio e irregolare",
+   "I QRS del ritmo di base continuano 'sotto' l'artefatto, a intervalli regolari",
+   "Paziente cosciente o con polso"
+  ],
+  "trappole": [
+   "Prima di defibrillare guardare il paziente e gli elettrodi"
+  ],
+  "condotta": "Nota didattica, non ERC: valutare il paziente (coscienza, respiro, polso), controllare elettrodi e cavi. Non si defibrilla un paziente con polso.",
+  "fonte": "nessuna indicazione specifica nelle LG"
+ },
+ {
+  "codice": "WPW",
+  "nome": "Preeccitazione (Wolff-Parkinson-White) in ritmo sinusale",
+  "gruppo": "Ectopie",
+  "criteri": [
+   "PR corto (< 0,12 s)",
+   "Onda delta: impastamento iniziale del QRS",
+   "QRS un po' allargato"
+  ],
+  "trappole": [
+   "Se compare una FA preeccitata (irregolare, QRS larghi variabili) l'amiodarone è controindicato e l'adenosina va evitata"
+  ],
+  "condotta": "In ritmo sinusale nessun trattamento in urgenza. Adenosina solo se l'ECG a riposo non mostra pre-eccitazione (Fig. 8). FA preeccitata: procainamide o cardioversione (Fig. 8).",
+  "fonte": "ERC 2025 ALS (trad. IRC, cap. 5) Fig. 8 p. 63"
+ }
+]

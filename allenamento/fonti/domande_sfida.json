@@ -1,0 +1,1602 @@
+[
+ {
+  "codice": "E01",
+  "area": "SCA - diagnosi",
+  "difficolta": 1,
+  "domanda": "Sospetta sindrome coronarica acuta: entro quanto va registrato e interpretato l'ECG a 12 derivazioni dal primo contatto sanitario?",
+  "opzioni": [
+   "Entro 10 minuti",
+   "Entro 30 minuti",
+   "Entro 20 minuti dal risultato della troponina",
+   "Entro 60 minuti"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023: ECG a 12 derivazioni ottenuto e interpretato il prima possibile dal primo contatto medico e comunque entro 10 minuti (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9 'Cosa fare e cosa non fare', p. e82; Tabella 1 delle raccomandazioni.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E02",
+  "area": "SCA - diagnosi",
+  "difficolta": 1,
+  "domanda": "Paziente con sospetto STEMI in attesa di trattamento. Cosa raccomanda ESC 2023 sul monitoraggio?",
+  "opzioni": [
+   "Monitoraggio ECG continuo con defibrillatore subito disponibile",
+   "Solo saturimetria continua finché non si conferma l'infarto",
+   "ECG a 12 derivazioni ogni ora, senza monitor",
+   "Monitor solo se compaiono aritmie"
+  ],
+  "corretta": 0,
+  "spiegazione": "In tutti i sospetti STEMI, nelle sospette SCA con alterazioni ECG o dolore, e dopo la diagnosi di infarto: monitoraggio ECG continuo e defibrillatore a disposizione (classe I, livello B). Il rischio di FV è massimo nelle prime ore.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E03",
+  "area": "SCA - ECG",
+  "difficolta": 2,
+  "domanda": "STEMI inferiore all'ECG standard. Quali derivazioni aggiuntive raccomanda ESC 2023?",
+  "opzioni": [
+   "V3R-V4R (ventricolo destro) e V7-V9 (parete posteriore)",
+   "Solo aVR ripetuta dopo 15 minuti",
+   "Derivazioni di Lewis per le onde P",
+   "Nessuna: basta ripetere l'ECG standard dopo 6 ore"
+  ],
+  "corretta": 0,
+  "spiegazione": "Con STEMI inferiore, sospetta occlusione totale o derivazioni standard non dirimenti si registrano V3R, V4R e V7-V9 (classe I, livello B). Il sopraslivellamento in V3R-V4R indica ischemia del ventricolo destro.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82; sez. 3.2.1, p. e16-e17.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E04",
+  "area": "SCA - diagnosi",
+  "difficolta": 2,
+  "domanda": "Entro quanto tempo dal prelievo ESC 2023 chiede di avere il risultato della troponina ad alta sensibilità?",
+  "opzioni": [
+   "Entro 60 minuti",
+   "Entro 3 ore",
+   "Entro 6 ore",
+   "Entro 15 minuti, solo con test rapido al letto"
+  ],
+  "corretta": 0,
+  "spiegazione": "La hs-cTn va misurata subito all'arrivo e il risultato deve essere disponibile entro 60 minuti dal prelievo (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E05",
+  "area": "SCA - diagnosi",
+  "difficolta": 2,
+  "domanda": "Per confermare o escludere un NSTEMI con la troponina ad alta sensibilità, quale algoritmo è indicato come prima scelta?",
+  "opzioni": [
+   "0h/1h (seconda scelta 0h/2h)",
+   "0h/6h",
+   "Un solo prelievo all'arrivo",
+   "0h/12h"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023 raccomanda gli algoritmi con misure seriate di hs-cTn: 0h/1h come opzione migliore, 0h/2h come seconda opzione (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82; sez. 3.3.4.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E06",
+  "area": "SCA - diagnosi",
+  "difficolta": 3,
+  "domanda": "Algoritmo 0h/1h non dirimente (zona di osservazione) e nessuna diagnosi alternativa. Cosa si fa?",
+  "opzioni": [
+   "Si ripete la hs-cTn dopo 3 ore",
+   "Si dimette il paziente",
+   "Si esegue subito una coronarografia in tutti i casi",
+   "Si ripete la hs-cTn dopo 24 ore"
+  ],
+  "corretta": 0,
+  "spiegazione": "Quando le prime due misure dell'algoritmo 0h/1h non sono dirimenti e manca una diagnosi alternativa, si ripete il test dopo 3 ore (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E07",
+  "area": "SCA - terapia iniziale",
+  "difficolta": 1,
+  "domanda": "Sindrome coronarica acuta: quando è indicato l'ossigeno?",
+  "opzioni": [
+   "Solo se la saturazione è inferiore al 90%",
+   "Sempre, ad alti flussi, a tutti i pazienti",
+   "Se la saturazione è inferiore al 98%",
+   "Solo durante il trasporto in ambulanza"
+  ],
+  "corretta": 0,
+  "spiegazione": "Ossigeno raccomandato con SaO2 < 90% (classe I, livello C). Senza ipossiemia (SaO2 > 90%) l'ossigeno di routine non è raccomandato (classe III, livello A).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82; sez. 4.2.2.1.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E08",
+  "area": "SCA - organizzazione",
+  "difficolta": 2,
+  "domanda": "Paziente con STEMI già indirizzato alla PCI primaria. Dove dovrebbe essere portato secondo ESC 2023?",
+  "opzioni": [
+   "Direttamente in sala di emodinamica, senza passare dal pronto soccorso né dall'UTIC",
+   "In pronto soccorso per ripetere ECG e troponina",
+   "In UTIC per stabilizzazione prima della procedura",
+   "Nel pronto soccorso più vicino, anche senza emodinamica"
+  ],
+  "corretta": 0,
+  "spiegazione": "I pazienti avviati a PCI primaria vanno trasferiti direttamente in emodinamica, saltando PS e UTIC (classe I, livello B). Ogni passaggio intermedio allunga il tempo di ischemia.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E09",
+  "area": "SCA - riperfusione",
+  "difficolta": 1,
+  "domanda": "STEMI con sintomi iniziati da meno di 12 ore. Qual è l'indicazione?",
+  "opzioni": [
+   "Terapia riperfusiva in tutti i pazienti",
+   "Solo terapia medica e osservazione",
+   "Riperfusione solo se la troponina è positiva",
+   "Riperfusione solo sotto i 75 anni"
+  ],
+  "corretta": 0,
+  "spiegazione": "La terapia riperfusiva è raccomandata in tutti i pazienti con diagnosi operativa di STEMI e sintomi da meno di 12 ore (classe I, livello A). Non si aspetta la troponina.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e82.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E10",
+  "area": "SCA - riperfusione",
+  "difficolta": 2,
+  "domanda": "Entro quale tempo dalla diagnosi la PCI primaria è preferita alla fibrinolisi?",
+  "opzioni": [
+   "Se eseguibile entro 120 minuti",
+   "Se eseguibile entro 6 ore",
+   "Se eseguibile entro 30 minuti",
+   "La PCI è sempre preferita, a qualunque distanza"
+  ],
+  "corretta": 0,
+  "spiegazione": "Quando la PCI primaria è eseguibile entro 120 minuti dalla diagnosi è preferita alla fibrinolisi (classe I, livello A). Oltre, se non ci sono controindicazioni, si fa la fibrinolisi entro 12 ore dall'esordio.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E11",
+  "area": "SCA - riperfusione",
+  "difficolta": 2,
+  "domanda": "Se si sceglie la fibrinolisi, entro quanto dalla diagnosi dovrebbe essere somministrato il bolo?",
+  "opzioni": [
+   "Entro 10 minuti, già in ambito preospedaliero se possibile",
+   "Entro 60 minuti, in ospedale",
+   "Entro 2 ore",
+   "Dopo il risultato della troponina"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023: iniziare la fibrinolisi appena posta la diagnosi, anche in preospedaliero, mirando al bolo entro 10 minuti (classe I, livello A). Si usano agenti fibrino-specifici (tenecteplase, alteplase, reteplase).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E12",
+  "area": "SCA - riperfusione",
+  "difficolta": 3,
+  "domanda": "Dopo la fibrinolisi, quale segno indica che è fallita e serve la PCI di salvataggio?",
+  "opzioni": [
+   "Risoluzione del sopraslivellamento ST inferiore al 50% a 60-90 minuti",
+   "Comparsa di un ritmo idioventricolare accelerato",
+   "Troponina in aumento a 6 ore",
+   "Scomparsa completa del dolore"
+  ],
+  "corretta": 0,
+  "spiegazione": "PCI di salvataggio se la fibrinolisi è inefficace (risoluzione dell'ST < 50% entro 60-90 minuti) o con instabilità elettrica o emodinamica, ischemia in peggioramento o dolore persistente (classe I, livello A). Il ritmo idioventricolare è tipico della riperfusione.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E13",
+  "area": "SCA - riperfusione",
+  "difficolta": 3,
+  "domanda": "Fibrinolisi riuscita. Quando va eseguita la coronarografia?",
+  "opzioni": [
+   "Tra 2 e 24 ore dalla fibrinolisi",
+   "Solo se il dolore ricompare",
+   "Dopo almeno 7 giorni",
+   "Entro 30 minuti, sempre"
+  ],
+  "corretta": 0,
+  "spiegazione": "Anche dopo fibrinolisi efficace si raccomanda angiografia (ed eventuale PCI dell'arteria colpevole) tra 2 e 24 ore (classe I, livello A). Tutti i pazienti fibrinolisati vanno trasferiti subito a un centro con emodinamica.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E14",
+  "area": "SCA - degenza",
+  "difficolta": 2,
+  "domanda": "STEMI riperfuso con successo, decorso senza complicanze. Per quanto tempo almeno va monitorato l'ECG secondo ESC 2023?",
+  "opzioni": [
+   "Almeno 24 ore",
+   "Almeno 2 ore",
+   "Solo durante la procedura",
+   "Almeno 7 giorni"
+  ],
+  "corretta": 0,
+  "spiegazione": "I pazienti ad alto rischio (tutti gli STEMI e le NSTE-ACS a rischio molto alto) vanno monitorati con ECG per almeno 24 ore (classe I, livello C) e restare in UTIC possibilmente almeno 24 ore, poi altre 24-48 ore in letti monitorati.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e85.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E15",
+  "area": "SCA - riperfusione",
+  "difficolta": 3,
+  "domanda": "STEMI giunto dopo oltre 48 ore dall'esordio, ora asintomatico, con arteria colpevole occlusa. Cosa dice ESC 2023?",
+  "opzioni": [
+   "La PCI di routine dell'arteria occlusa non è raccomandata",
+   "PCI primaria immediata in ogni caso",
+   "Fibrinolisi entro 10 minuti",
+   "Bypass in emergenza"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nei pazienti che arrivano dopo 48 ore senza sintomi persistenti la PCI routinaria dell'arteria occlusa non è raccomandata (classe III, livello A). Tra 12 e 48 ore, con ischemia, instabilità o aritmie, si va invece in PCI primaria.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E16",
+  "area": "SCA - NSTE-ACS",
+  "difficolta": 2,
+  "domanda": "NSTE-ACS: quale di questi criteri impone una strategia invasiva IMMEDIATA?",
+  "opzioni": [
+   "Instabilità emodinamica o shock cardiogeno",
+   "GRACE score superiore a 140",
+   "Età superiore a 75 anni",
+   "Diabete mellito"
+  ],
+  "corretta": 0,
+  "spiegazione": "Criteri di rischio molto alto (strategia invasiva immediata, classe I, livello C): instabilità emodinamica o shock, dolore ricorrente o refrattario, aritmie potenzialmente fatali, complicanze meccaniche, scompenso acuto da ischemia, alterazioni ST-T ricorrenti, soprattutto sopraslivellamento intermittente. GRACE > 140 è un criterio di alto rischio (entro 24 ore).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E17",
+  "area": "SCA - NSTE-ACS",
+  "difficolta": 3,
+  "domanda": "NSTEMI confermato dalla troponina, paziente stabile e senza dolore. Quale tempistica della coronarografia indica ESC 2023?",
+  "opzioni": [
+   "Precoce, entro 24 ore (da considerare)",
+   "Immediata, entro 2 ore",
+   "Solo se un test da sforzo è positivo",
+   "Dopo 30 giorni di terapia medica"
+  ],
+  "corretta": 0,
+  "spiegazione": "Criteri di alto rischio (NSTEMI confermato, alterazioni dinamiche ST-T, sopraslivellamento ST transitorio, GRACE > 140): strategia invasiva precoce entro 24 ore da considerare (classe IIa, livello A) e comunque invasiva durante il ricovero (classe I, livello A).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 5 (raccomandazioni nuove o modificate), p. e13; Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E18",
+  "area": "SCA - antitrombotici",
+  "difficolta": 2,
+  "domanda": "NSTE-ACS senza anatomia coronarica nota, coronarografia prevista entro 24 ore. Il pretrattamento di routine con inibitore P2Y12 (es. ticagrelor) è:",
+  "opzioni": [
+   "Non raccomandato",
+   "Raccomandato a tutti in PS",
+   "Raccomandato solo con clopidogrel 600 mg",
+   "Raccomandato se il dolore dura più di 1 ora"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023: il pretrattamento di routine con inibitori P2Y12 non è raccomandato nelle NSTE-ACS candidate a strategia invasiva precoce (classe III, livello A). Il carico si dà quando l'anatomia è nota.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E19",
+  "area": "SCA - antitrombotici",
+  "difficolta": 3,
+  "domanda": "STEMI avviato a PCI primaria: come considera ESC 2023 il pretrattamento con inibitore P2Y12?",
+  "opzioni": [
+   "Può essere preso in considerazione (classe IIb)",
+   "È obbligatorio (classe I)",
+   "È controindicato (classe III)",
+   "Si fa solo con prasugrel"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nello STEMI con PCI primaria il pretrattamento con P2Y12 'può essere preso in considerazione' (classe IIb, livello B). Diverso dalle NSTE-ACS con angiografia entro 24 ore, dove non è raccomandato di routine.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 5 (raccomandazioni nuove o modificate), p. e13.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E20",
+  "area": "SCA - antitrombotici",
+  "difficolta": 1,
+  "domanda": "Dose di carico dell'aspirina nella sindrome coronarica acuta secondo ESC 2023:",
+  "opzioni": [
+   "150-300 mg per bocca (o 75-250 mg ev)",
+   "500-1000 mg per bocca",
+   "75 mg per bocca",
+   "1 g ev"
+  ],
+  "corretta": 0,
+  "spiegazione": "Aspirina: carico 150-300 mg per os (o 75-250 mg ev), poi 75-100 mg/die (classe I, livello A).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E21",
+  "area": "SCA - antitrombotici",
+  "difficolta": 2,
+  "domanda": "Ticagrelor nella SCA: dose di carico e mantenimento?",
+  "opzioni": [
+   "180 mg, poi 90 mg due volte al giorno",
+   "600 mg, poi 75 mg al giorno",
+   "60 mg, poi 10 mg al giorno",
+   "90 mg, poi 180 mg al giorno"
+  ],
+  "corretta": 0,
+  "spiegazione": "Ticagrelor 180 mg di carico, poi 90 mg due volte al giorno, indipendentemente dalla strategia invasiva o conservativa (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E22",
+  "area": "SCA - antitrombotici",
+  "difficolta": 3,
+  "domanda": "Prasugrel dopo il carico di 60 mg: in un paziente di 78 anni la dose di mantenimento è:",
+  "opzioni": [
+   "5 mg al giorno",
+   "10 mg al giorno",
+   "20 mg al giorno",
+   "Il prasugrel è vietato sopra i 75 anni"
+  ],
+  "corretta": 0,
+  "spiegazione": "Prasugrel (pazienti naïve agli inibitori P2Y12 che vanno a PCI): carico 60 mg, poi 10 mg/die, ridotti a 5 mg/die se età ≥ 75 anni o peso < 60 kg (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E23",
+  "area": "SCA - antitrombotici",
+  "difficolta": 2,
+  "domanda": "Quando ESC 2023 raccomanda il clopidogrel come inibitore P2Y12?",
+  "opzioni": [
+   "Quando prasugrel o ticagrelor non sono disponibili, non tollerati o controindicati",
+   "Come prima scelta in tutti i pazienti",
+   "Solo nei pazienti sotto i 60 kg",
+   "Mai: non è più raccomandato"
+  ],
+  "corretta": 0,
+  "spiegazione": "Clopidogrel (carico 300-600 mg, poi 75 mg/die) quando prasugrel o ticagrelor non sono disponibili, tollerati o indicati (classe I, livello C). Con la fibrinolisi si associa aspirina e clopidogrel.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E24",
+  "area": "SCA - antitrombotici",
+  "difficolta": 1,
+  "domanda": "Durata standard della doppia terapia antiaggregante dopo SCA, salvo alto rischio emorragico:",
+  "opzioni": [
+   "12 mesi",
+   "1 mese",
+   "3 anni",
+   "Per sempre"
+  ],
+  "corretta": 0,
+  "spiegazione": "Aspirina più inibitore P2Y12 per 12 mesi, salvo alto rischio emorragico (classe I, livello A).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e83.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E25",
+  "area": "SCA - antitrombotici",
+  "difficolta": 3,
+  "domanda": "STEMI candidato a PCI primaria: quale anticoagulante NON è raccomandato?",
+  "opzioni": [
+   "Fondaparinux",
+   "Eparina non frazionata",
+   "Enoxaparina",
+   "Bivalirudina"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il fondaparinux non è raccomandato nello STEMI con PCI primaria (classe III, livello B). È invece raccomandato nelle NSTE-ACS quando l'angiografia non è prevista entro 24 ore (classe I, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E26",
+  "area": "SCA - antitrombotici",
+  "difficolta": 3,
+  "domanda": "STEMI trattato con fibrinolisi: quale anticoagulante è preferito?",
+  "opzioni": [
+   "Enoxaparina ev, poi sottocute",
+   "Fondaparinux per os",
+   "Nessun anticoagulante",
+   "Warfarin"
+  ],
+  "corretta": 0,
+  "spiegazione": "Con la fibrinolisi l'anticoagulante si continua fino alla rivascolarizzazione o per la degenza (fino a 8 giorni); preferita l'enoxaparina ev seguita da sc (classe I, livello A); se non disponibile, eparina non frazionata a dose da peso.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E27",
+  "area": "SCA - ECG",
+  "difficolta": 2,
+  "domanda": "Donna di 55 anni con dolore toracico. Qual è la soglia di sopraslivellamento ST nelle derivazioni V2-V3 indicativa di occlusione coronarica acuta?",
+  "opzioni": [
+   "≥ 1,5 mm",
+   "≥ 2,5 mm",
+   "≥ 0,5 mm",
+   "≥ 3 mm"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nuovo sopraslivellamento al punto J in almeno due derivazioni contigue: in V2-V3 ≥ 2,5 mm negli uomini < 40 anni, ≥ 2 mm negli uomini ≥ 40 anni, ≥ 1,5 mm nelle donne a qualsiasi età; ≥ 1 mm nelle altre derivazioni.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 3.2.1, p. e16.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E28",
+  "area": "SCA - ECG",
+  "difficolta": 3,
+  "domanda": "Sottoslivellamento ST in V1-V3 con onda T terminale positiva. Cosa deve far sospettare?",
+  "opzioni": [
+   "Occlusione coronarica posteriore (spesso circonflessa): registrare V7-V9",
+   "Pericardite",
+   "Ipokaliemia",
+   "Ripolarizzazione precoce benigna"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il sottoslivellamento in V1-V3 (soprattutto con T terminale positiva) e/o il sopraslivellamento in V7-V9 sono altamente indicativi di occlusione posteriore. Va trattato come equivalente di STEMI.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 3.2.1, p. e16.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E29",
+  "area": "SCA - ECG",
+  "difficolta": 3,
+  "domanda": "Sottoslivellamento ST ≥ 1 mm in 6 o più derivazioni con sopraslivellamento in aVR e/o V1, paziente ipoteso. Cosa suggerisce?",
+  "opzioni": [
+   "Ischemia multivasale o ostruzione del tronco comune",
+   "Infarto del ventricolo destro isolato",
+   "Embolia polmonare certa",
+   "Effetto della digossina"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023: questo quadro indica ischemia multivasale o del tronco comune, specie se il paziente è instabile.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 3.2.1, p. e17.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E30",
+  "area": "SCA - ECG",
+  "difficolta": 2,
+  "domanda": "Paziente con dolore fortemente sospetto per ischemia in atto e blocco di branca sinistra (o ritmo da pacemaker). Come va gestito?",
+  "opzioni": [
+   "Come uno STEMI, indipendentemente dal blocco di branca",
+   "Si attende la seconda troponina prima di decidere",
+   "Il blocco di branca esclude l'infarto",
+   "Solo con ECG ripetuto dopo 24 ore"
+  ],
+  "corretta": 0,
+  "spiegazione": "Blocco di branca sinistra, destra o ritmo da pacemaker impediscono di valutare il tratto ST: con segni e sintomi altamente suggestivi di ischemia in atto il paziente va gestito come uno STEMI.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 3.2.1, p. e17.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E31",
+  "area": "SCA - ECG",
+  "difficolta": 3,
+  "domanda": "Onde T bifasiche o profondamente negative in V2-V3 in un paziente ora senza dolore (segno di Wellens). Cosa indicano?",
+  "opzioni": [
+   "Stenosi severa dell'arteria discendente anteriore prossimale",
+   "Iperkaliemia",
+   "Pericardite acuta",
+   "Variante normale senza significato"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il segno di Wellens è fortemente suggestivo di SCA e correla con una stenosi severa della discendente anteriore prossimale.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 3.2.2, p. e17.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E32",
+  "area": "SCA - terapia iniziale",
+  "difficolta": 2,
+  "domanda": "In quale situazione i nitrati NON vanno somministrati?",
+  "opzioni": [
+   "Infarto del ventricolo destro",
+   "Pressione sistolica 150 mmHg con dolore in atto",
+   "Paziente diabetico",
+   "Paziente con NSTEMI e troponina in aumento"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nitrati da evitare con ipotensione, marcata bradicardia o tachicardia, infarto del ventricolo destro, stenosi aortica severa nota, o assunzione di inibitori della fosfodiesterasi-5 nelle ultime 24-48 ore.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 4.2.2.2, p. e23.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E33",
+  "area": "SCA - terapia iniziale",
+  "difficolta": 2,
+  "domanda": "Il dolore toracico scompare dopo nitroglicerina sublinguale. Cosa dice ESC 2023?",
+  "opzioni": [
+   "Non è una prova diagnostica: si ripete l'ECG",
+   "Esclude la sindrome coronarica acuta",
+   "Conferma la sindrome coronarica acuta",
+   "Il paziente può essere dimesso"
+  ],
+  "corretta": 0,
+  "spiegazione": "La riduzione del dolore dopo nitroglicerina può essere fuorviante e non va usata come manovra diagnostica. Si ripete l'ECG: la normalizzazione completa dell'ST insieme alla scomparsa del dolore suggerisce uno spasmo coronarico.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 4.2.2.2, p. e23.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E34",
+  "area": "SCA - terapia iniziale",
+  "difficolta": 2,
+  "domanda": "Morfina ev per il dolore toracico severo: quale effetto indesiderato segnala ESC 2023?",
+  "opzioni": [
+   "Rallenta l'assorbimento e l'effetto degli antiaggreganti P2Y12 orali",
+   "Causa sempre ipertensione",
+   "Aumenta l'area di infarto in tutti i pazienti",
+   "È controindicata con l'aspirina"
+  ],
+  "corretta": 0,
+  "spiegazione": "Gli oppioidi ev (es. morfina 5-10 mg) vanno considerati per il dolore severo (classe IIa, livello C), ma possono causare nausea e vomito e ritardare assorbimento ed effetto degli inibitori P2Y12 orali.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 4.2.2.3, p. e23-e24.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E35",
+  "area": "SCA - terapia iniziale",
+  "difficolta": 3,
+  "domanda": "Beta-bloccante ev (preferibilmente metoprololo) alla presentazione: in quale paziente va considerato?",
+  "opzioni": [
+   "STEMI candidato a PCI primaria, senza scompenso, con PAS > 120 mmHg",
+   "Ogni sospetta NSTE-ACS in triage",
+   "STEMI con shock cardiogeno",
+   "STEMI con bradicardia e blocco AV"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023 (classe IIa, livello A): metoprololo ev da considerare nello STEMI candidato a PCI primaria senza segni di scompenso acuto, con PAS > 120 mmHg e senza controindicazioni; riduce l'incidenza di FV. Non è stato studiato nelle sospette NSTE-ACS.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Sez. 4.2.2.4 e Tabella 3 delle raccomandazioni, p. e24.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E36",
+  "area": "SCA - procedure",
+  "difficolta": 1,
+  "domanda": "Accesso arterioso standard per la coronarografia nella SCA:",
+  "opzioni": [
+   "Radiale",
+   "Femorale",
+   "Brachiale",
+   "Indifferente"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'accesso radiale è l'approccio standard salvo impedimenti procedurali (classe I, livello A): meno sanguinamenti nel sito di puntura.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e85.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E37",
+  "area": "SCA - complicanze",
+  "difficolta": 2,
+  "domanda": "SCA con shock cardiogeno senza complicanze meccaniche: il contropulsatore aortico (IABP) di routine è:",
+  "opzioni": [
+   "Non raccomandato",
+   "Raccomandato a tutti",
+   "Raccomandato prima della coronarografia",
+   "Raccomandato solo nelle donne"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nello shock cardiogeno: coronarografia immediata e PCI dell'arteria colpevole (classe I, livello B); IABP di routine non raccomandato senza complicanze meccaniche (classe III, livello B).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e85.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E38",
+  "area": "SCA - arresto",
+  "difficolta": 2,
+  "domanda": "Paziente rianimato da arresto cardiaco, emodinamicamente stabile, senza sopraslivellamento ST persistente. Coronarografia immediata?",
+  "opzioni": [
+   "Non è raccomandata di routine",
+   "Sì, sempre entro 2 ore",
+   "Sì, solo se il ritmo iniziale era FV",
+   "Sì, prima di qualsiasi altro esame"
+  ],
+  "corretta": 0,
+  "spiegazione": "Con ST sopraslivellato persistente dopo arresto si fa PCI primaria (classe I, livello B). Senza ST e con paziente stabile l'angiografia immediata di routine non è raccomandata (classe III, livello A).",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e84-e85.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E39",
+  "area": "SCA - complicanze",
+  "difficolta": 3,
+  "domanda": "Fibrillazione atriale rapida in SCA con scompenso acuto, senza ipotensione: quale farmaco ev per controllare la frequenza?",
+  "opzioni": [
+   "Amiodarone",
+   "Beta-bloccante",
+   "Verapamil",
+   "Adenosina"
+  ],
+  "corretta": 0,
+  "spiegazione": "ESC 2023: beta-bloccante ev se non ci sono scompenso acuto né ipotensione; amiodarone ev se c'è scompenso acuto senza ipotensione (entrambi classe I, livello C). Cardioversione elettrica immediata se instabile.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e86.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "E40",
+  "area": "SCA - prevenzione",
+  "difficolta": 2,
+  "domanda": "Obiettivo di colesterolo LDL dopo sindrome coronarica acuta secondo ESC 2023:",
+  "opzioni": [
+   "< 55 mg/dL con riduzione di almeno il 50% dal basale",
+   "< 100 mg/dL",
+   "< 130 mg/dL",
+   "Nessun obiettivo, conta solo la statina"
+  ],
+  "corretta": 0,
+  "spiegazione": "Statina ad alta intensità il prima possibile, indipendentemente dai valori iniziali; obiettivo LDL < 55 mg/dL (1,4 mmol/L) con riduzione ≥ 50% (classe I, livello A). Se non raggiunto: ezetimibe, poi inibitore PCSK9.",
+  "fonte": "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (Byrne RA et al., Eur Heart J 2023;44:3720-3826). Versione italiana ufficiale: G Ital Cardiol 2024;25(2 Suppl 2):e1-e112. Tabella 9, p. e87.",
+  "link": "https://doi.org/10.1093/eurheartj/ehad191"
+ },
+ {
+  "codice": "R01",
+  "area": "ALS - defibrillazione",
+  "difficolta": 2,
+  "domanda": "Con il defibrillatore in modalità manuale non riesci a riconoscere il ritmo entro 5 secondi. Cosa raccomanda ERC 2025?",
+  "opzioni": [
+   "Riprendere le compressioni e passare alla modalità DAE",
+   "Prolungare l'analisi fino a 15 secondi",
+   "Erogare comunque uno shock",
+   "Controllare il polso carotideo per 10 secondi"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il ritmo va identificato e la decisione sullo shock presa entro 5 secondi; se non ci si riesce si riprendono le compressioni e si lascia analizzare il dispositivo in modalità DAE.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 6, 12, 31.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R02",
+  "area": "ALS - defibrillazione",
+  "difficolta": 2,
+  "domanda": "Monitor: non sei sicuro se si tratti di FV fine o di asistolia. Cosa indica ERC 2025?",
+  "opzioni": [
+   "Erogare lo shock",
+   "Non defibrillare e trattare come asistolia",
+   "Aumentare il guadagno e attendere 1 minuto",
+   "Somministrare atropina"
+  ],
+  "corretta": 0,
+  "spiegazione": "Cambio rispetto al 2015: la FV va defibrillata a qualsiasi ampiezza, anche molto fine; nel dubbio tra FV fine e asistolia si eroga lo shock.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 7, 13, 31.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R03",
+  "area": "ALS - intraospedaliero",
+  "difficolta": 1,
+  "domanda": "Arresto in reparto con ritmo defibrillabile: entro quanto dovrebbe arrivare il primo shock secondo ERC 2025?",
+  "opzioni": [
+   "Entro 3 minuti",
+   "Entro 10 minuti",
+   "Entro 15 minuti, all'arrivo del team",
+   "Dopo 5 cicli di RCP"
+  ],
+  "corretta": 0,
+  "spiegazione": "In ospedale la defibrillazione dei ritmi defibrillabili dovrebbe avvenire in meno di 3 minuti: chi è presente applica le placche e accende il DAE senza attendere il team.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 11; Fig. 3 p. 25.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R04",
+  "area": "ALS - vie aeree",
+  "difficolta": 2,
+  "domanda": "Presidio sovraglottico durante la RCP: quale preferisce ERC 2025?",
+  "opzioni": [
+   "i-gel rispetto al tubo laringeo",
+   "Tubo laringeo rispetto all'i-gel",
+   "Maschera laringea classica gonfiabile",
+   "Indifferente, nessuna preferenza"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC 2025 indica l'i-gel come preferibile al tubo laringeo. Se la perdita d'aria rende la ventilazione inefficace si torna al 30:2.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 7, 15, 43.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R05",
+  "area": "ALS - vie aeree",
+  "difficolta": 3,
+  "domanda": "Chi dovrebbe intubare durante la RCP secondo ERC 2025?",
+  "opzioni": [
+   "Solo operatori con tasso di successo superiore al 95% entro due tentativi, con capnografia",
+   "Chiunque abbia fatto un corso ALS",
+   "Solo l'anestesista, mai altri",
+   "Nessuno: in RCP l'intubazione è vietata"
+  ],
+  "corretta": 0,
+  "spiegazione": "Intubazione solo da operatori con alto tasso di successo (consenso: > 95% entro due tentativi), con capnografia continua; videolaringoscopia preferibile; pausa delle compressioni < 5 secondi; si può rimandare dopo il ROSC.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 15, 47-48.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R06",
+  "area": "ALS - vie aeree",
+  "difficolta": 3,
+  "domanda": "Paziente intubato in RCP collegato al ventilatore meccanico. Impostazioni indicate da ERC 2025:",
+  "opzioni": [
+   "Volume corrente 6-8 mL/kg di peso ideale, 10 atti/min, FiO2 massima",
+   "Volume corrente 10-12 mL/kg, 20 atti/min, FiO2 0,4",
+   "PEEP 15 cmH2O e trigger attivo",
+   "Solo ventilazione manuale, il ventilatore è vietato"
+  ],
+  "corretta": 0,
+  "spiegazione": "Ventilatore in RCP: volume corrente 6-8 mL/kg di peso ideale (o torace che si solleva), frequenza 10/min, FiO2 massima, tempo inspiratorio circa 1-1,5 s, PEEP 0-5 cmH2O, trigger disattivato.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 7-8, 15, 46.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R07",
+  "area": "ALS - vie aeree",
+  "difficolta": 3,
+  "domanda": "Impossibile ventilare e intubare (fallimento delle strategie standard). Cosa raccomanda ERC 2025?",
+  "opzioni": [
+   "Cricotiroidotomia chirurgica con tecnica bisturi-bougie da operatori addestrati",
+   "Altri 5 tentativi di intubazione",
+   "Ventilazione passiva in ossigeno",
+   "Pressione cricoidea e attesa"
+  ],
+  "corretta": 0,
+  "spiegazione": "In caso di fallimento: accesso chirurgico frontale al collo (eFONA) con tecnica bisturi-bougie, da operatori addestrati. La pressione cricoidea non è raccomandata.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 15, 48-49.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R08",
+  "area": "ALS - defibrillazione",
+  "difficolta": 1,
+  "domanda": "Posizione antero-laterale delle placche: dove va la placca apicale?",
+  "opzioni": [
+   "Sulla linea ascellare media sinistra, sotto l'ascella",
+   "Sul capezzolo sinistro",
+   "Sotto la clavicola sinistra",
+   "Sullo sterno"
+  ],
+  "corretta": 0,
+  "spiegazione": "Una placca sotto la clavicola destra, a destra dello sterno; l'altra sulla linea ascellare media sinistra, sotto l'ascella. ERC 2025 insiste sulla posizione laterale corretta della placca apicale.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 33 (Fig. 4).",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R09",
+  "area": "ALS - defibrillazione",
+  "difficolta": 3,
+  "domanda": "Defibrillatore a onda bifasica PULSATA: energia del primo shock secondo ERC 2025?",
+  "opzioni": [
+   "130-150 J",
+   "Almeno 200 J",
+   "360 J",
+   "50 J"
+  ],
+  "corretta": 0,
+  "spiegazione": "Bifasica rettilinea o esponenziale troncata: almeno 150 J. Bifasica pulsata: 130-150 J. Se il tipo di dispositivo è ignoto: energia massima per tutti gli shock.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 14, 37.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R10",
+  "area": "ALS - defibrillazione",
+  "difficolta": 2,
+  "domanda": "La FV ricompare dopo uno shock che l'aveva interrotta. Per gli shock successivi:",
+  "opzioni": [
+   "Aumentare l'energia se il defibrillatore lo consente",
+   "Ridurre l'energia",
+   "Usare sempre 150 J",
+   "Non defibrillare più, solo farmaci"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nella FV recidivante (oltre il 50% dei casi dopo un primo shock efficace) ERC 2025 indica di aumentare l'energia, se possibile.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 38.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R11",
+  "area": "ALS - defibrillazione",
+  "difficolta": 3,
+  "domanda": "Doppia defibrillazione sequenziale (due defibrillatori) nella FV refrattaria:",
+  "opzioni": [
+   "Non raccomandata di routine",
+   "Raccomandata dopo il 3° shock",
+   "Raccomandata come prima scelta",
+   "Raccomandata solo con piastre manuali"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nella FV refrattaria: verificare posizione delle placche, cambiare vettore (antero-posteriore), nuovo set di placche, energia massima, cause reversibili. La doppia defibrillazione sequenziale non è raccomandata di routine.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 7, 14, 39.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R12",
+  "area": "ALS - farmaci",
+  "difficolta": 2,
+  "domanda": "Calcio e bicarbonato durante l'arresto cardiaco secondo ERC 2025:",
+  "opzioni": [
+   "Non di routine, solo in indicazioni specifiche",
+   "Calcio a tutti dopo il 3° shock",
+   "Bicarbonato 50 mmol ogni 10 minuti",
+   "Entrambi nella PEA"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC 2025: né calcio né bicarbonato vanno dati di routine; restano solo per indicazioni molto specifiche (es. iperkaliemia, alcune intossicazioni) trattate nelle Circostanze speciali.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 8, 16, 53.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R13",
+  "area": "ALS - RCP guidata",
+  "difficolta": 3,
+  "domanda": "RCP guidata dalla fisiologia in area critica (linea arteriosa e capnografia). Quali obiettivi indica ERC 2025?",
+  "opzioni": [
+   "Pressione diastolica ≥ 30 mmHg ed EtCO2 ≥ 25 mmHg",
+   "Pressione sistolica ≥ 120 mmHg ed EtCO2 ≥ 45 mmHg",
+   "Pressione media ≥ 90 mmHg",
+   "EtCO2 ≤ 10 mmHg"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nei contesti altamente specialistici gli obiettivi ERC sono pressione diastolica ≥ 30 mmHg ed EtCO2 ≥ 25 mmHg (3,3 kPa). Le soglie AHA citate nel testo sono diverse.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 8, 16, 55.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R14",
+  "area": "ALS - RCP guidata",
+  "difficolta": 3,
+  "domanda": "Paziente monitorizzato con linea arteriosa, polso presente ma pressione in caduta. Quando iniziare le compressioni?",
+  "opzioni": [
+   "Se la sistolica scende e resta sotto 50 mmHg nonostante il trattamento",
+   "Solo se il monitor mostra asistolia",
+   "Se la sistolica scende sotto 90 mmHg",
+   "Solo dopo aver perso il polso carotideo per 1 minuto"
+  ],
+  "corretta": 0,
+  "spiegazione": "In ambiente altamente monitorizzato ERC 2025 indica di iniziare le compressioni se la PAS scende e resta < 50 mmHg nonostante gli interventi.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 8, 16, 54.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R15",
+  "area": "ALS - capnografia",
+  "difficolta": 2,
+  "domanda": "Durante la RCP l'EtCO2 sale bruscamente. Cosa fare?",
+  "opzioni": [
+   "Sospettare il ROSC ma non fermare le compressioni solo per questo",
+   "Fermare subito le compressioni",
+   "Ridurre la frequenza delle ventilazioni a 4/min",
+   "Somministrare adrenalina"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'EtCO2 può triplicare al ROSC e salire anche 10 minuti prima del polso, ma non c'è una soglia standard: ci si ferma per analizzare solo con una combinazione di segni clinici e fisiologici.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 13, 16, 56.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R16",
+  "area": "ALS - capnografia",
+  "difficolta": 2,
+  "domanda": "Paziente monitorizzato in terapia intensiva: improvvisa caduta dell'EtCO2. Cosa può indicare?",
+  "opzioni": [
+   "Arresto cardiaco o gittata molto bassa",
+   "Iperventilazione volontaria",
+   "Miglioramento della perfusione",
+   "Sempre un artefatto"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC 2025: in ambiente monitorizzato un'improvvisa caduta dell'EtCO2 può segnalare un arresto o una gittata molto ridotta.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 8, 16.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R17",
+  "area": "ALS - sicurezza",
+  "difficolta": 2,
+  "domanda": "Defibrillare mentre un collega continua le compressioni manuali indossando i guanti:",
+  "opzioni": [
+   "Non è raccomandato: i guanti comuni non garantiscono isolamento",
+   "È raccomandato per ridurre le pause",
+   "È sicuro con guanti in nitrile",
+   "È obbligatorio nella FV refrattaria"
+  ],
+  "corretta": 0,
+  "spiegazione": "La defibrillazione 'hands-on' non è raccomandata: solo guanti isolanti certificati di classe 1 darebbero isolamento. Con un compressore meccanico invece lo shock può essere erogato senza fermarlo.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 13, 36.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R18",
+  "area": "ALS - compressioni meccaniche",
+  "difficolta": 3,
+  "domanda": "Paziente con compressore meccanico in funzione: come si eroga lo shock?",
+  "opzioni": [
+   "Si può erogare senza fermare il compressore meccanico",
+   "Si deve sempre staccare il dispositivo",
+   "Si sospendono le compressioni per 10 secondi",
+   "Non si può defibrillare con il dispositivo applicato"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC 2025: lo shock è possibile senza interrompere le compressioni meccaniche, mentre non si defibrilla durante le compressioni manuali.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 13.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R19",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 2,
+  "domanda": "Tra i segni di instabilità delle aritmie peri-arresto ERC 2025 include anche:",
+  "opzioni": [
+   "La fase immediatamente successiva al ROSC",
+   "Febbre sopra 38 °C",
+   "Frequenza cardiaca sopra 100/min",
+   "Età superiore a 80 anni"
+  ],
+  "corretta": 0,
+  "spiegazione": "Segni avversi: shock, sincope, ischemia miocardica, insufficienza cardiaca grave, oppure il periodo immediatamente dopo il ROSC.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 17, Fig. 8-9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R20",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 2,
+  "domanda": "Torsione di punta (TV polimorfa con QT lungo), paziente con polso: trattamento farmacologico?",
+  "opzioni": [
+   "Magnesio solfato 2 g ev in 10 minuti, evitando l'amiodarone",
+   "Amiodarone 300 mg ev",
+   "Adenosina 6 mg",
+   "Verapamil 5 mg"
+  ],
+  "corretta": 0,
+  "spiegazione": "Magnesio 2 g (8 mmol) ev in 10 minuti, ripetibile una volta; correggere potassio e magnesio; considerare isoprenalina o pacing per aumentare la frequenza; evitare l'amiodarone che allunga il QT.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 61, 65; Fig. 8, p. 63 (evitare amiodarone).",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R21",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 1,
+  "domanda": "Tachicardia sinusale a 130/min in un paziente con febbre. Cosa dice ERC 2025?",
+  "opzioni": [
+   "Si tratta la causa, non con antiaritmici né cardioversione",
+   "Cardioversione sincronizzata",
+   "Adenosina 6 mg",
+   "Amiodarone 300 mg"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'algoritmo delle tachicardie non si applica alla tachicardia sinusale: si cerca e si tratta la causa.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 62, Fig. 8.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R22",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 2,
+  "domanda": "Come si esegue la manovra di Valsalva modificata raccomandata da ERC 2025?",
+  "opzioni": [
+   "Soffiare in una siringa da 10 mL fino a muovere lo stantuffo, poi supino con gambe sollevate",
+   "Massaggio del seno carotideo bilaterale",
+   "Pressione sui bulbi oculari",
+   "Immersione del viso in acqua fredda per 1 minuto"
+  ],
+  "corretta": 0,
+  "spiegazione": "Valsalva modificata: il paziente soffia in una siringa da 10 mL con forza sufficiente a muovere lo stantuffo, poi viene messo supino con le gambe sollevate.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 65.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R23",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 2,
+  "domanda": "Flutter atriale instabile: energia iniziale della cardioversione sincronizzata secondo ERC 2025?",
+  "opzioni": [
+   "70-120 J, poi incrementi graduali",
+   "Energia massima subito",
+   "360 J",
+   "20 J"
+  ],
+  "corretta": 0,
+  "spiegazione": "Flutter e TPSV: 70-120 J, poi incrementi graduali. Fibrillazione atriale: energia massima del defibrillatore. TV con polso: 120-150 J.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 17, 66-67.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R24",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 3,
+  "domanda": "Bradicardia instabile, atropina inefficace e pacing non ancora disponibile. Come si esegue il pacing percussivo?",
+  "opzioni": [
+   "Colpi ritmici a pugno chiuso sul margine inferiore sinistro dello sterno, 50-70 al minuto",
+   "Un solo pugno precordiale",
+   "Compressioni toraciche a 100-120/min",
+   "Colpi sul dorso tra le scapole"
+  ],
+  "corretta": 0,
+  "spiegazione": "Ponte al pacing elettrico: colpi a pugno chiuso sul margine inferiore sinistro dello sterno a 50-70/min. L'efficacia non è dimostrata ed è doloroso: analgesia se il paziente è cosciente.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 18, 67.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R25",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 3,
+  "domanda": "Bradicardia grave da sovradosaggio di beta-bloccanti o calcio-antagonisti: quale farmaco cita ERC 2025?",
+  "opzioni": [
+   "Glucagone 3-10 mg ev in 1-2 minuti, poi infusione",
+   "Adenosina",
+   "Amiodarone",
+   "Magnesio"
+  ],
+  "corretta": 0,
+  "spiegazione": "Glucagone 3-10 mg ev in 1-2 minuti, poi 2-5 mg/h se efficace.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 66, Fig. 9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R26",
+  "area": "Aritmie peri-arresto",
+  "difficolta": 2,
+  "domanda": "Bradicardia con segni avversi non risolta dall'atropina, in attesa del pacing. Quali infusioni indica ERC 2025?",
+  "opzioni": [
+   "Isoprenalina 5 mcg/min o adrenalina 2-10 mcg/min",
+   "Adrenalina 1 mg ogni 3 minuti in bolo",
+   "Noradrenalina 1 mg in bolo",
+   "Amiodarone 900 mg/24 h"
+  ],
+  "corretta": 0,
+  "spiegazione": "Misure temporanee: atropina fino a 3 mg, isoprenalina 5 mcg/min, adrenalina 2-10 mcg/min, farmaci alternativi; e/o pacing transcutaneo, chiamando l'esperto per il transvenoso.",
+  "fonte": "Linee guida ERC 2025 - Cap. 5 Advanced Life Support per adulti, traduzione italiana IRC. Cap. 5, p. 18, Fig. 9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/07/CAPITOLO_5-ALS.pdf"
+ },
+ {
+  "codice": "R27",
+  "area": "Post-ROSC",
+  "difficolta": 2,
+  "domanda": "Subito dopo il ROSC, prima che saturazione o emogas siano affidabili, quale ossigeno?",
+  "opzioni": [
+   "100% (o il massimo disponibile), poi titolare a SpO2 94-98%",
+   "Aria ambiente",
+   "Ossigeno al 28%",
+   "Ossigeno solo se SpO2 < 85%"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC-ESICM 2025: ossigeno al 100% finché SpO2 o PaO2 non sono misurabili in modo affidabile, poi titolazione per SpO2 94-98% o PaO2 75-100 mmHg.",
+  "fonte": "Linee guida ERC-ESICM 2025 - Adult post-resuscitation care (Resuscitation 2025), versione originale. Racc. su ossigenazione, p. 4, 11.",
+  "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext"
+ },
+ {
+  "codice": "R28",
+  "area": "Post-ROSC",
+  "difficolta": 3,
+  "domanda": "Paziente in coma dopo ROSC, senza sopraslivellamento ST e senza segni evidenti di causa cardiaca. Cosa indica ERC-ESICM 2025?",
+  "opzioni": [
+   "TC total body (con angio-TC polmonare) prima di decidere la coronarografia",
+   "Coronarografia immediata in tutti i casi",
+   "Nessun esame fino a 72 ore",
+   "Solo ecografia addominale"
+  ],
+  "corretta": 0,
+  "spiegazione": "Senza ST sopraslivellato e senza segni chiari di causa cardiaca, la TC whole-body immediata cerca cause trattabili (embolia polmonare, emorragie) prima di decidere sulla coronarografia.",
+  "fonte": "Linee guida ERC-ESICM 2025 - Adult post-resuscitation care (Resuscitation 2025), versione originale. p. 4, 10.",
+  "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext"
+ },
+ {
+  "codice": "R29",
+  "area": "Post-ROSC",
+  "difficolta": 2,
+  "domanda": "Dopo il ROSC il paziente ha una temperatura di 35 °C (ipotermia lieve). Cosa raccomanda ERC-ESICM 2025?",
+  "opzioni": [
+   "Non riscaldarlo attivamente fino alla normotermia",
+   "Riscaldarlo subito a 37 °C",
+   "Raffreddarlo a 33 °C con liquidi freddi",
+   "Somministrare antipiretici"
+  ],
+  "corretta": 0,
+  "spiegazione": "Con ipotermia lieve (32-36 °C) dopo ROSC non si riscalda attivamente; l'obiettivo è prevenire la febbre. Sconsigliate le infusioni rapide di grandi volumi di liquidi freddi in preospedaliero.",
+  "fonte": "Linee guida ERC-ESICM 2025 - Adult post-resuscitation care (Resuscitation 2025), versione originale. p. 7.",
+  "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext"
+ },
+ {
+  "codice": "R30",
+  "area": "Post-ROSC",
+  "difficolta": 3,
+  "domanda": "Intervallo di potassio raccomandato dopo il ROSC:",
+  "opzioni": [
+   "4,0-4,5 mmol/L",
+   "3,0-3,5 mmol/L",
+   "5,0-5,5 mmol/L",
+   "Nessun intervallo, non si controlla"
+  ],
+  "corretta": 0,
+  "spiegazione": "Evitare sia ipo che iperkaliemia mantenendo il potassio tra 4,0 e 4,5 mmol/L. L'iperkaliemia è frequente subito dopo l'arresto.",
+  "fonte": "Linee guida ERC-ESICM 2025 - Adult post-resuscitation care (Resuscitation 2025), versione originale. p. 15.",
+  "link": "https://www.resuscitationjournal.com/article/S0300-9572(25)00321-1/fulltext"
+ },
+ {
+  "codice": "R31",
+  "area": "BLS adulto",
+  "difficolta": 2,
+  "domanda": "Quale frazione di compressioni toraciche (tempo di compressione sul tempo totale di RCP) indica ERC 2025?",
+  "opzioni": [
+   "La più alta possibile, almeno il 60%",
+   "Almeno il 30%",
+   "Esattamente il 50%",
+   "Non c'è un obiettivo"
+  ],
+  "corretta": 0,
+  "spiegazione": "La frazione di compressioni deve essere la più alta possibile e almeno del 60%. Precaricare il defibrillatore durante le compressioni aiuta ad aumentarla.",
+  "fonte": "Linee guida ERC 2025 - Cap. 4 Basic Life Support adulto, traduzione italiana IRC. Cap. 4, p. 21.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf"
+ },
+ {
+  "codice": "R32",
+  "area": "BLS adulto",
+  "difficolta": 1,
+  "domanda": "Quanto può durare al massimo l'interruzione delle compressioni per dare le 2 ventilazioni?",
+  "opzioni": [
+   "Non oltre 10 secondi",
+   "Fino a 20 secondi",
+   "Fino a 30 secondi",
+   "Non ci sono limiti"
+  ],
+  "corretta": 0,
+  "spiegazione": "Le due insufflazioni non devono interrompere le compressioni per più di 10 secondi.",
+  "fonte": "Linee guida ERC 2025 - Cap. 4 Basic Life Support adulto, traduzione italiana IRC. Cap. 4, p. 25.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/02/CAPITOLO_4-BLS-ADULTO.pdf"
+ },
+ {
+  "codice": "R33",
+  "area": "Circostanze speciali",
+  "difficolta": 2,
+  "domanda": "Secondo ERC 2025, da quale valore di potassio l'iperkaliemia è definita severa?",
+  "opzioni": [
+   "≥ 6,5 mmol/L",
+   "≥ 5,5 mmol/L",
+   "≥ 6,0 mmol/L",
+   "≥ 8,0 mmol/L"
+  ],
+  "corretta": 0,
+  "spiegazione": "Lieve 5,5-5,9; moderata 6,0-6,4; severa ≥ 6,5 mmol/L (trattamento in emergenza). La moderata con alterazioni ECG si tratta come severa.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 29, Fig. 2 p. 9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "R34",
+  "area": "Circostanze speciali",
+  "difficolta": 3,
+  "domanda": "Iperkaliemia con alterazioni ECG in un paziente NON in arresto: dose di calcio indicata da ERC 2025?",
+  "opzioni": [
+   "Calcio gluconato 10% 30 mL ev in 10 minuti (oppure calcio cloruro 10% 10 mL in 5 minuti)",
+   "Calcio gluconato 10% 5 mL ev",
+   "Calcio cloruro 10% 50 mL in bolo",
+   "Il calcio non è indicato"
+  ],
+  "corretta": 0,
+  "spiegazione": "Calcio ev 6,8 mmol: calcio gluconato 10% 30 mL in 10 minuti, oppure calcio cloruro 10% 10 mL in 5 minuti (quest'ultimo indicato in arresto o peri-arresto). Registrare l'ECG prima e dopo.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, Fig. 2, p. 9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "R35",
+  "area": "Circostanze speciali",
+  "difficolta": 2,
+  "domanda": "Iperkaliemia severa: schema insulina-glucosio di ERC 2025?",
+  "opzioni": [
+   "10 U di insulina rapida con 25 g di glucosio ev in 15-30 minuti",
+   "50 U di insulina in bolo senza glucosio",
+   "Solo glucosio 50 g",
+   "1 U/kg di insulina sottocute"
+  ],
+  "corretta": 0,
+  "spiegazione": "10 unità di insulina rapida più 25 g di glucosio in 15-30 minuti; se la glicemia prima del trattamento era < 126 mg/dL, glucosio 10% a 50 mL/h per 5 ore. Misurare la glicemia prima e controllarla dopo.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, Fig. 2, p. 8-9.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T01",
+  "area": "Politrauma - valutazione",
+  "difficolta": 1,
+  "domanda": "Politraumatizzato con emorragia esterna massiva da un arto. Cosa viene per primo nella valutazione primaria?",
+  "opzioni": [
+   "Il controllo dell'emorragia catastrofica, prima della via aerea (cABCDE / xABCDE)",
+   "La via aerea (A), sempre per prima",
+   "La valutazione neurologica (D)",
+   "L'esposizione completa (E)"
+  ],
+  "corretta": 0,
+  "spiegazione": "Le fonti attuali anticipano il controllo dell'emorragia catastrofica: cABCDE nel manuale ETC (<C>ABCDE nella linea guida europea), xABCDE nell'ATLS 11a edizione.",
+  "fonte": "Linea guida europea sull'emorragia nel trauma (Rossaint 2023, Crit Care 2023;27:80); ATLS 11a ed.; ETC European Trauma Course v5. Rossaint 2023, razionale racc. 5; ATLS 11 cap. 3 p. 38; ETC v5 cap. 1.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T02",
+  "area": "Arresto traumatico",
+  "difficolta": 2,
+  "domanda": "Arresto cardiaco traumatico: qual è la causa reversibile più frequente secondo ERC 2025?",
+  "opzioni": [
+   "Emorragia non controllata",
+   "Pneumotorace iperteso",
+   "Tamponamento cardiaco",
+   "Ipotermia"
+  ],
+  "corretta": 0,
+  "spiegazione": "Cause reversibili del TCA: emorragia non controllata 48%, pneumotorace iperteso 13%, asfissia 13%, tamponamento 10%.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 50.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T03",
+  "area": "Arresto traumatico",
+  "difficolta": 3,
+  "domanda": "Ritmo di presentazione più frequente nell'arresto cardiaco traumatico:",
+  "opzioni": [
+   "PEA (circa due terzi dei casi)",
+   "Fibrillazione ventricolare",
+   "Tachicardia ventricolare senza polso",
+   "Bradicardia sinusale"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nel TCA: PEA 66%, asistolia 30%, FV solo 4%. Spesso è una pseudo-PEA da ipovolemia, tamponamento o pneumotorace.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 50.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T04",
+  "area": "Arresto traumatico",
+  "difficolta": 2,
+  "domanda": "Quando ERC 2025 indica di NON iniziare la rianimazione in un arresto traumatico?",
+  "opzioni": [
+   "Assenza di segni di vita negli ultimi 15 minuti, o lesioni incompatibili con la vita",
+   "Età superiore a 70 anni",
+   "Ritmo di PEA",
+   "Trauma penetrante"
+  ],
+  "corretta": 0,
+  "spiegazione": "Non iniziare se mancano segni di vita da 15 minuti o con traumi incompatibili con la vita (decapitazione, lesione cardiaca massiva, trauma cranico con perdita di tessuto cerebrale).",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 50.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T05",
+  "area": "Arresto traumatico",
+  "difficolta": 2,
+  "domanda": "Quando ERC 2025 indica di considerare l'interruzione della rianimazione nel TCA?",
+  "opzioni": [
+   "Nessun ROSC entro 20 minuti dopo la correzione delle cause reversibili",
+   "Dopo 10 minuti di RCP nel trauma chiuso",
+   "Dopo 5 minuti di asistolia",
+   "Al primo riscontro di PEA"
+  ],
+  "corretta": 0,
+  "spiegazione": "ERC 2025: interrompere se non c'è ROSC entro 20 minuti dalla correzione delle cause reversibili, o se in PEA l'ecografia non mostra attività cardiaca dopo 20 minuti.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 50.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T06",
+  "area": "Arresto traumatico",
+  "difficolta": 3,
+  "domanda": "Toracotomia resuscitativa nel TCA: quali condizioni richiede l'algoritmo ERC 2025?",
+  "opzioni": [
+   "Competenze, attrezzatura, ambiente adatto e tempo trascorso inferiore a 15 minuti",
+   "Solo la presenza di un chirurgo",
+   "Sempre, in ogni arresto traumatico",
+   "Solo nel trauma chiuso dell'addome"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il riquadro dell'algoritmo TCA chiede: competenze? equipaggiamento? ambiente? tempo trascorso < 15 minuti? Indicazione tipica: tamponamento da trauma penetrante del torace.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, Fig. 9, p. 19; p. 53-54.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T07",
+  "area": "Arresto traumatico",
+  "difficolta": 3,
+  "domanda": "Tamponamento cardiaco da trauma penetrante in arresto: che ruolo ha la pericardiocentesi con ago secondo ERC 2025?",
+  "opzioni": [
+   "Limitato ai centri senza chirurgia subito disponibile",
+   "È la prima scelta in tutti i centri",
+   "Va fatta prima di ogni compressione",
+   "Non è mai indicata"
+  ],
+  "corretta": 0,
+  "spiegazione": "Chi ha competenze, attrezzatura e ambiente esegue la toracotomia resuscitativa immediata; la pericardiocentesi con ago ha un ruolo limitato ai centri non traumatologici dove la chirurgia non è disponibile.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 53.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T08",
+  "area": "Politrauma - emorragia",
+  "difficolta": 2,
+  "domanda": "Frattura di bacino con shock emorragico e vie aeree stabili. Quale priorità indica l'algoritmo ERC 2025?",
+  "opzioni": [
+   "Contenzione pelvica e trasferimento rapido, senza perdere tempo in manovre sulle vie aeree",
+   "Intubazione orotracheale prima di tutto",
+   "TC total body prima della contenzione",
+   "Liquidi a volontà prima di muovere il paziente"
+  ],
+  "corretta": 0,
+  "spiegazione": "Esempio di priorità nella nota della figura TCA: con frattura pelvica, shock emorragico e vie aeree stabili si mette la fascia pelvica e si trasferisce rapidamente al controllo dell'emorragia.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, Fig. 9 (nota), p. 19.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T09",
+  "area": "Politrauma - emorragia",
+  "difficolta": 3,
+  "domanda": "REBOA (pallone di occlusione aortica endovascolare) nell'emorragia sottodiaframmatica secondo ERC 2025:",
+  "opzioni": [
+   "Non raccomandato al di fuori di studi clinici",
+   "Raccomandato in tutti i traumi addominali",
+   "Prima scelta prima della fascia pelvica",
+   "Raccomandato in preospedaliero"
+  ],
+  "corretta": 0,
+  "spiegazione": "L'occlusione aortica è un'ultima istanza; ERC non raccomanda il REBOA fuori dagli studi (UK-REBOA: possibile aumento di mortalità).",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 52-54.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T10",
+  "area": "Arresto traumatico",
+  "difficolta": 2,
+  "domanda": "Ventilazione a pressione positiva nel paziente traumatizzato con compromissione circolatoria: cosa raccomanda ERC 2025?",
+  "opzioni": [
+   "Volumi correnti bassi, PEEP minima, capnografia per la normocapnia",
+   "Volumi alti per reclutare il polmone",
+   "PEEP alta per ridurre il sanguinamento",
+   "Iperventilazione per tutti"
+  ],
+  "corretta": 0,
+  "spiegazione": "La ventilazione a pressione positiva riduce il ritorno venoso, peggiora il tamponamento e può rendere iperteso uno pneumotorace semplice: bassi volumi, PEEP minima, normocapnia.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 53.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T11",
+  "area": "Politrauma - emorragia",
+  "difficolta": 2,
+  "domanda": "Ipotensione permissiva dopo ROSC nel trauma, secondo ERC 2025:",
+  "opzioni": [
+   "Pressione sufficiente a mantenere il polso radiale, per non più di 60 minuti",
+   "PAS 140 mmHg fin da subito",
+   "Nessun limite di tempo",
+   "Indicata soprattutto nel trauma cranico grave"
+  ],
+  "corretta": 0,
+  "spiegazione": "Damage control resuscitation: pressione che mantenga il polso radiale, non oltre 60 minuti, con cautela nel trauma cranico.",
+  "fonte": "Linee guida ERC 2025 - Cap. 6 Circostanze speciali nella rianimazione, traduzione italiana IRC. Cap. 6, p. 54.",
+  "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+ },
+ {
+  "codice": "T12",
+  "area": "Politrauma - emorragia",
+  "difficolta": 2,
+  "domanda": "Trauma con emorragia maggiore non ancora controllata, senza trauma cranico: obiettivo pressorio iniziale secondo la linea guida europea?",
+  "opzioni": [
+   "PAS 80-90 mmHg (PAM 50-60)",
+   "PAS 120-140 mmHg",
+   "PAM ≥ 80 mmHg",
+   "PAS 60 mmHg"
+  ],
+  "corretta": 0,
+  "spiegazione": "Strategia di riempimento restrittivo con PAS 80-90 mmHg (PAM 50-60) finché l'emorragia non è fermata, in assenza di lesione cerebrale (grado 1B).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 13.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T13",
+  "area": "Politrauma - trauma cranico",
+  "difficolta": 3,
+  "domanda": "Trauma cranico grave (GCS ≤ 8): obiettivo pressorio secondo la linea guida europea?",
+  "opzioni": [
+   "PAM ≥ 80 mmHg",
+   "PAS 80-90 mmHg",
+   "PAM 50-60 mmHg",
+   "PAS 70 mmHg"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nel trauma cranico grave l'ipotensione permissiva non si applica: mantenere PAM ≥ 80 mmHg (grado 1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 13.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T14",
+  "area": "Politrauma - emorragia",
+  "difficolta": 3,
+  "domanda": "Il riempimento restrittivo non raggiunge la pressione obiettivo. Cosa raccomanda la linea guida europea?",
+  "opzioni": [
+   "Aggiungere noradrenalina ai liquidi",
+   "Raddoppiare i cristalloidi",
+   "Dopamina ad alte dosi",
+   "Accettare qualsiasi pressione"
+  ],
+  "corretta": 0,
+  "spiegazione": "Se la strategia restrittiva non raggiunge l'obiettivo: noradrenalina oltre ai liquidi (grado 1C); dobutamina se c'è disfunzione miocardica (grado 1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 14.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T15",
+  "area": "Politrauma - trauma cranico",
+  "difficolta": 3,
+  "domanda": "Quale soluzione la linea guida europea raccomanda di evitare nel trauma cranico grave?",
+  "opzioni": [
+   "Ringer lattato e altre soluzioni ipotoniche",
+   "Soluzione fisiologica 0,9%",
+   "Cristalloidi bilanciati isotonici",
+   "Emazie concentrate"
+  ],
+  "corretta": 0,
+  "spiegazione": "Nel paziente traumatizzato ipoteso si parte con NaCl 0,9% o cristalloidi bilanciati (1B); le soluzioni ipotoniche come il Ringer lattato vanno evitate nel trauma cranico grave (1B); i colloidi vanno limitati (1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 15.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T16",
+  "area": "Politrauma - trasfusione",
+  "difficolta": 3,
+  "domanda": "Se servono emazie nel trauma con emorragia, quale emoglobina obiettivo indica la linea guida europea?",
+  "opzioni": [
+   "70-90 g/L (7-9 g/dL)",
+   "100-120 g/L",
+   "Oltre 130 g/L",
+   "50-60 g/L"
+  ],
+  "corretta": 0,
+  "spiegazione": "Obiettivo di emoglobina 70-90 g/L se è necessaria la trasfusione di emazie (grado 1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 16.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T17",
+  "area": "Politrauma - valutazione",
+  "difficolta": 2,
+  "domanda": "Quali parametri semplici raccomanda la linea guida europea per stimare la gravità dello shock ipovolemico?",
+  "opzioni": [
+   "Shock index (FC/PAS) e pressione differenziale",
+   "Solo la saturazione",
+   "Solo la temperatura",
+   "La glicemia"
+  ],
+  "corretta": 0,
+  "spiegazione": "Valutare l'emorragia con fisiologia, lesioni, meccanismo e risposta alla rianimazione (1C); usare shock index e/o pressione differenziale per stimare shock e fabbisogno trasfusionale (1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 5.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T18",
+  "area": "Politrauma - valutazione",
+  "difficolta": 2,
+  "domanda": "Quale esame di laboratorio è raccomandato per stimare e monitorare emorragia e ipoperfusione nel trauma?",
+  "opzioni": [
+   "Lattato (in alternativa il deficit di basi)",
+   "PCR",
+   "Troponina",
+   "Creatinina"
+  ],
+  "corretta": 0,
+  "spiegazione": "Il lattato è un test sensibile per stimare e seguire emorragia e ipoperfusione; senza lattato, il deficit di basi è un'alternativa (grado 1B). Anche l'emoglobina va ripetuta: un primo valore normale può mascherare l'emorragia (1B).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 9-10.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T19",
+  "area": "Politrauma - farmaci",
+  "difficolta": 1,
+  "domanda": "Acido tranexamico nel trauma con emorragia secondo la linea guida europea:",
+  "opzioni": [
+   "1 g in 10 minuti, poi 1 g in 8 ore, prima possibile ed entro 3 ore",
+   "1 g in 10 minuti solo dopo il tromboelastogramma",
+   "2 g dopo 6 ore dal trauma",
+   "Solo dopo l'arrivo in sala operatoria"
+  ],
+  "corretta": 0,
+  "spiegazione": "Acido tranexamico appena possibile, anche durante il trasporto, entro 3 ore dal trauma: 1 g in 10 minuti poi 1 g in 8 ore (grado 1A); non si aspetta il test viscoelastico (1B).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 23.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T20",
+  "area": "Politrauma - coagulazione",
+  "difficolta": 3,
+  "domanda": "Emorragia maggiore con fibrinogeno plasmatico ≤ 1,5 g/L: cosa raccomanda la linea guida europea?",
+  "opzioni": [
+   "Concentrato di fibrinogeno o crioprecipitato, dose iniziale suggerita 3-4 g",
+   "Solo plasma fresco congelato",
+   "Vitamina K",
+   "Nessun trattamento"
+  ],
+  "corretta": 0,
+  "spiegazione": "Fibrinogeno o crioprecipitato se l'emorragia è accompagnata da ipofibrinogenemia (Clauss ≤ 1,5 g/L o deficit viscoelastico) (1C); dose iniziale suggerita 3-4 g (2C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 29.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T21",
+  "area": "Politrauma - coagulazione",
+  "difficolta": 2,
+  "domanda": "Calcio nel trauma maggiore e nella trasfusione massiva secondo la linea guida europea:",
+  "opzioni": [
+   "Monitorare il calcio ionizzato e mantenerlo nella norma, correggendo con calcio cloruro",
+   "Non serve mai",
+   "Solo dopo 24 ore",
+   "Calcio gluconato a tutti in bolo prima del sangue"
+  ],
+  "corretta": 0,
+  "spiegazione": "Monitorare e mantenere nella norma il calcio ionizzato, soprattutto in trasfusione massiva (1C); correggere l'ipocalcemia con calcio cloruro (1C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 31.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T22",
+  "area": "Politrauma - emorragia",
+  "difficolta": 1,
+  "domanda": "Sospetta frattura di bacino con emorragia potenzialmente letale in ambito preospedaliero:",
+  "opzioni": [
+   "Applicare una fascia pelvica (pelvic binder)",
+   "Mobilizzare il bacino per valutarne la stabilità",
+   "Attendere la TC prima di ogni intervento",
+   "Mettere il paziente seduto"
+  ],
+  "corretta": 0,
+  "spiegazione": "Fascia pelvica in preospedaliero nella sospetta frattura pelvica con emorragia (1C); chiusura e stabilizzazione dell'anello pelvico il prima possibile se c'è shock (1B).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 20.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T23",
+  "area": "Politrauma - generale",
+  "difficolta": 1,
+  "domanda": "Prevenzione dell'ipotermia nel politrauma:",
+  "opzioni": [
+   "Misure precoci per ridurre la perdita di calore e riscaldare fino alla normotermia",
+   "Lasciare il paziente scoperto per l'esame completo",
+   "Infondere liquidi a temperatura ambiente",
+   "Raffreddare per proteggere il cervello"
+  ],
+  "corretta": 0,
+  "spiegazione": "La linea guida europea raccomanda misure precoci per ridurre la dispersione di calore e riportare il paziente alla normotermia (grado 1C): l'ipotermia peggiora la coagulopatia.",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 18.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T24",
+  "area": "Politrauma - vie aeree",
+  "difficolta": 2,
+  "domanda": "Ventilazione nel politrauma secondo la linea guida europea:",
+  "opzioni": [
+   "Normoventilazione; iperventilazione solo come misura salvavita con segni di erniazione cerebrale",
+   "Iperventilazione di routine nel trauma cranico",
+   "Ipoventilazione permissiva in tutti",
+   "Ossigeno al 100% per 24 ore a tutti"
+  ],
+  "corretta": 0,
+  "spiegazione": "Intubazione senza ritardo con ostruzione, GCS ≤ 8, ipoventilazione o ipossiemia (1B); evitare ipossiemia (1A) e iperossiemia (2B); normoventilazione (1B); iperventilazione solo con segni di erniazione (2C).",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 3.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ },
+ {
+  "codice": "T25",
+  "area": "Politrauma - anticoagulanti",
+  "difficolta": 3,
+  "domanda": "Trauma con emorragia in paziente in terapia con warfarin: come si antagonizza secondo la linea guida europea?",
+  "opzioni": [
+   "Complesso protrombinico (PCC) più vitamina K 5-10 mg ev",
+   "Solo vitamina K per bocca",
+   "Solo plasma fresco congelato",
+   "Idarucizumab"
+  ],
+  "corretta": 0,
+  "spiegazione": "Inversione urgente degli antagonisti della vitamina K con PCC precoce più fitomenadione 5-10 mg ev (grado 1A). L'idarucizumab (5 g ev) è l'antidoto del dabigatran.",
+  "fonte": "European guideline on management of major bleeding and coagulopathy following trauma, 6a ed. (Rossaint R et al., Crit Care 2023;27:80). Racc. 33, 35.",
+  "link": "https://doi.org/10.1186/s13054-023-04327-7"
+ }
+]

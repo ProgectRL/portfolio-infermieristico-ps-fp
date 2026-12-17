@@ -292,3 +292,15 @@
 .pro .pro-menu-btn svg { display: block; }
 /* Niente barra durante consenso, primo accesso e cambio password */
 .pro body:has(#vista-principale[hidden]) .pro-nav { display: none; }
+
+/* ---------- Allenamento: premi (colore d'accento e temi speciali, impostati da allenamento.js) ---------- */
+.pro .al-mod-testa { color: var(--accento); }
+.pro .al-barra span, .pro .al-vista button.attiva { background: var(--accento); border-color: var(--accento); }
+.pro .al-premio.scelto, .pro button.al-colore.scelto { border-color: var(--accento); box-shadow: 0 0 0 1px var(--accento) inset; background: var(--accento-bg); }
+.pro .al-premio, .pro .al-area { background: var(--superficie); }
+.pro button.al-colore { background: var(--superficie); color: var(--testo); }
+.pro .al-contesto { background: var(--superficie-2); color: var(--testo); border-left: 3px solid var(--accento); }
+.pro .al-nuovo { background: var(--giallo-bg); border-color: var(--giallo); color: var(--testo); }
+.pro.al-tema header, .pro.al-tema[data-tema] header { background: var(--al-testata); border-bottom: 1px solid var(--bordo); }
+.pro.al-tema.al-striscia header { border-bottom: 3px solid var(--al-striscia); }
+.pro.al-tema body { background: var(--sfondo); color: var(--testo); }
