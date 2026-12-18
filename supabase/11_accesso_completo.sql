@@ -54,7 +54,7 @@ end $$;
 
 revoke execute on function public.mio_accesso_completo(), public.imposta_accesso_completo(text, boolean)
   from public, anon, authenticated;
-revoke execute on function public.casi_visibile(), public.allen_visibile() from public, anon, authenticated;
+-- (casi_visibile e allen_visibile mantengono i permessi che avevano: create or replace non li cambia)
 
 -- (gli utenti non possono modificare profili: update gia' revocato in 01_schema.sql)
 
