@@ -976,6 +976,10 @@ async function caricaBiblioteca() {
   disegnaBiblioteca();
 }
 
+// Le categorie sono sezioni a scomparsa: si vedono tutti i titoli (con il numero di documenti)
+// e si apre solo quella che interessa. Con una ricerca in corso si aprono da sole le sezioni con risultati.
+const sezioniAperte = new Set();
+
 function disegnaBiblioteca() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   const q = $("#cerca-biblioteca").value.trim().toLowerCase();
@@ -990,8 +994,16 @@ function disegnaBiblioteca() {
   else voci.forEach((v) => (gruppi[v.categoria || "Generale"] ||= []).push(v));
   const ordina = (a, b) => perConsigli ? (nConsigli(b) - nConsigli(a) || a.titolo.localeCompare(b.titolo, "it", { numeric: true }))
                                        : a.titolo.localeCompare(b.titolo, "it", { numeric: true });
-  $("#lista-biblioteca").innerHTML = Object.keys(gruppi).sort((a, b) => a.localeCompare(b)).map((g) => `
-    <h3 class="categoria-biblioteca">${esc(g)}</h3>
+  const aperta = (g) => perConsigli || !!q || sezioniAperte.has(g);
+  const nomi = Object.keys(gruppi).sort((a, b) => a.localeCompare(b));
+  $("#lista-biblioteca").innerHTML = (q && !perConsigli ? `<p class="nota">${voci.length === 1 ? "1 risultato" : voci.length + " risultati"} in ${nomi.length === 1 ? "1 sezione" : nomi.length + " sezioni"}.</p>` : "") + nomi.map((g) => {
+    const nuovi = gruppi[g].filter((v) => segnatiNuovi.has(v.id)).length;
+    const n = gruppi[g].length;
+    return `
+    <details class="sezione-biblioteca" data-sezione="${esc(g)}"${aperta(g) ? " open" : ""}>
+      <summary class="categoria-biblioteca"><span class="nome-sezione">${esc(g)}</span>
+        ${nuovi ? `<span class="badge doc-nuovo">${nuovi === 1 ? "1 nuovo" : nuovi + " nuovi"}</span>` : ""}
+        <span class="conta-sezione" title="${n === 1 ? "1 documento" : n + " documenti"}">${n}</span></summary>
     <ul class="voci-biblioteca">${gruppi[g].sort(ordina).map((v) => `
       <li>
         <span class="icona-doc">${v.tipo === "link" ? icona("link", "🔗", 22) : ICONA_FILE(v.nome_file)}</span>
@@ -1003,8 +1015,17 @@ function disegnaBiblioteca() {
           ${bottoneConsiglio(v)}
           ${resp ? `<button class="piccolo pericolo" data-elimina-doc="${v.id}">Elimina</button>` : ""}
         </div>
-      </li>`).join("")}</ul>`).join("");
+      </li>`).join("")}</ul>
+    </details>`;
+  }).join("");
 }
+
+// Ricorda quali sezioni l'utente ha aperto (solo senza ricerca e in vista per categoria)
+$("#lista-biblioteca").addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (!d.matches?.(".sezione-biblioteca") || $("#cerca-biblioteca").value.trim() || $("#ordina-biblioteca").value === "consigli") return;
+  if (d.open) sezioniAperte.add(d.dataset.sezione); else sezioniAperte.delete(d.dataset.sezione);
+}, true);
 
 $("#cerca-biblioteca").addEventListener("input", disegnaBiblioteca);
 $("#ordina-biblioteca").addEventListener("change", disegnaBiblioteca);

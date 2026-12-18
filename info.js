@@ -10,6 +10,7 @@
 export const AUTORE = { nome: "Lodovico Rossetti", ruolo: "Coordinatore Infermieristico" };
 
 const NOVITA = [
+  { data: "2026-12-18", testo: "Biblioteca a sezioni: si apre solo la categoria che interessa. Nuove linee guida su folgorazione e fulmine." },
   { data: "2026-12-18", testo: "Pagina Informazioni con autore, versione e fonti." },
   { data: "2026-12-17", testo: "Nuovo aspetto dell'app: icone a linea, barra in basso e tema scuro." },
   { data: "2026-12-16", testo: "Quiz del giorno, Cambi turno, Segnalazioni e Home a tema stagionale." },

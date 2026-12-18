@@ -194,6 +194,16 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 #cerca-biblioteca { flex: 1 1 220px; }
 #ordina-biblioteca { flex: 0 0 auto; width: auto; }
 .categoria-biblioteca { margin: 16px 0 6px; font-size: 1rem; color: var(--blu); }
+.sezione-biblioteca { border: 1px solid var(--bordo); border-radius: 10px; margin: 8px 0; }
+.sezione-biblioteca > summary.categoria-biblioteca { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; font-weight: 700; cursor: pointer; list-style: none; user-select: none; }
+.sezione-biblioteca > summary::-webkit-details-marker { display: none; }
+.sezione-biblioteca > summary::before { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 4px; }
+.sezione-biblioteca[open] > summary::before { transform: rotate(45deg); }
+.sezione-biblioteca[open] > summary { border-bottom: 1px solid var(--bordo); }
+.nome-sezione { flex: 1; min-width: 0; }
+.conta-sezione { flex: none; min-width: 26px; padding: 1px 8px; border-radius: 999px; background: var(--blu-chiaro, rgba(37,99,235,.12)); color: var(--blu); font-size: .85rem; text-align: center; }
+.sezione-biblioteca .voci-biblioteca { padding: 0 14px; }
+.sezione-biblioteca .voci-biblioteca li:last-child { border-bottom: 0; }
 .voci-biblioteca { list-style: none; margin: 0; padding: 0; }
 .voci-biblioteca li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--bordo); }
 .icona-doc { font-size: 1.5rem; line-height: 1; }
@@ -202,6 +212,13 @@ button.tessera:hover { filter: none; border-color: var(--blu); background: var(-
 .azioni-doc { display: grid; grid-template-columns: auto minmax(136px, auto); gap: 6px; flex: none; align-items: start; }
 .azioni-doc button { white-space: nowrap; }
 .azioni-doc [data-elimina-doc] { grid-column: 2; }
+/* Telefono: i pulsanti vanno sotto il testo, cosi' il titolo usa tutta la larghezza */
+@media (max-width: 560px) {
+  .voci-biblioteca li { flex-wrap: wrap; }
+  .testo-doc { flex: 1 1 calc(100% - 40px); }
+  .azioni-doc { display: flex; flex-wrap: wrap; flex: 1 1 100%; padding-left: 32px; }
+  .azioni-doc [data-elimina-doc] { margin-left: auto; }
+}
 .scelta-tipo { display: flex; gap: 18px; flex-wrap: wrap; margin: 4px 0 10px; }
 .scelta-tipo label { display: flex; gap: 6px; align-items: center; font-weight: 400; }
 .schede { flex-wrap: wrap; }
