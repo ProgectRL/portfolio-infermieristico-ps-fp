@@ -466,3 +466,5 @@ button.al-colore.scelto { border-color: var(--blu); box-shadow: 0 0 0 1px var(--
 .info-novita li:last-child { border-bottom: none; }
 .info-copy { text-align: center; font-size: .8rem; color: var(--grigio); margin: 8px 0 24px; }
 @media (max-width: 480px) { .info-dati { grid-template-columns: 1fr; gap: 2px; } .info-dati dd { margin-bottom: 8px; } }
+.elenco-uso { margin: 0 0 12px; padding-left: 20px; }
+.elenco-uso li { margin-bottom: 6px; }
