@@ -312,7 +312,7 @@
   "id": "G-FA-C-01",
   "origine": "generato",
   "scheda": "FA",
-  "ritmo": "Fibrillazione atriale a frequenza controllata",
+  "ritmo": "Fibrillazione atriale a frequenza controllata, con tratti di «fibrillo-flutter»",
   "seme": 20261230,
   "fs": 250,
   "durata_s": 10.0,
@@ -328,7 +328,8 @@
   },
   "png": "png/G-FA-C-01.png",
   "monitor": "monitor/G-FA-C-01.png",
-  "dati": "dati/G-FA-C-01.json"
+  "dati": "dati/G-FA-C-01.json",
+  "nota": "In alcuni tratti le onde f diventano più ampie e regolari e ricordano le onde F del flutter: è il cosiddetto «fibrillo-flutter», termine d'uso in reparto ma non una diagnosi delle linee guida. Nell'insieme l'attività atriale resta irregolare e i QRS sono irregolarmente irregolari: la risposta esatta è fibrillazione atriale."
  },
  {
   "id": "G-FA-C-02",

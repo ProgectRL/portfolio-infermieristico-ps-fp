@@ -158,7 +158,7 @@ def ritmi(cartella):
         out.append({"id": t["id"], "tipo": "ritmo", "area": "RITMI", "difficolta": DIFF_RITMO[sch],
                     "contenuto": {"scheda": sch, "ritmo": t["ritmo"], "file": nomi[t["id"]], "fc": fc or None,
                                   "contesto": contesto, "misure": misure_testo(t), "origine": origine,
-                                  "nota": t.get("nota") if t["origine"] == "reale" and "spike" in (t.get("nota") or "") else None}})
+                                  "nota": t.get("nota") if t["origine"] == "generato" or "spike" in (t.get("nota") or "") else None}})
         if cartella:
             sotto = "generati" if t["origine"] == "generato" else "reali"
             d = carica(os.path.join(cartella, sotto, t["dati"]))
