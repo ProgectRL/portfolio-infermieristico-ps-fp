@@ -304,3 +304,6 @@
 .pro.al-tema header, .pro.al-tema[data-tema] header { background: var(--al-testata); border-bottom: 1px solid var(--bordo); }
 .pro.al-tema.al-striscia header { border-bottom: 3px solid var(--al-striscia); }
 .pro.al-tema body { background: var(--sfondo); color: var(--testo); }
+
+/* Autore e pagina Informazioni nello stile pro */
+.pro .autore-app, .pro .info-dati dt, .pro .info-copy { color: var(--testo-2); }

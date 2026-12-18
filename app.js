@@ -8,6 +8,7 @@ import { preparaStilePro, applicaStilePro, icona, stileProAttivo } from "./pro.j
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
 import { statoCasi, apriCasi } from "./casi.js";
 import { statoAllenamento, apriAllenamento, applicaPremi } from "./allenamento.js";
+import { apriInfo } from "./info.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -427,6 +428,8 @@ function cambiaScheda(nome) {
   if (nome === "casi") apriCasi();
   mostra($("#scheda-allenamento-contenuto"), nome === "allenamento");
   if (nome === "allenamento") apriAllenamento();
+  mostra($("#scheda-info-contenuto"), nome === "info");
+  if (nome === "info") apriInfo($("#scheda-info-contenuto"));
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });
   if (nome === "panoramica") caricaPanoramica();
   if (nome === "biblioteca") caricaBiblioteca();
