@@ -1,6 +1,6 @@
 // Allenamento: sfida personale, separata dal quiz del giorno.
 //  * Riconosci il ritmo: 10 tracciati al monitor (che scorre) o su carta, poi la scheda con la condotta ERC.
-//  * Sopravvivenza: 3 vite, domande e tracciati sempre piu' difficili, ogni 10 esatte di fila si recupera una vita.
+//  * Sopravvivenza: si parte con 1 vita (massimo 3), domande e tracciati sempre piu' difficili, ogni 25 esatte di fila si guadagna una vita.
 //  * Livelli per area: ALS, SCA, Trauma, Ritmi; 3 livelli ciascuno, 10 domande, superato con 8 esatte.
 //  * Premi 1-5 (strumenti, colori d'accento, cornici, gradi, temi): solo estetici, li vede solo chi li ha.
 // Le soluzioni stanno nel database e arrivano solo dopo aver risposto (funzioni allen_*).
@@ -123,8 +123,8 @@ async function mostraHome() {
 
     <div class="card al-modalita">
       <div class="al-mod-testa">${ic("cuore", 22)}<h2>Sopravvivenza</h2></div>
-      <p class="nota">Parti con 3 vite. Domande e tracciati uno dopo l'altro, dai più semplici ai più difficili.
-        Ogni errore toglie una vita e mostra subito la spiegazione; ogni 10 esatte di fila ne recuperi una.
+      <p class="nota">Parti con 1 vita (al massimo puoi averne 3). Domande e tracciati uno dopo l'altro, dai più semplici ai più difficili.
+        Ogni errore toglie una vita e mostra subito la spiegazione; ogni 25 esatte di fila ne guadagni una.
         Lo scopo è battere il tuo record${s.record ? ` (oggi <b>${s.record}</b>)` : ""}.</p>
       <div class="azioni">
         ${ps ? `<button data-al-riprendi="${ps.id}">${icona("play", "▶️", 16)} Riprendi (${ps.punti} punti, ${ps.vite} ${ps.vite === 1 ? "vita" : "vite"})</button>
@@ -361,8 +361,9 @@ function testaGioco(p) {
   let info = "";
   if (p.modalita === "sopravvivenza") {
     const rec = stato?.statistiche?.record || 0;
-    info = `<div class="al-vite" aria-label="${p.vite} vite su 3">${[0, 1, 2].map((i) => `<span class="${i < p.vite ? "piena" : "vuota"}">${icona("cuore", i < p.vite ? "❤️" : "🤍", 22)}</span>`).join("")}</div>
-      <div class="al-punti"><b>${p.punti}</b><small>punti · record ${Math.max(rec, p.punti)}</small></div>`;
+    info = `<div class="al-vite" aria-label="${p.vite} ${p.vite === 1 ? "vita" : "vite"} su 3">${[0, 1, 2].map((i) => `<span class="${i < p.vite ? "piena" : "vuota"}">${icona("cuore", i < p.vite ? "❤️" : "🤍", 22)}</span>`).join("")}</div>
+      <div class="al-punti"><b>${p.punti}</b><small>punti · record ${Math.max(rec, p.punti)}</small></div>
+      ${p.vite < 3 ? `<div class="al-punti"><b>${(p.serie || 0) % 25}/25</b><small>di fila per +1 vita</small></div>` : ""}`;
   } else {
     const n = p.risposte + (p.stato === "in_corso" && p.voce ? 1 : 0);
     info = `<div class="al-punti"><b>${Math.min(n, 10)}<small>/10</small></b><small>${p.punti} ${p.punti === 1 ? "esatta" : "esatte"}${p.modalita === "livello" ? " · servono 8" : ""}</small></div>`;
@@ -402,7 +403,7 @@ function disegnaGioco() {
       }).join("")}</div>
       <div class="qz-esito ${e.corretta ? "giusta" : "sbagliata"}">${e.corretta ? `${icona("esatta", "✅")} Esatto!` : `${icona("errata", "❌")} Non è questa: la risposta giusta è la <b>${LETTERE[e.giusta]}</b>.`}
         ${p.modalita === "sopravvivenza" && !e.corretta ? ` Perdi una vita.` : ""}
-        ${e.vita_recuperata ? `<br>${icona("cuore", "❤️", 16)} 10 esatte di fila: recuperi una vita!` : ""}</div>
+        ${e.vita_recuperata ? `<br>${icona("cuore", "❤️", 16)} 25 esatte di fila: guadagni una vita!` : ""}</div>
       ${e.tipo === "ritmo" ? spiegazioneRitmo(e) : `<div class="qz-spiegazione"><h3>Spiegazione</h3><p>${esc(e.spiegazione)}</p>
         <p class="qz-fonte">Fonte: ${esc(e.fonte)}${linkSicuro(e.link) ? ` · <a href="${esc(linkSicuro(e.link))}" target="_blank" rel="noopener">apri</a>` : ""}</p></div>`}
       ${htmlNuoviPremi(e.nuovi_premi)}

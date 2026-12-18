@@ -142,7 +142,7 @@ Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un 
 ## Allenamento (sfida personale)
 
 Sezione separata dal quiz del giorno, con tre modalità: **Riconosci il ritmo** (10 tracciati al monitor o su carta, poi la scheda con la condotta ERC 2025),
-**Sopravvivenza** (3 vite, difficoltà crescente, ogni 10 esatte di fila si recupera una vita) e **Livelli per area** (ALS, SCA, Trauma, Ritmi:
+**Sopravvivenza** (si parte con 1 vita, massimo 3, difficoltà crescente, ogni 25 esatte di fila si guadagna una vita) e **Livelli per area** (ALS, SCA, Trauma, Ritmi:
 3 livelli da 10 domande, si supera con 8). Premi 1-5 solo estetici e privati (strumenti, gradi, cornici, colori d'accento, temi).
 
 - Contenuti: `allenamento/fonti/` + `quiz/domande.json`; `python3 allenamento/genera.py [cartella riconosci-ritmo]` rigenera
