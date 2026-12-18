@@ -10,7 +10,7 @@
 --  * la risposta giusta di una domanda o di un tracciato arriva SOLO dopo aver risposto
 --    (le opzioni si mescolano qui; le tabelle non si leggono direttamente);
 --  * nessun limite di tempo; una partita si interrompe e si riprende quando si vuole;
---  * Sopravvivenza: 3 vite, ogni errore ne toglie una, ogni 10 esatte di fila se ne recupera una (massimo 3);
+--  * Sopravvivenza: si parte con 1 vita, ogni errore ne toglie una, ogni 25 esatte di fila se ne guadagna una (massimo 3);
 --  * Livelli: 10 domande, superato con almeno 8 esatte; il livello dopo si apre solo superato quello prima;
 --  * premi solo estetici e privati: non si perdono, niente classifiche; ognuno vede solo i propri numeri;
 --  * per i Gradi la stessa domanda nello stesso giorno conta una volta.
@@ -292,7 +292,7 @@ begin
   update public.allen_partite set stato = 'abbandonata', finito = now(), aggiornato = now()
     where utente_id = auth.uid() and modalita = p_modalita and stato = 'in_corso';
   insert into public.allen_partite (utente_id, modalita, area, livello, vite)
-    values (auth.uid(), p_modalita, p_area, p_livello, case when p_modalita = 'sopravvivenza' then 3 end)
+    values (auth.uid(), p_modalita, p_area, p_livello, case when p_modalita = 'sopravvivenza' then 1 end)
     returning * into p;
   p.corrente := public.allen_scegli_voce(p);
   select * into v_o from public.allen_opzioni((select v from public.allen_voci v where v.id = p.corrente));
@@ -339,7 +339,7 @@ begin
     p.punti := p.punti + 1;
     p.serie := p.serie + 1;
     insert into public.allen_esatte (utente_id, voce_id) values (auth.uid(), v.id) on conflict do nothing;
-    if p.modalita = 'sopravvivenza' and p.serie % 10 = 0 and p.vite < 3 then p.vite := p.vite + 1; v_vita := true; end if;
+    if p.modalita = 'sopravvivenza' and p.serie % 25 = 0 and p.vite < 3 then p.vite := p.vite + 1; v_vita := true; end if;
   else
     p.serie := 0;
     if p.modalita = 'sopravvivenza' then p.vite := p.vite - 1; end if;
