@@ -163,6 +163,7 @@ function costruisciMenu(si, io, ammesso) {
         ${[["auto", "Auto", "auto"], ["chiaro", "Chiaro", "sole"], ["scuro", "Scuro", "luna"]].map(([k, n, i]) =>
           `<button type="button" data-tema="${k}" class="${tema() === k ? "attiva" : ""}" aria-pressed="${tema() === k}">${ic(i, 16)}${n}</button>`).join("")}
       </div>
+      <button type="button" role="menuitem" data-m="info">${ic("info")}Informazioni</button>
       ${io.ruolo === "coordinatore" ? `<button type="button" role="menuitem" data-m="stile">${ic("stile")}Torna allo stile classico</button>` : ""}
       <button type="button" role="menuitem" data-m="esci" class="pro-menu-esci">${ic("esci")}Esci</button>`;
   };
@@ -178,6 +179,7 @@ function costruisciMenu(si, io, ammesso) {
     if (b.dataset.m === "icona") $("#btn-avatar").click();
     if (b.dataset.m === "password") $("#btn-password").click();
     if (b.dataset.m === "esci") $("#btn-esci").click();
+    if (b.dataset.m === "info") { $("#scheda-info")?.click(); window.scrollTo({ top: 0 }); }
     if (b.dataset.m === "stile") {
       localStorage.setItem(K_CLASSICO, "1");
       location.reload();

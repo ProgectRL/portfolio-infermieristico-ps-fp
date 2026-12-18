@@ -448,3 +448,21 @@ button.al-colore.scelto { border-color: var(--blu); box-shadow: 0 0 0 1px var(--
 .al-stato-gioco { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
 .al-stato-gioco .al-punti:only-child { margin-left: auto; }
 .al-stato-gioco .al-punti { flex-direction: row; align-items: baseline; gap: 6px; }
+
+/* Autore nella pagina di accesso e pagina Informazioni */
+.autore-app { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--bordo); text-align: center; font-size: .78rem; color: var(--grigio); line-height: 1.4; }
+.autore-app b { font-weight: 600; }
+.info-app .info-testa { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.info-app .info-testa img { border-radius: 12px; }
+.info-app .info-testa h2 { margin: 0 0 2px; }
+.info-app .info-testa .nota { margin: 0; }
+.info-dati { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+.info-dati dt { color: var(--grigio); font-size: .85rem; }
+.info-dati dd { margin: 0; }
+.info-elenco { margin: 6px 0 10px; padding-left: 20px; }
+.info-elenco li { margin-bottom: 4px; }
+.info-novita { list-style: none; margin: 0; padding: 0; }
+.info-novita li { padding: 8px 0; border-bottom: 1px solid var(--bordo); display: flex; flex-direction: column; gap: 2px; }
+.info-novita li:last-child { border-bottom: none; }
+.info-copy { text-align: center; font-size: .8rem; color: var(--grigio); margin: 8px 0 24px; }
+@media (max-width: 480px) { .info-dati { grid-template-columns: 1fr; gap: 2px; } .info-dati dd { margin-bottom: 8px; } }
