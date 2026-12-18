@@ -468,3 +468,4 @@ button.al-colore.scelto { border-color: var(--blu); box-shadow: 0 0 0 1px var(--
 @media (max-width: 480px) { .info-dati { grid-template-columns: 1fr; gap: 2px; } .info-dati dd { margin-bottom: 8px; } }
 .elenco-uso { margin: 0 0 12px; padding-left: 20px; }
 .elenco-uso li { margin-bottom: 6px; }
+footer .footer-copy { display: block; margin-top: 6px; font-size: .75rem; }
