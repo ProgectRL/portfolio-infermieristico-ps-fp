@@ -450,7 +450,7 @@ button.al-colore.scelto { border-color: var(--blu); box-shadow: 0 0 0 1px var(--
 .al-stato-gioco .al-punti { flex-direction: row; align-items: baseline; gap: 6px; }
 
 /* Autore nella pagina di accesso e pagina Informazioni */
-.autore-app { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--bordo); text-align: center; font-size: .78rem; color: var(--grigio); line-height: 1.4; }
+.autore-app { max-width: 420px; margin: 8px auto 24px; text-align: center; font-size: .78rem; color: var(--grigio); line-height: 1.4; }
 .autore-app b { font-weight: 600; }
 .info-app .info-testa { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
 .info-app .info-testa img { border-radius: 12px; }
