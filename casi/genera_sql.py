@@ -9,7 +9,7 @@ from pathlib import Path
 
 QUI = Path(__file__).resolve().parent
 casi = json.loads((QUI / "casi.json").read_text(encoding="utf-8"))
-PUBBLICATI_SUBITO = {"stemi-fv-notte", "politrauma-moto"}
+PUBBLICATI_SUBITO = {"stemi-fv-notte", "politrauma-moto", "folgorazione-manutentore", "fulmine-vigneto", "alta-tensione-cabina"}
 
 
 def lit(s):
