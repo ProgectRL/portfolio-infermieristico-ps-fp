@@ -18,10 +18,13 @@ const NOVITA = [
 
 const FONTI = [
   "Linee guida ERC 2025 (European Resuscitation Council), nella traduzione IRC (Italian Resuscitation Council)",
+  "Linee guida ERC-ESICM 2025 sul trattamento post-rianimazione dell'adulto",
+  "Linee guida AHA 2025 (American Heart Association), Circostanze speciali della rianimazione: folgorazione",
   "Linee guida ESC 2023 per il trattamento delle sindromi coronariche acute (European Society of Cardiology)",
   "ATLS, Advanced Trauma Life Support, 11ª edizione (American College of Surgeons)",
   "ETC, European Trauma Course Manual, v5",
   "Linea guida europea sulla gestione dell'emorragia nel trauma (Rossaint et al., 2023)",
+  "Linee guida della Wilderness Medical Society su prevenzione e trattamento delle lesioni da fulmine (Davis et al., aggiornamento 2014)",
   "Tracciati ECG reali: PhysioNet (Goldberger AL et al.), licenza ODC-By 1.0",
 ];
 
