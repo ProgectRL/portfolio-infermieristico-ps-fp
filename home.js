@@ -156,18 +156,18 @@ export function disegnaHome(ctx) {
   if (stati.inScadenza) avvisi.push(`<b>${stati.inScadenza}</b> in scadenza`);
 
   const tessere = [
-    { scheda: "miei", icona: "📚", nome: "I miei corsi",
-      testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}${avvisi.length ? " · " + avvisi.join(", ") : ""}` : "Aggiungi il tuo primo corso",
-      allerta: !!(stati.scaduti || stati.inScadenza) },
     quiz?.visibile && { scheda: "quiz", icona: "🧠", nome: "Quiz del giorno",
       testo: quiz.daFare ? "La domanda di oggi ti aspetta" : "Fatto per oggi, torna domani", allerta: quiz.daFare },
     cambi && { scheda: "cambi", icona: "🔁", nome: "Cambi turno", testo: "Chiedi o controlla un cambio turno" },
-    ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
-    { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
-    ctx.convegni != null && { scheda: "convegni", icona: "🎓", nome: "Corsi e convegni",
-      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento ai colleghi" },
     { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti utili" },
+    ctx.convegni != null && { scheda: "convegni", icona: "🎓", nome: "Corsi e convegni",
+      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento ai colleghi" },
+    { scheda: "miei", icona: "📚", nome: "I miei corsi",
+      testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}${avvisi.length ? " · " + avvisi.join(", ") : ""}` : "Aggiungi il tuo primo corso",
+      allerta: !!(stati.scaduti || stati.inScadenza) },
+    { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
+    ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
   ].filter(Boolean);
 
   const scadenze = (stati.lista || []).slice(0, 4).map((s) =>
@@ -218,16 +218,16 @@ function disegnaHomePro(ctx) {
           : "Registra i tuoi corsi e attestati: bastano pochi secondi ciascuno."}</p></div>`;
 
   const tessere = [
-    { scheda: "miei", icona: "portfolio", nome: "Portfolio",
-      testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}` : "Registra il primo attestato" },
     quiz?.visibile && { scheda: "quiz", icona: "quiz", nome: "Quiz del giorno",
       testo: quiz.daFare ? "Domanda di oggi da fare" : "Fatto per oggi", allerta: quiz.daFare },
     cambi && { scheda: "cambi", icona: "cambi", nome: "Cambi turno", testo: "Richieste e approvazioni" },
-    { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
     { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti" },
     ctx.convegni != null && { scheda: "convegni", icona: "calendario", nome: "Corsi e convegni",
       testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento" },
+    { scheda: "miei", icona: "portfolio", nome: "Portfolio",
+      testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}` : "Registra il primo attestato" },
+    { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "segnalazioni", nome: "Segnalazioni", testo: "Proposte al coordinatore" },
   ].filter(Boolean);
 
