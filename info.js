@@ -49,7 +49,6 @@ async function leggiVersione() {
 }
 
 export async function apriInfo(box) {
-  const anno = new Date().getFullYear();
   const disegna = (v) => {
     box.innerHTML = `
       <div class="card info-app">
@@ -88,7 +87,7 @@ export async function apriInfo(box) {
         <ul class="info-novita">${NOVITA.map((n) => `<li><span class="nota">${esc(fmt(new Date(n.data + "T12:00:00")))}</span>${esc(n.testo)}</li>`).join("")}</ul>
       </div>
 
-      <p class="info-copy">© 2026${anno > 2026 ? `–${anno}` : ""} ${esc(AUTORE.nome)} · Tutti i diritti riservati</p>`;
+      <p class="info-copy">${esc(AUTORE.nome)}</p>`;
   };
   disegna(null);
   disegna(await leggiVersione());
