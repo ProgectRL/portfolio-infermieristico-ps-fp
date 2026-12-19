@@ -168,6 +168,7 @@ config.js                       indirizzo e chiave pubblica di Supabase
 supabase/01_schema.sql          tabelle, catalogo corsi, permessi
 supabase/02_comandi_utili.sql   comandi di gestione
 supabase/04_quiz.sql            quiz del giorno (generato da quiz/genera_sql.py)
+supabase/03, 09, 15_biblioteca* link della Biblioteca (sezioni a scomparsa per categoria)
 quiz.js, quiz/                  quiz del giorno: interfaccia, domande e generatore
 import/csv_a_sql.py             CSV del personale -> comandi SQL (metodo senza chiavi)
 import/importa_utenti.py        importazione con chiave segreta (solo Python standard)
