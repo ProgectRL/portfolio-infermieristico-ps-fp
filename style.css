@@ -486,3 +486,20 @@ button.al-colore.scelto { border-color: var(--blu); box-shadow: 0 0 0 1px var(--
 .elenco-uso { margin: 0 0 12px; padding-left: 20px; }
 .elenco-uso li { margin-bottom: 6px; }
 footer .footer-copy { display: block; margin-top: 6px; font-size: .75rem; }
+
+/* Corsi e convegni (convegni.js) */
+.cv-testa { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.cv-testa h2 { margin-bottom: 4px; }
+.cv-form { margin: 12px 0; padding: 12px; border: 1px solid var(--bordo); border-radius: 10px; }
+.cv-form textarea { width: 100%; resize: vertical; font: inherit; }
+.cv-voci { list-style: none; margin: 8px 0 0; padding: 0; }
+.cv-voce { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--bordo); }
+.cv-voce:last-child { border-bottom: 0; }
+.cv-data { flex: 0 0 52px; text-align: center; border: 1px solid var(--bordo); border-radius: 10px; padding: 4px 0; background: var(--blu-chiaro); }
+.cv-giorno { display: block; font-size: 1.35rem; font-weight: 700; line-height: 1.1; color: var(--blu); }
+.cv-mese { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.cv-testo { flex: 1; min-width: 0; }
+.cv-testo strong { overflow-wrap: anywhere; }
+.cv-nota { margin-top: 4px; font-size: .92rem; white-space: pre-line; overflow-wrap: anywhere; }
+.cv-azioni { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.cv-chi { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }

@@ -34,6 +34,7 @@ const VOCI = [
   { scheda: "panoramica", nome: "Reparto", icona: "panoramica" },
   { scheda: "casi", nome: "Casi clinici", icona: "casi" },
   { scheda: "allenamento", nome: "Allenamento", icona: "allenamento" },
+  { scheda: "convegni", nome: "Corsi e convegni", icona: "calendario" },
   { scheda: "biblioteca", nome: "Biblioteca", icona: "biblioteca" },
   { scheda: "segnalazioni", nome: "Segnalazioni", icona: "segnalazioni" },
   { scheda: "personale", nome: "Personale", icona: "personale" },
