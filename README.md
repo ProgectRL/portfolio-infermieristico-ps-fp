@@ -133,7 +133,7 @@ Scheda **Corsi e convegni**: bacheca dove chiunque può segnalare ai colleghi un
 
 - Data dell'evento obbligatoria (più eventuale data di fine): il giorno dopo la voce si cancella da sola, insieme al PDF.
 - Serve un **PDF** (solo PDF, massimo 5 MB, limite dell'archivio) oppure un **link**; nota breve facoltativa (300 caratteri).
-- Anonimo: agli altri si mostra solo l'icona di chi ha inserito. Elimina: chi l'ha inserito o il coordinatore. Massimo 10 eventi in programma per persona.
+- Anonimo: agli altri si mostra solo l'icona di chi ha inserito. Elimina: chi l'ha inserito o il coordinatore. Massimo 20 eventi in programma per persona.
 - Installazione: [`supabase/16_convegni.sql`](supabase/16_convegni.sql) nello SQL Editor, Run (rieseguibile). Crea anche l'archivio file privato `convegni`.
 
 ## Segnalazioni e proposte

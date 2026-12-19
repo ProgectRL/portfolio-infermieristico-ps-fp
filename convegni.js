@@ -66,7 +66,7 @@ function motoreDemo(io) {
     },
     async aggiungi(v, file) {
       const s = leggi();
-      if (s.voci.filter((x) => x.autore_id === io.id).length >= 10) throw new Error("Hai già 10 eventi in programma: eliminane uno per aggiungerne un altro");
+      if (s.voci.filter((x) => x.autore_id === io.id).length >= 20) throw new Error("Hai già 20 eventi in programma: eliminane uno per aggiungerne un altro");
       const voce = { ...v, id: s.seq++, autore_id: io.id, avatar: io.avatar, creato: new Date().toISOString() };
       if (file) {
         if (file.size > 1.5e6) throw new Error("In modalità prova i PDF devono essere sotto 1,5 MB.");

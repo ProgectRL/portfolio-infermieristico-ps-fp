@@ -12,7 +12,7 @@
 --  * PDF: solo formato PDF, massimo 5 MB (limite dell'archivio, non aggirabile dall'app);
 --  * chi inserisce resta anonimo: agli altri si mostra solo la sua icona;
 --  * eliminare: chi l'ha inserito oppure il coordinatore;
---  * massimo 10 eventi in programma per persona;
+--  * massimo 20 eventi in programma per persona;
 --  * le tabelle non si leggono direttamente: solo tramite le funzioni cv_*.
 -- =====================================================================
 
@@ -96,8 +96,8 @@ begin
   if p_percorso is not null and split_part(p_percorso, '/', 1) <> auth.uid()::text then
     raise exception 'File non valido';
   end if;
-  if (select count(*) from public.convegni where autore_id = auth.uid()) >= 10 then
-    raise exception 'Hai già 10 eventi in programma: eliminane uno per aggiungerne un altro';
+  if (select count(*) from public.convegni where autore_id = auth.uid()) >= 20 then
+    raise exception 'Hai già 20 eventi in programma: eliminane uno per aggiungerne un altro';
   end if;
   insert into public.convegni (autore_id, titolo, data, data_fine, nota, url, percorso, nome_file)
   values (auth.uid(), left(p_titolo, 150), p_data, p_data_fine, left(p_nota, 300), p_url, p_percorso,
