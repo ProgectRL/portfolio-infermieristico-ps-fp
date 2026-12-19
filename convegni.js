@@ -212,15 +212,14 @@ function disegnaLista() {
     lista.innerHTML = `<p class="vuoto">Nessun evento in programma. Conosci un corso o un convegno interessante? Segnalalo ai colleghi.</p>`;
     return;
   }
-  const annoOggi = oggiIso().slice(0, 4);
   lista.innerHTML = `<p class="errore" id="cv-errore-lista"></p><ul class="cv-voci">${voci.map((v) => {
-    const stessoAnno = v.data.slice(0, 4) === annoOggi && (!v.data_fine || v.data_fine.slice(0, 4) === annoOggi);
-    const quando = v.data_fine ? `dal ${fmt(v.data, !stessoAnno)} al ${fmt(v.data_fine, !stessoAnno)}` : fmt(v.data, !stessoAnno);
+    const quando = v.data_fine ? `dal ${fmt(v.data)} al ${fmt(v.data_fine)}` : fmt(v.data);
     let host = "";
     try { host = v.url ? new URL(v.url).hostname.replace(/^www\./, "") : ""; } catch { /* link non valido: nessun nome */ }
     return `<li class="cv-voce">
       <div class="cv-data"><span class="cv-giorno">${new Date(v.data + "T12:00:00").getDate()}</span>
-        <span class="cv-mese">${new Date(v.data + "T12:00:00").toLocaleDateString("it-IT", { month: "short" })}</span></div>
+        <span class="cv-mese">${new Date(v.data + "T12:00:00").toLocaleDateString("it-IT", { month: "short" })}</span>
+        <span class="cv-anno">${v.data.slice(0, 4)}</span></div>
       <div class="cv-testo">
         <strong>${esc(v.titolo)}</strong>
         <div class="nota">${esc(quando)} · <b>${tra(v.data)}</b></div>

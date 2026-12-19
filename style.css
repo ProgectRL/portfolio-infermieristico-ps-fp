@@ -503,3 +503,4 @@ footer .footer-copy { display: block; margin-top: 6px; font-size: .75rem; }
 .cv-nota { margin-top: 4px; font-size: .92rem; white-space: pre-line; overflow-wrap: anywhere; }
 .cv-azioni { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .cv-chi { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cv-anno { display: block; font-size: .7rem; color: var(--grigio); }
