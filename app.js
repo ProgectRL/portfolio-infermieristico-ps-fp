@@ -9,6 +9,7 @@ import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnal
 import { statoCasi, apriCasi } from "./casi.js";
 import { statoAllenamento, apriAllenamento, applicaPremi } from "./allenamento.js";
 import { apriInfo } from "./info.js";
+import { statoConvegni, apriConvegni } from "./convegni.js";
 const CFG = window.APP_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
 const PREAVVISO = CFG.GIORNI_PREAVVISO_SCADENZA ?? 90;
@@ -94,6 +95,12 @@ async function creaApiSupabase() {
     async apriDocumento(v) {
       if (v.tipo === "link") return v.url;
       return ok(await sb.storage.from("biblioteca").createSignedUrl(v.percorso, 3600)).signedUrl;
+    },
+    // Archivio file generico (usato da Corsi e convegni)
+    archivio: {
+      async carica(bucket, percorso, file) { ok(await sb.storage.from(bucket).upload(percorso, file, { contentType: file.type || "application/pdf" })); },
+      async link(bucket, percorso) { return ok(await sb.storage.from(bucket).createSignedUrl(percorso, 3600)).signedUrl; },
+      async rimuovi(bucket, percorsi) { ok(await sb.storage.from(bucket).remove(percorsi)); },
     },
   };
 }
@@ -356,6 +363,7 @@ async function instrada() {
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#scheda-casi"), false);
   mostra($("#scheda-allenamento"), false);
+  mostra($("#scheda-convegni"), false); convegniHome = null;
   mostra($("#vista-principale"), true);
   cambiaScheda(conHome ? "home" : "miei");
   // Quiz del giorno: la scheda compare solo se il database lo consente (in prova: coordinatore)
@@ -378,6 +386,11 @@ async function instrada() {
   statoAllenamento({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((a) => {
     mostra($("#scheda-allenamento"), a.visibile);
   });
+  // Corsi e convegni: bacheca per tutti (si nasconde solo se il database non e' ancora pronto)
+  statoConvegni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), archivio: api.archivio, profilo: io }).then((c) => {
+    mostra($("#scheda-convegni"), c.visibile);
+    convegniHome = c.visibile ? c.prossimi : null; aggiornaHome();
+  });
   avviaControlloBiblioteca();
   await caricaMiei();
   aggiornaHome();
@@ -386,7 +399,7 @@ async function instrada() {
 // =====================================================================
 // Home a tema stagionale
 // =====================================================================
-let statoQuizHome = { visibile: false }, segnalazioniHome = false;
+let statoQuizHome = { visibile: false }, segnalazioniHome = false, convegniHome = null;
 const homeVisibile = () => (CFG.HOME_VISIBILE_A || ["coordinatore"]).includes(io?.ruolo);
 
 function aggiornaHome() {
@@ -405,6 +418,7 @@ function aggiornaHome() {
     cambi: visibileA(io.ruolo, CFG),
     segnalazioni: segnalazioniHome,
     biblioteca: nuoviBiblioteca,
+    convegni: convegniHome,
     coordinatore: io.ruolo === "coordinatore",
   });
 }
@@ -428,6 +442,8 @@ function cambiaScheda(nome) {
   if (nome === "casi") apriCasi();
   mostra($("#scheda-allenamento-contenuto"), nome === "allenamento");
   if (nome === "allenamento") apriAllenamento();
+  mostra($("#scheda-convegni-contenuto"), nome === "convegni");
+  if (nome === "convegni") apriConvegni($("#scheda-convegni-contenuto"));
   mostra($("#scheda-info-contenuto"), nome === "info");
   if (nome === "info") apriInfo($("#scheda-info-contenuto"));
   if (nome === "cambi") apriCambiTurno({ demo: DEMO, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.(), profilo: io });

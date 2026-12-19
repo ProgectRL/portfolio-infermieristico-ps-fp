@@ -164,6 +164,8 @@ export function disegnaHome(ctx) {
     cambi && { scheda: "cambi", icona: "🔁", nome: "Cambi turno", testo: "Chiedi o controlla un cambio turno" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
     { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
+    ctx.convegni != null && { scheda: "convegni", icona: "🎓", nome: "Corsi e convegni",
+      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento ai colleghi" },
     { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti utili" },
   ].filter(Boolean);
@@ -224,6 +226,8 @@ function disegnaHomePro(ctx) {
     { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
     { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti" },
+    ctx.convegni != null && { scheda: "convegni", icona: "calendario", nome: "Corsi e convegni",
+      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "segnalazioni", nome: "Segnalazioni", testo: "Proposte al coordinatore" },
   ].filter(Boolean);
 

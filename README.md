@@ -127,6 +127,15 @@ Si risponde una sola volta; la scheda "Le mie risposte" serve per ripassare.
   `update public.quiz_impostazioni set aperto_a = '{infermiere,referente,coordinatore}';`
 - Modificare le domande: `quiz/domande.py` → `python3 quiz/domande.py quiz/domande.json` → `python3 quiz/genera_sql.py` → rieseguire `04_quiz.sql` (le approvazioni restano).
 
+## Corsi e convegni
+
+Scheda **Corsi e convegni**: bacheca dove chiunque può segnalare ai colleghi un corso o un convegno.
+
+- Data dell'evento obbligatoria (più eventuale data di fine): il giorno dopo la voce si cancella da sola, insieme al PDF.
+- Serve un **PDF** (solo PDF, massimo 5 MB, limite dell'archivio) oppure un **link**; nota breve facoltativa (300 caratteri).
+- Anonimo: agli altri si mostra solo l'icona di chi ha inserito. Elimina: chi l'ha inserito o il coordinatore. Massimo 10 eventi in programma per persona.
+- Installazione: [`supabase/16_convegni.sql`](supabase/16_convegni.sql) nello SQL Editor, Run (rieseguibile). Crea anche l'archivio file privato `convegni`.
+
 ## Segnalazioni e proposte
 
 Scheda **Segnalazioni**: ogni utente scrive al coordinatore (segnalazione di un problema o proposta di miglioramento) e il coordinatore risponde nella stessa conversazione, come in una chat.
