@@ -331,9 +331,10 @@ async function avvio() {
 
 async function instrada() {
   ["#vista-login", "#vista-consenso", "#vista-password", "#vista-principale", "#avviso-uso", "#autore-login"].forEach((s) => mostra($(s), false));
+  mostra($("#firma-pagine"), true); // fuori dalla pagina di accesso: solo il nome
   mostra($("#barra"), !!io);
   mostra($("#btn-password"), true); impostaVistaPassword(false);
-  if (!io) { applicaStilePro(null, CFG); mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); mostra($("#autore-login"), true); return; }
+  if (!io) { applicaStilePro(null, CFG); mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); mostra($("#autore-login"), true); mostra($("#firma-pagine"), false); return; }
   mostra($("#avviso-uso"), false);
   $("#utente-nome").textContent = `${io.nome} ${io.cognome}`;
   $("#btn-avatar").innerHTML = svgAvatar(io.avatar, 34);
