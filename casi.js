@@ -112,6 +112,9 @@ export async function statoCasi({ demo, rpc, profilo }) {
   } catch { stato = null; return { visibile: false, daFare: 0 }; }
 }
 
+// Per la Home: quanti casi pubblicati restano da risolvere (si aggiorna mentre si gioca)
+export const casiDaFare = () => stato?.da_fare || 0;
+
 function aggiornaBollino() {
   const b = $("#cc-bollino");
   const n = stato?.da_fare || 0;
