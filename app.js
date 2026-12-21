@@ -6,7 +6,7 @@ import { apriPersonale } from "./personale.js";
 import { disegnaHome, iconaPeriodo, azzeraAnteprima } from "./home.js";
 import { preparaStilePro, applicaStilePro, icona, stileProAttivo } from "./pro.js";
 import { statoSegnalazioni, apriSegnalazioni, fermaSegnalazioni } from "./segnalazioni.js";
-import { statoCasi, apriCasi } from "./casi.js";
+import { statoCasi, apriCasi, casiDaFare } from "./casi.js";
 import { statoAllenamento, apriAllenamento, applicaPremi } from "./allenamento.js";
 import { apriInfo } from "./info.js";
 import { statoConvegni, apriConvegni } from "./convegni.js";
@@ -360,7 +360,7 @@ async function instrada() {
   const conHome = homeVisibile();
   mostra($("#scheda-home"), conHome); // in prova: solo per chi e' in HOME_VISIBILE_A
   $("#icona-periodo").textContent = conHome && !stileProAttivo() ? iconaPeriodo() + " " : "";
-  azzeraAnteprima(); statoQuizHome = { visibile: false }; segnalazioniHome = false;
+  azzeraAnteprima(); statoQuizHome = { visibile: false }; casiHome = { visibile: false }; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#scheda-casi"), false);
   mostra($("#scheda-allenamento"), false);
@@ -382,6 +382,7 @@ async function instrada() {
   // Casi clinici: decide il database (all'inizio: coordinatore e referenti)
   statoCasi({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((c) => {
     mostra($("#scheda-casi"), c.visibile);
+    casiHome = c; aggiornaHome();
   });
   // Allenamento: decide il database (all'inizio: coordinatore e referenti). Applica anche i premi scelti.
   statoAllenamento({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((a) => {
@@ -400,7 +401,7 @@ async function instrada() {
 // =====================================================================
 // Home a tema stagionale
 // =====================================================================
-let statoQuizHome = { visibile: false }, segnalazioniHome = false, convegniHome = null;
+let statoQuizHome = { visibile: false }, casiHome = { visibile: false }, segnalazioniHome = false, convegniHome = null;
 const homeVisibile = () => (CFG.HOME_VISIBILE_A || ["coordinatore"]).includes(io?.ruolo);
 
 function aggiornaHome() {
@@ -416,6 +417,7 @@ function aggiornaHome() {
       lista: attivi.map((x) => ({ stato: x.s, nome: nomeCorso(x.a), data: fmtData(x.a.data_scadenza) })),
     },
     quiz: statoQuizHome,
+    casi: { visibile: !!casiHome.visibile, daFare: casiHome.visibile ? casiDaFare() : 0 },
     cambi: visibileA(io.ruolo, CFG),
     segnalazioni: segnalazioniHome,
     biblioteca: nuoviBiblioteca,
