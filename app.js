@@ -360,7 +360,7 @@ async function instrada() {
   const conHome = homeVisibile();
   mostra($("#scheda-home"), conHome); // in prova: solo per chi e' in HOME_VISIBILE_A
   $("#icona-periodo").textContent = conHome && !stileProAttivo() ? iconaPeriodo() + " " : "";
-  azzeraAnteprima(); statoQuizHome = { visibile: false }; casiHome = { visibile: false }; segnalazioniHome = false;
+  azzeraAnteprima(); statoQuizHome = { visibile: false }; casiHome = { visibile: false }; allenamentoHome = false; segnalazioniHome = false;
   mostra($("#scheda-segnalazioni"), false);
   mostra($("#scheda-casi"), false);
   mostra($("#scheda-allenamento"), false);
@@ -387,6 +387,7 @@ async function instrada() {
   // Allenamento: decide il database (all'inizio: coordinatore e referenti). Applica anche i premi scelti.
   statoAllenamento({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io }).then((a) => {
     mostra($("#scheda-allenamento"), a.visibile);
+    allenamentoHome = !!a.visibile; aggiornaHome();
   });
   // Corsi e convegni: bacheca per tutti (si nasconde solo se il database non e' ancora pronto)
   statoConvegni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), archivio: api.archivio, profilo: io }).then((c) => {
@@ -401,7 +402,7 @@ async function instrada() {
 // =====================================================================
 // Home a tema stagionale
 // =====================================================================
-let statoQuizHome = { visibile: false }, casiHome = { visibile: false }, segnalazioniHome = false, convegniHome = null;
+let statoQuizHome = { visibile: false }, casiHome = { visibile: false }, allenamentoHome = false, segnalazioniHome = false, convegniHome = null;
 const homeVisibile = () => (CFG.HOME_VISIBILE_A || ["coordinatore"]).includes(io?.ruolo);
 
 function aggiornaHome() {
@@ -418,6 +419,7 @@ function aggiornaHome() {
     },
     quiz: statoQuizHome,
     casi: { visibile: !!casiHome.visibile, daFare: casiHome.visibile ? casiDaFare() : 0 },
+    allenamento: allenamentoHome,
     cambi: visibileA(io.ruolo, CFG),
     segnalazioni: segnalazioniHome,
     biblioteca: nuoviBiblioteca,

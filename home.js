@@ -142,7 +142,7 @@ function bannerAuguri(ctx, id, oggi) {
 let anteprima = ""; // solo per il coordinatore: prova un tema diverso da quello di oggi
 let ultimoContesto = null;
 
-// ctx: { io, svgAvatar, miei, stati: {scaduti, inScadenza, lista}, quiz: {visibile, daFare}, casi: {visibile, daFare}, cambi: bool, biblioteca: n. documenti nuovi, coordinatore: bool }
+// ctx: { io, svgAvatar, miei, stati: {scaduti, inScadenza, lista}, quiz: {visibile, daFare}, casi: {visibile, daFare}, allenamento: bool, cambi: bool, biblioteca: n. documenti nuovi, coordinatore: bool }
 export function disegnaHome(ctx) {
   ultimoContesto = ctx;
   if (stileProAttivo()) return disegnaHomePro(ctx);
@@ -160,6 +160,7 @@ export function disegnaHome(ctx) {
       testo: quiz.daFare ? "La domanda di oggi ti aspetta" : "Fatto per oggi, torna domani", allerta: quiz.daFare },
     casi?.visibile && { scheda: "casi", icona: "🩺", nome: "Casi clinici", allerta: !!casi.daFare,
       testo: casi.daFare ? `${casi.daFare} ${casi.daFare === 1 ? "caso da risolvere" : "casi da risolvere"}` : "Allenati con un caso a tappe" },
+    ctx.allenamento && { scheda: "allenamento", icona: "🎯", nome: "Allenamento", testo: "Ritmi, livelli e sopravvivenza" },
     cambi && { scheda: "cambi", icona: "🔁", nome: "Cambi turno", testo: "Chiedi o controlla un cambio turno" },
     { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti utili" },
@@ -224,6 +225,7 @@ function disegnaHomePro(ctx) {
       testo: quiz.daFare ? "Domanda di oggi da fare" : "Fatto per oggi", allerta: quiz.daFare },
     casi?.visibile && { scheda: "casi", icona: "casi", nome: "Casi clinici", allerta: !!casi.daFare,
       testo: casi.daFare ? `${casi.daFare} ${casi.daFare === 1 ? "caso da risolvere" : "casi da risolvere"}` : "Casi a tappe" },
+    ctx.allenamento && { scheda: "allenamento", icona: "allenamento", nome: "Allenamento", testo: "Ritmi, livelli, sopravvivenza" },
     cambi && { scheda: "cambi", icona: "cambi", nome: "Cambi turno", testo: "Richieste e approvazioni" },
     { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti" },

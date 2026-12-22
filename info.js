@@ -10,6 +10,7 @@
 export const AUTORE = { nome: "Lodovico Rossetti", ruolo: "Coordinatore Infermieristico" };
 
 const NOVITA = [
+  { data: "2026-12-22", testo: "Riquadro Allenamento in Home, subito dopo Casi clinici." },
   { data: "2026-12-21", testo: "Casi clinici aperti a tutti, con un riquadro in Home tra Quiz del giorno e Cambi turno." },
   { data: "2026-12-19", testo: "Home riordinata: in alto Quiz del giorno e Cambi turno, poi Biblioteca, Corsi e convegni, Portfolio, Reparto e Segnalazioni." },
   { data: "2026-12-19", testo: "Corsi e convegni: ognuno può segnalare ai colleghi un evento formativo con PDF o link. Si vede solo la tua icona e la voce sparisce da sola dopo l'evento." },
