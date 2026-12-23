@@ -107,6 +107,11 @@ svg.avatar { display: block; flex: none; }
 .btn-avatar { background: none; padding: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); line-height: 0; }
 /* Con la cornice premio il bordo chiaro del pulsante sparisce: la cornice prende il suo posto */
 .btn-avatar:has(> .con-cornice) { border-color: transparent; }
+/* Luccichio sulle cornici argento e oro: un lampo ogni 4 secondi, fermo per chi riduce le animazioni */
+.luccichio { animation: luccichio 4s ease-in-out infinite; }
+@keyframes luccichio { 0%, 55%, 100% { transform: scale(.45); opacity: .75; } 75% { transform: scale(1); opacity: 1; } 90% { transform: scale(.45); opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .luccichio { animation: none; transform: scale(.8); } }
+.al-premio.bloccato .luccichio { display: none; }
 .btn-avatar:hover { border-color: #fff; filter: none; transform: scale(1.05); }
 .griglia-avatar { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
 .griglia-avatar button { background: #fff; color: #374151; border: 2px solid var(--bordo); border-radius: 10px;

@@ -169,7 +169,7 @@
 .pro .pro-menu-btn { display: block; background: none; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); line-height: 0; }
 .pro .pro-menu-btn svg { width: 34px; height: 34px; }
 /* Cornice premio: niente bordo chiaro attorno, la cornice occupa tutto il pulsante */
-.pro .pro-menu-btn:has(> .con-cornice) { border: 0; }
+.pro .pro-menu-btn:has(> .con-cornice) { border: 0; overflow: visible; }
 .pro .pro-menu-btn svg.con-cornice { width: 38px; height: 38px; }
 .pro-prova-btn { padding: 4px 10px; font-size: .8rem; }
 .pro .pro-menu {
@@ -293,6 +293,7 @@
 /* Icona personale tonda anche quando il disegno ha lo sfondo quadrato */
 .pro .pro-menu-btn, .pro .pro-menu-chi svg { overflow: hidden; border-radius: 50%; }
 .pro .pro-menu-btn svg { display: block; }
+.pro .pro-menu-chi svg.con-cornice { overflow: visible; border-radius: 0; }
 /* Niente barra durante consenso, primo accesso e cambio password */
 .pro body:has(#vista-principale[hidden]) .pro-nav { display: none; }
 
