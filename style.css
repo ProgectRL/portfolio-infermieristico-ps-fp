@@ -105,6 +105,8 @@ td.centro, th.centro { text-align: center; }
 /* Avatar */
 svg.avatar { display: block; flex: none; }
 .btn-avatar { background: none; padding: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); line-height: 0; }
+/* Con la cornice premio il bordo chiaro del pulsante sparisce: la cornice prende il suo posto */
+.btn-avatar:has(> .con-cornice) { border-color: transparent; }
 .btn-avatar:hover { border-color: #fff; filter: none; transform: scale(1.05); }
 .griglia-avatar { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
 .griglia-avatar button { background: #fff; color: #374151; border: 2px solid var(--bordo); border-radius: 10px;
