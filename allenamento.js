@@ -7,7 +7,7 @@
 // Chi vede la sezione lo decide il database (all'inizio: coordinatore e referenti).
 // In modalita' demo la sezione non compare: serve il database per le regole e le soluzioni.
 import { icona, ic, stileProAttivo } from "./pro.js";
-import { svgAvatar } from "./avatars.js";
+import { svgAvatar, copiaIcona } from "./avatars.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -211,11 +211,15 @@ function conCornice(interno, cornice, dim) {
   const oro = cornice.endsWith("oro");
   const stelle = oro ? `<g fill="#fbe6a6" stroke="#7c5a10" stroke-width=".6">${[[40, 90, 1], [50, 91.4, 1.15], [60, 90, 1]].map(([x, y, k]) =>
     `<polygon transform="translate(${x} ${y + 2.6 * k}) scale(${k})" points="0,-2.6 .85,-.56 3.04,-.39 1.37,1.04 1.88,3.19 0,2.04 -1.88,3.19 -1.37,1.04 -3.04,-.39 -.85,-.56"/>`).join("")}</g>` : "";
-  return `<svg class="avatar" width="${dim}" height="${dim}" viewBox="0 0 100 100" role="img" aria-label="Icona con cornice ${esc(c.nome)}">
+  // Luccichio in alto a destra: solo argento e oro (animato in style.css)
+  const luce = cornice.endsWith("bronzo") ? "" : `<g transform="translate(82 18)"><g class="luccichio">
+    <circle r="9" fill="#fff" opacity=".35"/>
+    <path d="M0-17C1.6-4.5 4.5-1.6 17 0 4.5 1.6 1.6 4.5 0 17-1.6 4.5-4.5 1.6-17 0-4.5-1.6-1.6-4.5 0-17Z" fill="#fff" stroke="${oro ? "#b98a25" : "#7f93ab"}" stroke-width="1.2" stroke-linejoin="round"/></g></g>`;
+  return `<svg class="avatar con-cornice" width="${dim}" height="${dim}" viewBox="0 0 100 100" role="img" aria-label="Icona con cornice ${esc(c.nome)}">
     <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${stop}</linearGradient></defs>
     <g transform="translate(8 8) scale(.84)">${dentro}</g>
     <circle cx="50" cy="50" r="46.5" fill="none" stroke="url(#${id})" stroke-width="7"/>
-    ${cornice.endsWith("bronzo") ? "" : `<circle cx="50" cy="50" r="42.2" fill="none" stroke="url(#${id})" stroke-width="1"/>`}${stelle}</svg>`;
+    ${cornice.endsWith("bronzo") ? "" : `<circle cx="50" cy="50" r="42.2" fill="none" stroke="url(#${id})" stroke-width="1"/>`}${stelle}${luce}</svg>`;
 }
 
 // L'icona in alto a destra: premio scelto (o icona normale) con l'eventuale cornice. Solo per chi l'ha scelto.
@@ -227,7 +231,7 @@ export function applicaPremi() {
   if (sc.cornice) s = conCornice(s, sc.cornice, 34);
   $("#btn-avatar").innerHTML = s;
   const menu = document.querySelector(".pro-menu-btn:not(.pro-prova-btn)");
-  if (menu) menu.innerHTML = s;
+  if (menu) menu.innerHTML = copiaIcona(s);
 }
 
 // Colore d'accento e tema speciale: variabili CSS sullo stile professionale

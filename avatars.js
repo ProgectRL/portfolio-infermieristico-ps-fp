@@ -363,4 +363,11 @@ export function svgAvatar(id, dim = 40) {
     <g clip-path="url(#${clip})"><rect width="100" height="100" fill="${d.sfondo}"/>${d.svg()}</g></svg>`;
 }
 
+// Copia di un'icona SVG con id interni nuovi. Serve quando la stessa icona compare due volte nella pagina:
+// con id uguali il browser usa la prima copia e, se quella e' nascosta, ritaglio e sfumature spariscono.
+export function copiaIcona(svg) {
+  const n = `k${++contatore}`;
+  return svg.replace(/\bid="([^"]+)"/g, `id="${n}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${n}-$1)`);
+}
+
 export const avatarCasuale = () => AVATAR[Math.floor(Math.random() * AVATAR.length)];

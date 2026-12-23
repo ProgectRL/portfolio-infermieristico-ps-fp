@@ -6,6 +6,7 @@
 // Chi lo vede: config.js -> STILE_PRO_VISIBILE_A (aperto a tutti dal 17/12/2026).
 // Il coordinatore puo' tornare allo stile classico dal menu per confrontare.
 import { ICONE } from "./icone-linea.js";
+import { copiaIcona } from "./avatars.js";
 
 const $ = (s) => document.querySelector(s);
 const html = document.documentElement;
@@ -155,9 +156,9 @@ function costruisciMenu(si, io, ammesso) {
   }
   const tema = () => localStorage.getItem(K_TEMA) || "auto";
   const disegna = () => {
-    btn.innerHTML = $("#btn-avatar").innerHTML;
+    btn.innerHTML = copiaIcona($("#btn-avatar").innerHTML);
     menu.innerHTML = `
-      <div class="pro-menu-chi">${$("#btn-avatar").innerHTML}<div><b>${esc(io.nome)} ${esc(io.cognome)}</b><small>${RUOLI[io.ruolo] || ""} · codice ${esc(io.codice)}</small></div></div>
+      <div class="pro-menu-chi">${copiaIcona($("#btn-avatar").innerHTML)}<div><b>${esc(io.nome)} ${esc(io.cognome)}</b><small>${RUOLI[io.ruolo] || ""} · codice ${esc(io.codice)}</small></div></div>
       <button type="button" role="menuitem" data-m="icona">${ic("utente")}Cambia icona</button>
       ${$("#btn-password").hidden ? "" : `<button type="button" role="menuitem" data-m="password">${ic("chiave")}Cambia password</button>`}
       <div class="pro-menu-tema" role="group" aria-label="Aspetto">
