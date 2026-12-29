@@ -1051,5 +1051,485 @@
         }
       ]
     }
+  },
+  {
+    "codice": "sepsi-nonna-confusa",
+    "titolo": "La nonna un po' confusa",
+    "sottotitolo": "Dalla confusione in RSA allo shock settico, quasi senza febbre",
+    "area": "Medicina d'urgenza · Sepsi",
+    "autore": "Coordinamento infermieristico PS",
+    "durata": "10 minuti",
+    "avvertenza": "Caso didattico inventato a scopo formativo: nessun riferimento a pazienti reali. Le scelte cliniche seguono le linee guida Surviving Sepsis Campaign 2026 per l'adulto e le linee di indirizzo sulla sepsi di Regione Lombardia (2023); i protocolli aziendali e le decisioni del medico restano il riferimento operativo.",
+    "presentazione": {
+      "testo": "Ore 10:20. Una RSA invia in PS la signora Ines, 84 anni, circa 60 kg. L'operatrice che la accompagna riferisce: «Da ieri sera è un po' confusa e non ha fatto colazione, ma febbre vera non ne ha». Di solito la signora è lucida e cammina con il deambulatore. È ipertesa (pressione abituale 150/80), prende bisoprololo e in passato ha avuto calcoli renali. Ha un catetere vescicale da tre settimane: nella sacca c'è poca urina, torbida.",
+      "parametri": {
+        "FC": "104",
+        "PA": "104/58",
+        "SpO2": "94%",
+        "FR": "21",
+        "T": "37,6 °C",
+        "Coscienza": "Confusa"
+      }
+    },
+    "tappe": [
+      {
+        "titolo": "Al triage",
+        "situazione": "La signora apre gli occhi spontaneamente e risponde, ma non sa dire che giorno è e crede di essere a casa. È in aria ambiente. Non ha deficit di forza, la bocca è simmetrica e la parola è chiara. La glicemia capillare è 138 mg/dL. La sala d'attesa è piena.",
+        "parametri": {
+          "FC": "104",
+          "PA": "104/58",
+          "SpO2": "94%",
+          "FR": "21",
+          "T": "37,6 °C",
+          "Coscienza": "Confusa"
+        },
+        "domanda": "Come la valuti al triage?",
+        "opzioni": [
+          {
+            "testo": "qSOFA 1, quindi sotto la soglia di 2: priorità intermedia, esami di routine e rivalutazione dei parametri entro un'ora",
+            "corretta": false,
+            "commento": "No. Il qSOFA da solo è poco sensibile: un punteggio basso non esclude la sepsi. Le linee guida raccomandano di non usarlo come unico strumento di screening. [Fonte: Surviving Sepsis 2026, racc. 4]"
+          },
+          {
+            "testo": "Temperatura 37,6 °C e nessun brivido: infezione poco probabile, la confusione fa pensare prima a disidratazione o demenza",
+            "corretta": false,
+            "commento": "No. Nell'anziano la febbre può mancare. Una confusione comparsa da ieri in una persona di solito lucida è un segno acuto, non demenza. [Fonte: NICE NG253, racc. 1.4.1, 1.4.2 e 1.4.6]"
+          },
+          {
+            "testo": "NEWS2 8 con una probabile infezione urinaria: sospetta sepsi, priorità alta e valutazione medica immediata",
+            "corretta": true,
+            "commento": "Giusto. Punteggio alto, confusione nuova e una possibile fonte (catetere, urine torbide): il sospetto di sepsi va dichiarato subito, a voce, al medico. [Fonte: Regione Lombardia 2023, NEWS2; Surviving Sepsis 2026, racc. 4]"
+          },
+          {
+            "testo": "PA 104/58 e FC 104, parametri accettabili per l'età: la confusione porta prima a una TC encefalo, poi si vedrà il resto",
+            "corretta": false,
+            "commento": "No. Per lei, che di solito ha 150/80, 104 è una pressione bassa, e il betabloccante può frenare la frequenza. La TC può servire, ma non deve ritardare il percorso sepsi. [Fonte: NICE NG253, racc. 1.4.4 e 1.4.5]"
+          }
+        ],
+        "spiegazione": "NEWS2 della signora: FR 21 = 2, SpO2 94% = 1, aria ambiente = 0, PAS 104 = 1, FC 104 = 1, confusione di nuova insorgenza = 3, T 37,6 °C = 0. Totale 8. Il qSOFA invece è 1 (solo lo stato mentale). Surviving Sepsis 2026 (racc. 4, forte): per lo screening usare NEWS, NEWS2, MEWS o SIRS e non il qSOFA da solo. Regione Lombardia 2023: NEWS2 a tutti gli accessi in PS; un valore di 5 o più con infezione sospetta o certa deve far pensare alla sepsi. NICE NG253: non basarsi su febbre o ipotermia da sole per confermare o escludere la sepsi; gli anziani e le persone fragili possono non avere febbre, i betabloccanti possono limitare l'aumento della frequenza e la pressione va letta rispetto a quella abituale."
+      },
+      {
+        "titolo": "La prima ora",
+        "situazione": "Ore 10:35, sala emergenza. Il medico conferma la sospetta sepsi a probabile partenza urinaria. Hai posizionato due accessi venosi di buon calibro. Il lattato venoso è 4,2 mmol/L. Il medico prescrive emocolture, esami, urinocoltura, una prima dose di antibiotico ad ampio spettro e un primo bolo di cristalloidi da 250 mL, che un collega sta già collegando.",
+        "parametri": {
+          "FC": "108",
+          "PA": "98/54",
+          "PAM": "69",
+          "SpO2": "94%",
+          "FR": "24",
+          "T": "37,4 °C",
+          "Lattato": "4,2"
+        },
+        "domanda": "In che ordine procedi con colture e antibiotico?",
+        "opzioni": [
+          {
+            "testo": "Due set di emocolture e urinocoltura, poi subito l'antibiotico: tutto entro un'ora dal sospetto, senza attendere i referti",
+            "corretta": true,
+            "commento": "Giusto. Prima le colture, se non fanno perdere tempo, poi subito l'antibiotico. Il cronometro parte dal sospetto, non dal referto. [Fonte: Surviving Sepsis 2026, racc. 7, 16 e 17; Regione Lombardia 2023, Sepsis Six]"
+          },
+          {
+            "testo": "Emocolture e urinocoltura, poi antibiotico appena arrivano procalcitonina e leucociti, così si evita una terapia inutile",
+            "corretta": false,
+            "commento": "No. La decisione di iniziare l'antibiotico si basa sulla valutazione clinica, non sulla procalcitonina. Aspettarla fa solo perdere tempo. [Fonte: Surviving Sepsis 2026, racc. 22]"
+          },
+          {
+            "testo": "Antibiotico subito, prima di ogni prelievo: nella sepsi conta il tempo e le emocolture si possono fare anche dopo la prima dose",
+            "corretta": false,
+            "commento": "No. Con gli accessi già pronti i prelievi richiedono pochi minuti. Dopo la prima dose di antibiotico la probabilità di trovare il germe scende di oltre un terzo. [Fonte: Surviving Sepsis 2026, racc. 7]"
+          },
+          {
+            "testo": "Un solo set di emocolture al picco febbrile e antibiotico dopo l'ecografia, quando la fonte dell'infezione è confermata",
+            "corretta": false,
+            "commento": "No. Non si aspettano né la febbre, che qui potrebbe non arrivare mai, né la conferma della fonte. E i set raccomandati sono almeno due. [Fonte: Surviving Sepsis 2026, racc. 7 e 17; Regione Lombardia 2023, emocolture]"
+          }
+        ],
+        "spiegazione": "Surviving Sepsis 2026: emocolture il prima possibile e idealmente prima dell'antibiotico (racc. 7, forte); nella sepsi probabile o certa e in ogni sospetto shock settico antibiotico immediato, idealmente entro 1 ora dal riconoscimento (racc. 16 e 17, forti); per decidere se iniziarlo basta la valutazione clinica, senza procalcitonina (racc. 22); misurare il lattato (racc. 8). Regione Lombardia 2023, Sepsis Six entro la prima ora: ossigeno se serve, colture, antibiotico, liquidi, lattato, diuresi. Almeno 2 set di emocolture prima dell'antibiotico (4 flaconi, circa 40 mL in tutto), di cui almeno uno da puntura percutanea e uno da ogni accesso vascolare in sede da più di 48 ore. I prelievi non devono ritardare l'antibiotico oltre 45 minuti. Sui tempi le due fonti differiscono: Surviving Sepsis chiede 1 ora anche nella sepsi probabile o certa senza shock e ammette fino a 3 ore solo se la sepsi è possibile e non c'è shock (racc. 18); il documento lombardo indica 1-3 ore per la sepsi senza shock. L'urinocoltura si raccoglie secondo la procedura aziendale, mai dalla sacca; se il catetere è in sede da settimane, di norma dal catetere nuovo dopo la sostituzione (buona pratica, da procedura aziendale)."
+      },
+      {
+        "titolo": "La pressione scende",
+        "situazione": "Ore 10:55. Le colture sono partite, l'antibiotico è in infusione e il primo bolo da 250 mL è finito. La signora è più assonnata, le mani sono fredde e il tempo di riempimento capillare è di 5 secondi. Al torace non ci sono rantoli. Il cuore, all'ecografia rapida, si contrae bene. Un collega è preoccupato: «Ha 84 anni, se la riempiamo va in edema polmonare».",
+        "parametri": {
+          "FC": "112",
+          "PA": "82/40",
+          "PAM": "54",
+          "SpO2": "94%",
+          "FR": "25",
+          "T": "35,9 °C",
+          "Lattato": "4,2",
+          "Refill": "5 s"
+        },
+        "domanda": "Il medico chiede di proseguire con i liquidi. Qual è il modo giusto?",
+        "opzioni": [
+          {
+            "testo": "Fisiologica 500 mL in due ore, per prudenza: a 84 anni il rischio di edema polmonare viene prima della pressione",
+            "corretta": false,
+            "commento": "No. L'età da sola non giustifica un riempimento insufficiente in un paziente ipoperfuso. Qui il cuore si contrae bene e il torace è pulito: si procede a boli, rivalutando dopo ciascuno. [Fonte: Surviving Sepsis 2026, racc. 10; Regione Lombardia 2023, par. 4.6]"
+          },
+          {
+            "testo": "1.800 mL (30 mL/kg) in un'unica infusione a caduta libera, con rivalutazione dei parametri alla fine del volume previsto",
+            "corretta": false,
+            "commento": "No. La quantità è quella di riferimento, ma darla tutta senza controlli espone al sovraccarico. Si rivaluta dopo ogni bolo, non alla fine. [Fonte: Surviving Sepsis 2026, racc. 10; Regione Lombardia 2023, par. 4.6]"
+          },
+          {
+            "testo": "Albumina o gelatine al posto dei cristalloidi: restano più a lungo nei vasi e limitano il volume totale da infondere",
+            "corretta": false,
+            "commento": "No. I liquidi di prima scelta sono i cristalloidi. Le gelatine sono sconsigliate e l'albumina non è la prima scelta: può servire dopo grandi volumi di cristalloidi. [Fonte: Surviving Sepsis 2026, racc. 43, 45 e 47]"
+          },
+          {
+            "testo": "Cristalloidi bilanciati in boli da 250-500 mL in 15 minuti, rivalutando dopo ogni bolo pressione, refill e respiro",
+            "corretta": true,
+            "commento": "Giusto. Boli piccoli e ravvicinati, con un controllo dopo ciascuno: così si raggiunge il volume che serve senza accorgersi tardi di un sovraccarico. [Fonte: Surviving Sepsis 2026, racc. 10, 43 e 44; Regione Lombardia 2023, par. 4.6]"
+          }
+        ],
+        "spiegazione": "Surviving Sepsis 2026: nell'ipoperfusione da sepsi e nello shock settico almeno 30 mL/kg di cristalloidi nelle prime 3 ore, adattando il volume alla persona e rivalutando spesso (racc. 10); cristalloidi come prima scelta (racc. 43), meglio se bilanciati (racc. 44); no alle gelatine (racc. 47); il refill capillare aiuta a guidare la rianimazione (racc. 52). Regione Lombardia 2023 è più prudente: boli da 250-500 mL in non più di 15 minuti, guidati dall'ipotensione, e 30 mL/kg entro la prima ora come tetto massimo e non come minimo. Ci si ferma prima se compaiono segni di sovraccarico (tachipnea e dispnea, ortopnea, linee B all'ecografia; al letto anche i rantoli). Cambia anche il peso: ideale per la Lombardia, reale per Surviving Sepsis (salvo BMI oltre 30). Per 60 kg reali sono 1.800 mL; con il peso ideale il tetto può essere più basso. Il volume lo decide il medico. Da notare: la temperatura è scesa a 35,9 °C. Nella sepsi anche una temperatura bassa è un segnale di allarme."
+      },
+      {
+        "titolo": "I liquidi non bastano",
+        "situazione": "Ore 11:25. In tutto ha ricevuto 1.250 mL di cristalloidi bilanciati. La pressione è salita solo per pochi minuti dopo ogni bolo. Le ginocchia sono marezzate e alle basi polmonari compaiono i primi rantoli: hai iniziato ossigeno. Il medico decide di iniziare la noradrenalina. L'anestesista arriva per il catetere venoso centrale, ma servono almeno 30 minuti.",
+        "parametri": {
+          "FC": "116",
+          "PA": "80/38",
+          "PAM": "52",
+          "SpO2": "94% (O2 2 L/min)",
+          "FR": "27",
+          "T": "35,8 °C",
+          "Lattato": "4,6",
+          "Refill": "5 s"
+        },
+        "domanda": "Come ti organizzi?",
+        "opzioni": [
+          {
+            "testo": "Preparo la noradrenalina e intanto altri 1.000 mL di cristalloidi: l'infusione parte appena il catetere centrale è in sede",
+            "corretta": false,
+            "commento": "No. Trenta minuti con una PAM di 52 danneggiano gli organi. E i rantoli dicono che altri liquidi, adesso, rischiano di fare più male che bene. [Fonte: Surviving Sepsis 2026, racc. 11 e 12; Regione Lombardia 2023, par. 4.6]"
+          },
+          {
+            "testo": "Noradrenalina subito da una vena periferica di buon calibro, controllando spesso la sede; obiettivo PAM 60-65 mmHg",
+            "corretta": true,
+            "commento": "Giusto. Non si aspetta il catetere centrale. Si usa una vena grande e ben funzionante, si controlla spesso la sede e si misura la pressione sull'altro braccio. [Fonte: Surviving Sepsis 2026, racc. 12, 14 e 53; SIMEU 2021]"
+          },
+          {
+            "testo": "Dopamina da vena periferica in attesa del catetere centrale: è meno irritante per le vene e sostiene anche la diuresi",
+            "corretta": false,
+            "commento": "No. Il vasopressore di prima scelta è la noradrenalina. La dopamina dà più aritmie, non protegge il rene e può anch'essa ledere i tessuti se esce dalla vena. [Fonte: Surviving Sepsis 2026, racc. 53; SIMEU 2021, racc. 21]"
+          },
+          {
+            "testo": "Noradrenalina subito da vena periferica, con obiettivo PAM 80-85 mmHg perché la signora è ipertesa da molti anni",
+            "corretta": false,
+            "commento": "No. La via è giusta, l'obiettivo no. Una PAM più alta richiede più farmaco, aumenta il rischio di fibrillazione atriale e non migliora la sopravvivenza. Negli ipertesi cronici uno studio ha visto meno dialisi con l'obiettivo alto, ma dai 65 anni in su i dati favoriscono quello più basso. [Fonte: Surviving Sepsis 2026, racc. 13 e 14]"
+          }
+        ],
+        "spiegazione": "Surviving Sepsis 2026: se l'ipotensione persiste dopo il bolo iniziale si passa al vasopressore, e nello shock instabile si può iniziare insieme ai liquidi (racc. 11). Riguardando il caso, con PAM 54 e refill di 5 secondi la noradrenalina si poteva considerare già alle 10:55. Si parte da vena periferica invece di aspettare l'accesso centrale (racc. 12); noradrenalina come prima scelta rispetto alla dopamina (racc. 53, forte), sconsigliata anche da SIMEU. Obiettivo iniziale: PAM 65 mmHg nell'adulto (racc. 13) e 60-65 mmHg dai 65 anni in su (racc. 14, novità 2026). Le linee lombarde del 2023, precedenti a questa novità, indicano una PAM sopra 65 da personalizzare: l'obiettivo lo stabilisce il medico. Al letto: vena di buon calibro del braccio o dell'avambraccio, evitando mano e polso, con reflusso verificato (SIMEU cita la vena antecubitale, Surviving Sepsis non indica una sede); pompa e via dedicata; bracciale sull'altro braccio e niente vene delle gambe (SIMEU 2021); controllo frequente di dolore, pallore e gonfiore nella sede; pressione ogni pochi minuti finché non è stabile. Se la vena stravasa: fermare l'infusione da quella via, avvisare subito, ripartire da un altro accesso e non togliere la cannula prima di aver sentito il medico: può servire per il trattamento locale."
+      },
+      {
+        "titolo": "Da dove viene?",
+        "situazione": "Ore 12:20. Con la noradrenalina la pressione tiene e la signora è un po' più sveglia. Il lattato è sceso. Dal catetere vescicale, sostituito, sono usciti solo 15 mL in un'ora. L'ecografia al letto mostra il rene destro dilatato; la TC conferma un calcolo che ostruisce l'uretere. La figlia è appena arrivata.",
+        "parametri": {
+          "FC": "102",
+          "PA": "96/48",
+          "PAM": "64",
+          "SpO2": "95% (O2 2 L/min)",
+          "FR": "22",
+          "T": "36,1 °C",
+          "Lattato": "3,4",
+          "Refill": "3 s",
+          "Diuresi": "15 mL/h"
+        },
+        "domanda": "Qual è la priorità adesso?",
+        "opzioni": [
+          {
+            "testo": "Continuare antibiotico e noradrenalina per 24-48 ore: il drenaggio del rene si valuta se non c'è risposta alla terapia",
+            "corretta": false,
+            "commento": "No. Dietro un'ostruzione l'antibiotico arriva male e l'infezione resta sotto pressione. Aspettare 24-48 ore può costare la vita. [Fonte: Surviving Sepsis 2026, racc. 23 e 24]"
+          },
+          {
+            "testo": "Furosemide per far ripartire la diuresi, poi trasferimento in reparto: il lattato sta scendendo e la pressione tiene",
+            "corretta": false,
+            "commento": "No. La diuresi è bassa per lo shock e il danno renale, con un rene ostruito, non per mancanza di diuretico. E una paziente in noradrenalina ha bisogno di area critica. [Ragionamento clinico sul caso]"
+          },
+          {
+            "testo": "Drenaggio urgente del rene ostruito, idealmente entro 6 ore: preparo la paziente e il trasporto monitorato",
+            "corretta": true,
+            "commento": "Giusto. È il controllo della fonte: senza liberare l'uretere, antibiotico e noradrenalina guadagnano solo tempo. [Fonte: Surviving Sepsis 2026, racc. 24]"
+          },
+          {
+            "testo": "Aspettare che il lattato torni normale e la noradrenalina sia sospesa, poi programmare il drenaggio in sicurezza",
+            "corretta": false,
+            "commento": "No. La rianimazione prosegue insieme al drenaggio, non prima. Finché la fonte resta chiusa è difficile che lo shock si risolva. [Fonte: Surviving Sepsis 2026, racc. 24 e 51]"
+          }
+        ],
+        "spiegazione": "Surviving Sepsis 2026: cercare presto una fonte che richieda un intervento urgente (racc. 23) e controllarla idealmente entro 6 ore dalla diagnosi (racc. 24); la pielonefrite con ostruzione è tra gli esempi citati. Il drenaggio si fa con uno stent ureterale o con una nefrostomia, secondo la disponibilità e la decisione di urologo e anestesista. Il lattato va misurato in serie, ma non si continuano i liquidi solo per normalizzarlo (racc. 51). Nello shock settico è suggerito anche un corticosteroide endovena, di solito idrocortisone, su decisione medica (racc. 79). Con la figlia: obiettivi di cura e prognosi si discutono con il paziente e i familiari in modo precoce, entro 72 ore (racc. 100 e 101). Chiedere subito se la signora ha espresso volontà o disposizioni anticipate aiuta tutta l'équipe."
+      }
+    ],
+    "debriefing": {
+      "testo": "Alle 13:30 l'urologo ha posizionato uno stent ureterale: è uscita urina purulenta. La signora è stata ricoverata in terapia intensiva e la noradrenalina è stata sospesa il giorno dopo. Emocolture e urinocoltura sono risultate positive per Escherichia coli e l'antibiotico è stato ristretto. È tornata in RSA dopo dodici giorni, di nuovo lucida. Le tre cose che hanno fatto la differenza: aver preso sul serio una confusione senza febbre, la noradrenalina iniziata senza aspettare il catetere centrale e la ricerca immediata della fonte.",
+      "punti": [
+        "Nell'anziano la sepsi può presentarsi con confusione, sonnolenza o inappetenza, senza febbre. Una temperatura bassa è un segnale di allarme.",
+        "Screening con NEWS2: 5 o più con sospetta infezione = pensare alla sepsi. Il qSOFA da solo non basta.",
+        "Prima ora: lattato, almeno 2 set di emocolture, antibiotico, liquidi se ipoteso o ipoperfuso, controllo della diuresi, ossigeno se serve.",
+        "Liquidi: cristalloidi bilanciati in boli, con rivalutazione dopo ogni bolo. Riferimento 30 mL/kg nelle prime 3 ore per Surviving Sepsis; per Regione Lombardia è il tetto massimo. Il volume lo decide il medico.",
+        "Ipotensione che persiste: noradrenalina subito, anche da vena periferica. PAM 65 mmHg, 60-65 dai 65 anni in su.",
+        "Cercare la fonte e controllarla idealmente entro 6 ore. L'antibiotico non basta se c'è un'ostruzione o un ascesso."
+      ],
+      "domande_briefing": [
+        "Al nostro triage il NEWS2 viene calcolato sempre? Che cosa facciamo quando è 5 o più?",
+        "Dove sono i flaconi per le emocolture e quanto tempo passa, da noi, tra il sospetto e la prima dose di antibiotico?",
+        "Abbiamo un protocollo per la noradrenalina da vena periferica? Sappiamo cosa fare in caso di stravaso?",
+        "Di notte e nei festivi, chi chiamiamo per drenare un rene ostruito e infetto?"
+      ],
+      "fonti": [
+        {
+          "titolo": "Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026 (Prescott et al., Intensive Care Medicine)",
+          "link": "https://doi.org/10.1007/s00134-026-08361-1"
+        },
+        {
+          "titolo": "Regione Lombardia - Linee di indirizzo sulla sepsi nell'adulto (decreto 20674 del 21/12/2023)",
+          "link": "https://www.regione.lombardia.it/sanita/prevenzione-e-stili-di-vita/lotta-alla-sepsi"
+        },
+        {
+          "titolo": "SIMEU - Consensus sulla sepsi in Pronto Soccorso, revisione 2021"
+        },
+        {
+          "titolo": "NICE NG253 - Suspected sepsis in people aged 16 or over: recognition, assessment and early management",
+          "link": "https://www.nice.org.uk/guidance/ng253"
+        }
+      ]
+    }
+  },
+  {
+    "codice": "anafilassi-compleanno",
+    "titolo": "Cena di compleanno",
+    "sottotitolo": "Orticaria e vomito dopo il dolce, poi broncospasmo e shock",
+    "area": "Medicina d'urgenza · Anafilassi",
+    "autore": "Coordinamento infermieristico PS",
+    "durata": "10 minuti",
+    "avvertenza": "Caso didattico inventato a scopo formativo: nessun riferimento a pazienti reali. Le scelte cliniche seguono le linee guida ERC 2025 (recepite da IRC), la guida Resuscitation Council UK 2021 e la linea guida NICE NG258 del 2026; i protocolli aziendali e le decisioni del medico restano il riferimento operativo.",
+    "presentazione": {
+      "testo": "Ore 21:45. Due amici accompagnano in auto Davide, 19 anni, 70 kg. Erano al ristorante per un compleanno. Alle 21:15 ha mangiato una fetta di torta; dieci minuti dopo sono comparsi prurito e macchie rosse su tutto il corpo, poi ha vomitato due volte. Ha un'asma lieve e da bambino gli avevano detto di evitare le nocciole. Gli amici: «Sarà un'allergia, magari basta un po' di cortisone».",
+      "parametri": {
+        "FC": "116",
+        "PA": "108/62",
+        "SpO2": "94%",
+        "FR": "24",
+        "GCS": "15"
+      }
+    },
+    "tappe": [
+      {
+        "titolo": "Al triage",
+        "situazione": "Davide è arrivato camminando. Ha pomfi diffusi su tronco e braccia e le labbra gonfie. Dice che la gola «stringe» e la voce è un po' rauca. Mentre parla si sente un sibilo leggero.",
+        "parametri": {
+          "FC": "116",
+          "PA": "108/62",
+          "SpO2": "94%",
+          "FR": "24",
+          "GCS": "15"
+        },
+        "domanda": "Che cosa pensi e che cosa fai?",
+        "opzioni": [
+          {
+            "testo": "Reazione allergica cutanea con pressione normale: antistaminico e cortisone da protocollo, poi osservazione in sala d'attesa",
+            "corretta": false,
+            "commento": "No. Voce rauca, sibilo e vomito dicono che non è solo la pelle. Antistaminico e cortisone non trattano vie aeree, respiro e circolo. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "Anafilassi: sdraiato in barella in sala emergenza, medico subito e adrenalina intramuscolo senza attendere altro",
+            "corretta": true,
+            "commento": "Giusto. Pelle e mucose più un problema respiratorio, pochi minuti dopo un alimento sospetto: basta questo. La diagnosi è clinica e l'adrenalina si dà subito, su prescrizione o secondo il protocollo aziendale. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "Possibile anafilassi, da confermare: accesso venoso, prelievo per la triptasi e adrenalina solo se la pressione scende",
+            "corretta": false,
+            "commento": "No. L'ipotensione non è necessaria per la diagnosi e la triptasi non serve per decidere. Aspettare che la pressione crolli è l'errore più pericoloso. [Fonte: IRC/ERC 2025, cap. 6; Resuscitation Council UK 2021]"
+          },
+          {
+            "testo": "Riacutizzazione d'asma scatenata dall'allergia: salbutamolo per aerosol in ambulatorio e rivalutazione dopo 20 minuti",
+            "corretta": false,
+            "commento": "No. Un paziente con orticaria, labbra gonfie, vomito e sibilo ha un'anafilassi. Il salbutamolo può aiutare il broncospasmo, ma non sostituisce l'adrenalina. [Fonte: IRC/ERC 2025, cap. 6]"
+          }
+        ],
+        "spiegazione": "ERC 2025 (IRC, cap. 6), secondo i criteri della World Allergy Organization: l'anafilassi è probabile quando, in minuti o poche ore, compaiono insieme segni di cute o mucose e almeno un problema respiratorio, di circolo o gastrointestinale severo (vomito ripetuto, crampi intensi: pesa soprattutto se l'allergene non è un alimento). È probabile anche quando ipotensione, broncospasmo o interessamento della laringe compaiono dopo il contatto con un allergene noto o molto probabile, perfino senza segni sulla pelle. Resuscitation Council UK: i segni cutanei possono mancare nel 10-20% dei casi. L'adrenalina si dà al primo sospetto. Da subito il paziente non cammina più: si sposta in barella."
+      },
+      {
+        "titolo": "La prima dose",
+        "situazione": "Ore 21:49, sala emergenza. Il medico arriva mentre lo sistemi in barella; in quei pochi minuti Davide è peggiorato: sibili su tutto il torace, pallore, sudore freddo. Il medico dice: «Adrenalina, subito». L'accesso venoso non c'è ancora. In mano hai una fiala da 1 mg in 1 mL.",
+        "parametri": {
+          "FC": "128",
+          "PA": "86/46",
+          "SpO2": "90%",
+          "FR": "30",
+          "GCS": "15"
+        },
+        "domanda": "Quale somministrazione prepari e confermi a voce con il medico?",
+        "opzioni": [
+          {
+            "testo": "0,5 mg (mezza fiala) sottocute nel braccio, da ripetere dopo 15 minuti se i sintomi non migliorano",
+            "corretta": false,
+            "commento": "No. La via sottocutanea non è raccomandata: con la cute mal perfusa l'assorbimento è lento. E 15 minuti sono troppi. [Fonte: IRC/ERC 2025, cap. 6; Resuscitation Council UK 2021]"
+          },
+          {
+            "testo": "1 mg (una fiala intera) in bolo endovenoso appena c'è l'accesso, perché la pressione è già bassa",
+            "corretta": false,
+            "commento": "No. È la dose dell'arresto cardiaco. In un paziente con polso può causare aritmie gravi, ischemia e crisi ipertensiva. E intanto si perde tempo a cercare la vena. [Fonte: Resuscitation Council UK 2021]"
+          },
+          {
+            "testo": "1 mg nebulizzato con ossigeno, visti i sibili, e la via intramuscolare solo se non basta",
+            "corretta": false,
+            "commento": "No. L'adrenalina nebulizzata può essere aggiunta, ma se ne assorbe pochissima: non deve mai ritardare l'intramuscolo. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "0,5 mg (mezza fiala) intramuscolo nella faccia laterale della coscia, a metà, da ripetere dopo 5 minuti se serve",
+            "corretta": true,
+            "commento": "Giusto. Dose, via e sede corrette. Con la fiala da 1 mg in 1 mL sono 0,5 mL non diluiti. Serve un ago abbastanza lungo da arrivare al muscolo (di solito 25 mm). Meglio scoprire la coscia: con i vestiti spessi l'ago può non arrivarci. [Fonte: IRC/ERC 2025, cap. 6; Resuscitation Council UK 2021, appendice 2]"
+          }
+        ],
+        "spiegazione": "ERC 2025 (IRC, cap. 6): adrenalina intramuscolo 0,5 mg nell'adulto al primo sospetto, nella faccia laterale della coscia, da ripetere dopo circa 5 minuti se non c'è miglioramento. L'adrenalina nebulizzata si può aggiungere in caso di ostruzione delle vie aeree superiori o broncospasmo, senza ritardare l'intramuscolo. La via endovenosa è riservata a personale esperto, con monitoraggio completo e in infusione titolata. Resuscitation Council UK: sconsigliate la via sottocutanea e quella inalatoria al posto dell'intramuscolo; il bolo endovenoso non è raccomandato fuori dall'arresto cardiaco. Ripetere a voce dose, via e concentrazione aiuta a non scambiare la dose intramuscolo con quella endovenosa."
+      },
+      {
+        "titolo": "«Fammi alzare»",
+        "situazione": "Ore 21:52. L'adrenalina è stata iniettata alle 21:50. Davide è agitato, ha di nuovo la nausea e vuole mettersi seduto sul bordo del letto per andare in bagno a vomitare. Un collega sta posizionando l'accesso venoso.",
+        "parametri": {
+          "FC": "132",
+          "PA": "82/44",
+          "SpO2": "91%",
+          "FR": "30",
+          "GCS": "15"
+        },
+        "domanda": "Come lo assisti in questi minuti?",
+        "opzioni": [
+          {
+            "testo": "Sdraiato con le gambe sollevate, sul fianco se vomita; ossigeno 15 L/min e cristalloidi in bolo, 10-20 mL/kg",
+            "corretta": true,
+            "commento": "Giusto. Con la pressione a 82 deve restare sdraiato. Ossigeno ad alto flusso e liquidi subito dopo la prima dose di adrenalina. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "Seduto a 90 gradi con le gambe giù dal letto, perché respira male; ossigeno 15 L/min e liquidi solo se la pressione non risale",
+            "corretta": false,
+            "commento": "No. Seduto con le gambe estese va bene solo se il circolo è conservato. Qui è in shock: metterlo seduto di colpo può svuotare il cuore e causare l'arresto. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "In bagno in carrozzina, accompagnato e con saturimetro: vomitare lo aiuta a eliminare l'allergene; i liquidi al ritorno",
+            "corretta": false,
+            "commento": "No. Alzarsi durante un'anafilassi con ipotensione può essere fatale in pochi minuti. Si usa un sacchetto, a letto e sul fianco. [Fonte: IRC/ERC 2025, cap. 6; Resuscitation Council UK 2021]"
+          },
+          {
+            "testo": "Sdraiato con le gambe sollevate; ossigeno 2 L/min con occhialini e 250 mL di cristalloidi in un'ora, per non sovraccaricarlo",
+            "corretta": false,
+            "commento": "No. La posizione è giusta, il resto è troppo poco. Serve ossigeno a 15 L/min, da regolare poi, e liquidi in bolo: nell'anafilassi il plasma esce rapidamente dai vasi. [Fonte: IRC/ERC 2025, cap. 6]"
+          }
+        ],
+        "spiegazione": "ERC 2025 (IRC, cap. 6): tenere il paziente sdraiato, non farlo sedere né alzare, perché le morti per anafilassi sono state associate alla posizione eretta. Supino con le gambe sollevate per favorire il ritorno venoso; seduto con le gambe estese solo se prevalgono i sintomi respiratori e il circolo non è compromesso. Ossigeno al 100% a 15 L/min, poi da regolare per una SpO2 del 94-98%. Subito dopo la prima adrenalina: accesso di grosso calibro (o intraosseo) e cristalloidi in boli da 10-20 mL/kg, da ripetere secondo la risposta. Per 70 kg sono 700-1.400 mL (Resuscitation Council UK indica 500-1.000 mL per bolo nell'adulto)."
+      },
+      {
+        "titolo": "Cinque minuti dopo",
+        "situazione": "Ore 21:55. Sono passati cinque minuti dalla prima dose. Il primo bolo di cristalloidi sta scendendo. I sibili ci sono ancora e la voce è più rauca. Il collega chiede: «Con la frequenza a 134, siamo sicuri di dare altra adrenalina?».",
+        "parametri": {
+          "FC": "134",
+          "PA": "84/46",
+          "SpO2": "92%",
+          "FR": "28",
+          "GCS": "15"
+        },
+        "domanda": "Che cosa proponi al medico?",
+        "opzioni": [
+          {
+            "testo": "Clorfenamina e idrocortisone endovena adesso, e una seconda dose di adrenalina se tra 15 minuti non migliora",
+            "corretta": false,
+            "commento": "No. Antistaminico e cortisone agiscono lentamente e non trattano lo shock. L'antistaminico di prima generazione in vena rapida può abbassare ancora la pressione. [Fonte: IRC/ERC 2025, cap. 6]"
+          },
+          {
+            "testo": "Aspettare che la frequenza scenda sotto 120 con i liquidi, poi ripetere l'adrenalina a dose dimezzata, 0,25 mg",
+            "corretta": false,
+            "commento": "No. La tachicardia è dovuta soprattutto allo shock e di solito migliora trattandolo. La seconda dose è uguale alla prima. [Fonte: IRC/ERC 2025, cap. 6, per la dose; ragionamento clinico sul caso, per la tachicardia]"
+          },
+          {
+            "testo": "Seconda dose di adrenalina 0,5 mg intramuscolo adesso, e intanto preparare l'infusione endovenosa se non dovesse bastare",
+            "corretta": true,
+            "commento": "Giusto. Dopo 5 minuti senza miglioramento si ripete la stessa dose. Prepararsi in anticipo all'infusione evita un vuoto se anche la seconda non basta. [Fonte: IRC/ERC 2025, cap. 6; Resuscitation Council UK 2021]"
+          },
+          {
+            "testo": "Noradrenalina in infusione al posto dell'adrenalina, perché alza la pressione senza accelerare ancora il cuore",
+            "corretta": false,
+            "commento": "No. L'adrenalina resta il primo farmaco: agisce anche sui bronchi e frena la reazione. La noradrenalina si considera se l'adrenalina non basta. [Fonte: IRC/ERC 2025, cap. 6]"
+          }
+        ],
+        "spiegazione": "ERC 2025 (IRC, cap. 6): ripetere l'adrenalina intramuscolo se non c'è miglioramento entro 5 minuti (il testo indica 3-5 minuti, secondo la risposta clinica). Se i sintomi continuano, in ambiente monitorato e con personale formato si considera l'infusione endovenosa, partendo da 0,1 mcg/kg/min. Un secondo vasoattivo, come la noradrenalina, si considera se l'adrenalina non basta. Gli antistaminici alleviano i sintomi della pelle ma non devono ritardare l'adrenalina; i corticosteroidi non sono raccomandati di routine. Resuscitation Council UK: si parla di anafilassi refrattaria quando i problemi di respiro o circolo continuano dopo due dosi intramuscolo adeguate; finché l'infusione non è pronta si ripete l'intramuscolo ogni 5 minuti."
+      },
+      {
+        "titolo": "«Sto bene, posso andare?»",
+        "situazione": "Ore 23:00. Dopo la seconda dose e 1.400 mL di cristalloidi Davide è migliorato in fretta e alle 22:30 i sintomi sono scomparsi. Ora è seduto a letto e chiede di tornare a casa con gli amici, che lo aspettano fuori. La triptasi è stata prelevata all'inizio delle cure e di nuovo alle 22:50.",
+        "parametri": {
+          "FC": "92",
+          "PA": "118/70",
+          "SpO2": "98%",
+          "FR": "16",
+          "GCS": "15"
+        },
+        "domanda": "Quanto deve restare in osservazione?",
+        "opzioni": [
+          {
+            "testo": "Due ore dalla scomparsa dei sintomi: ha risposto bene alla terapia e gli amici possono restare con lui durante la notte",
+            "corretta": false,
+            "commento": "No. Le 2 ore valgono solo per chi ha risposto bene a una sola dose, ha già due autoiniettori e sa usarli. Lui ha avuto bisogno di due dosi. [Fonte: NICE NG258, racc. 1.1.7 e 1.1.8]"
+          },
+          {
+            "testo": "Almeno 12 ore dalla scomparsa dei sintomi: la compromissione respiratoria è stata severa ed è notte",
+            "corretta": true,
+            "commento": "Giusto. Due dosi richiederebbero almeno 6 ore, ma la compromissione respiratoria severa e l'orario notturno portano l'osservazione ad almeno 12. [Fonte: NICE NG258, racc. 1.1.8 e 1.1.9]"
+          },
+          {
+            "testo": "Sei ore dalla scomparsa dei sintomi: sono state necessarie due dosi di adrenalina, quindi può uscire verso le 4:30",
+            "corretta": false,
+            "commento": "No. Sei ore sono il minimo dopo due dosi, se non c'è altro. Qui ci sono anche una compromissione respiratoria severa e l'arrivo di notte: servono almeno 12 ore. [Fonte: NICE NG258, racc. 1.1.8 e 1.1.9]"
+          },
+          {
+            "testo": "Quattro ore, con una dose di cortisone prima di uscire per prevenire la ricaduta e un controllo dal medico il giorno dopo",
+            "corretta": false,
+            "commento": "No. Non ci sono prove solide che il cortisone prevenga la ricaduta, e 4 ore non bastano dopo una reazione così. [Fonte: IRC/ERC 2025, cap. 6, per il cortisone; NICE NG258, racc. 1.1.9]"
+          }
+        ],
+        "spiegazione": "NICE NG258 (2026), con i tempi già indicati da Resuscitation Council UK 2021, contati dalla scomparsa dei sintomi. 2 ore: buona risposta a una sola dose data entro 30 minuti dall'esordio, sintomi del tutto scomparsi, due autoiniettori validi che il paziente sa usare e una persona adulta che resta con lui. Almeno 6 ore: due dosi, oppure una precedente reazione bifasica. Almeno 12 ore: più di due dosi, asma severa o compromissione respiratoria severa, allergene che può essere ancora in assorbimento, arrivo in orario notturno, difficoltà a riconoscere un peggioramento o a raggiungere l'ospedale. Resuscitation Council UK: la reazione bifasica compare in circa il 5% dei casi, in mediana dopo circa 12 ore. Triptasi (NICE): un campione appena iniziate le cure, un secondo entro 1-2 ore dall'esordio (non oltre 4). Secondo Resuscitation Council UK un valore normale non esclude l'anafilassi."
+      }
+    ],
+    "debriefing": {
+      "testo": "Davide è rimasto in osservazione fino a tarda mattina, senza ricadute. Il ristorante ha confermato che la torta conteneva pasta di nocciole. Prima di uscire si è alzato in piedi senza capogiri, ha ricevuto due autoiniettori di adrenalina secondo il percorso aziendale, ha provato con il dispositivo di prova (dopo l'uso ci si sdraia e non ci si rialza di colpo) e ha avuto un piano scritto e l'invio all'allergologo. Le tre cose che hanno fatto la differenza: riconoscere l'anafilassi con la pressione ancora normale, dare subito l'adrenalina intramuscolo e non farlo alzare.",
+      "punti": [
+        "Pelle o mucose più respiro, circolo o sintomi gastrointestinali severi (soprattutto se l'allergene non è un alimento) = anafilassi probabile. La pressione può essere ancora normale e i segni cutanei possono mancare.",
+        "Adrenalina intramuscolo 0,5 mg nell'adulto, faccia laterale della coscia, al primo sospetto. Con la fiala da 1 mg/mL sono 0,5 mL.",
+        "Dopo 5 minuti senza miglioramento: seconda dose uguale. Se due dosi non bastano, infusione endovenosa con monitoraggio e personale esperto.",
+        "Sdraiato, gambe sollevate. Mai farlo alzare o camminare, nemmeno per andare in bagno.",
+        "Ossigeno 15 L/min e poi SpO2 94-98%; cristalloidi in boli da 10-20 mL/kg.",
+        "Antistaminici e cortisone non sostituiscono e non ritardano l'adrenalina.",
+        "Osservazione di 2, 6 o 12 ore secondo la gravità. A casa solo con due autoiniettori in mano, istruzioni provate e invio all'allergologo."
+      ],
+      "domande_briefing": [
+        "L'adrenalina per l'intramuscolo è pronta in triage e in sala, con ago e siringa adatti? Chi la controlla?",
+        "Al triage possiamo dare la prima dose secondo un protocollo, o dobbiamo aspettare il medico? Quanto tempo passa?",
+        "Abbiamo una tabella già pronta per l'infusione di adrenalina nell'anafilassi refrattaria?",
+        "Come consegniamo gli autoiniettori alla dimissione, di notte e nei festivi? Chi insegna a usarli?"
+      ],
+      "fonti": [
+        {
+          "titolo": "IRC - Cap. 6 Circostanze speciali nella rianimazione (traduzione italiana ERC 2025)",
+          "link": "https://www.ircouncil.it/wp-content/uploads/2026/10/CAPITOLO_6-CIRCOSTANZE-SPECIALI.pdf"
+        },
+        {
+          "titolo": "ERC Guidelines 2025 - Special Circumstances in Resuscitation (Resuscitation)",
+          "link": "https://doi.org/10.1016/j.resuscitation.2025.110753"
+        },
+        {
+          "titolo": "Resuscitation Council UK - Emergency treatment of anaphylaxis: guidelines for healthcare providers (2021)",
+          "link": "https://www.resus.org.uk/media/337/download"
+        },
+        {
+          "titolo": "NICE NG258 - Anaphylaxis: assessment and referral after emergency treatment (2026)",
+          "link": "https://www.nice.org.uk/guidance/ng258"
+        },
+        {
+          "titolo": "World Allergy Organization anaphylaxis guidance 2020 (Cardona et al., World Allergy Organ J)",
+          "link": "https://doi.org/10.1016/j.waojou.2020.100472"
+        }
+      ]
+    }
   }
 ]
