@@ -131,9 +131,9 @@ Si risponde una sola volta; la scheda "Le mie risposte" serve per ripassare.
 
 Ruolo `ospite`, per esterni al reparto. Il coordinatore lo crea da **Personale → Aggiungi una persona → Ruolo: Ospite** (codice `OSP...`, senza email).
 
-- Vede: Home, Quiz del giorno, Casi clinici e Allenamento (se aperti agli infermieri), i soli **link** della Biblioteca, Informazioni.
-- Non vede: Portfolio, Reparto, Cambi turno, Corsi e convegni, Segnalazioni, file caricati in Biblioteca, percentuali del gruppo, icone dei colleghi. Non conta nelle statistiche.
-- Installazione: [`supabase/18_profilo_ospite.sql`](supabase/18_profilo_ospite.sql) nello SQL Editor, Run (rieseguibile). Da rieseguire dopo 04, 08, 10 o 11.
+- Vede: Home, Quiz del giorno, Casi clinici e Allenamento (se aperti agli infermieri), i soli **link** della Biblioteca, Corsi e convegni (sola lettura, senza l'icona di chi inserisce), Informazioni.
+- Non vede: Portfolio, Reparto, Cambi turno, Segnalazioni, file caricati in Biblioteca, percentuali del gruppo, icone dei colleghi. Non conta nelle statistiche.
+- Installazione: [`supabase/18_profilo_ospite.sql`](supabase/18_profilo_ospite.sql) nello SQL Editor, Run (rieseguibile). Da rieseguire dopo 04, 08, 10, 11 o 16.
 - Nel database `mio_ruolo()` è null per l'ospite: ogni sezione nuova nasce chiusa agli ospiti e si apre solo con `e_ospite()`. Nell'app i testi sul reparto hanno la classe `no-ospite`.
 
 ## Corsi e convegni

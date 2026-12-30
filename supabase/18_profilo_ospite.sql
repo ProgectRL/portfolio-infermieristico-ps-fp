@@ -5,15 +5,16 @@
 --
 -- L'ospite e' un esterno al reparto. I permessi sono applicati qui, non solo nell'app:
 --  * VEDE: Quiz del giorno, Casi clinici e Allenamento (solo se aperti anche agli infermieri),
---    i LINK della Biblioteca, il proprio profilo;
---  * NON VEDE: portfolio, panoramica e numeri del reparto, cambi turno, corsi e convegni,
---    segnalazioni, file caricati in Biblioteca, consigli, icone e risposte dei colleghi;
+--    i LINK della Biblioteca, il proprio profilo,
+--    Corsi e convegni in sola lettura e senza l'icona di chi ha inserito l'evento;
+--  * NON VEDE: portfolio, panoramica e numeri del reparto, cambi turno, segnalazioni,
+--    file caricati in Biblioteca, consigli, icone e risposte dei colleghi;
 --  * NON ENTRA nelle statistiche del reparto (totali, percentuali di quiz e casi).
 --
 -- Come funziona: mio_ruolo() risponde null per l'ospite, quindi tutto cio' che chiede un ruolo
 -- e' chiuso; si apre solo quello che nomina e_ospite(). Una sezione nuova nasce chiusa agli ospiti.
 --
--- Se si rieseguono 04, 08, 10 o 11, rieseguire poi questo script
+-- Se si rieseguono 04, 08, 10, 11 o 16, rieseguire poi questo script
 -- (altrimenti quelle sezioni restano chiuse agli ospiti: mai aperte per errore).
 -- =====================================================================
 alter type public.ruolo_utente add value if not exists 'ospite';
@@ -169,6 +170,54 @@ begin
         and not exists (select 1 from public.profili o where o.id = r.utente_id and o.ruolo::text = 'ospite')) end as partecipanti
     from public.casi c
     where c.stato = 'pubblicato' or public.casi_responsabile()) x), '[]'::json);
+end $$;
+
+-- ---------- Corsi e convegni: l'ospite consulta gli eventi, senza sapere chi li ha inseriti ----------
+create or replace function public.cv_elenco() returns json
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  v_ruolo ruolo_utente := public.mio_ruolo();
+  v_file  text[];
+begin
+  -- Ospite: solo lettura. Niente icona di chi ha inserito, niente cancellazioni
+  -- (gli eventi passati si nascondono: li toglie, con i loro PDF, il primo collega che apre la bacheca).
+  if public.e_ospite() then
+    return json_build_object('da_rimuovere', '[]'::json, 'coordinatore', false, 'voci', coalesce((
+      select json_agg(json_build_object(
+        'id', c.id, 'titolo', c.titolo, 'data', c.data, 'data_fine', c.data_fine, 'nota', c.nota,
+        'url', c.url, 'percorso', c.percorso, 'nome_file', c.nome_file, 'mio', false, 'eliminabile', false
+      ) order by c.data, c.titolo)
+      from public.convegni c where coalesce(c.data_fine, c.data) >= public.cv_oggi()), '[]'::json));
+  end if;
+  if v_ruolo is null then raise exception 'Accesso non valido'; end if;
+  with tolti as (
+    delete from public.convegni where coalesce(data_fine, data) < public.cv_oggi() returning percorso
+  ) select coalesce(array_agg(percorso) filter (where percorso is not null), '{}') into v_file from tolti;
+  return json_build_object(
+    'da_rimuovere', v_file,
+    'coordinatore', v_ruolo = 'coordinatore',
+    'voci', coalesce((
+      select json_agg(json_build_object(
+        'id', c.id, 'titolo', c.titolo, 'data', c.data, 'data_fine', c.data_fine, 'nota', c.nota,
+        'url', c.url, 'percorso', c.percorso, 'nome_file', c.nome_file, 'creato', c.creato,
+        'avatar', p.avatar,                 -- solo l'icona: chi inserisce resta anonimo
+        'mio', c.autore_id = auth.uid(),
+        'eliminabile', c.autore_id = auth.uid() or v_ruolo = 'coordinatore'
+      ) order by c.data, c.titolo)
+      from public.convegni c join public.profili p on p.id = c.autore_id
+    ), '[]'::json)
+  );
+end;
+$$;
+
+-- PDF: l'ospite apre solo quelli collegati a un evento
+do $$ begin
+  if to_regclass('storage.objects') is not null then
+    execute 'drop policy if exists convegni_file_lettura on storage.objects';
+    execute $p$create policy convegni_file_lettura on storage.objects for select to authenticated
+      using (bucket_id = 'convegni' and (public.mio_ruolo() is not null
+             or (public.e_ospite() and public.cv_file_in_uso(name))))$p$;
+  end if;
 end $$;
 
 -- ---------- Creazione dalla scheda Personale ----------

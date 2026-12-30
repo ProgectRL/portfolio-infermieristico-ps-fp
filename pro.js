@@ -99,8 +99,8 @@ function costruisciNav(si, ospite = false) {
 
   const disegna = () => {
     const orig = (s) => document.querySelector(`.schede button[data-scheda="${s}"]`);
-    // L'ospite ha poche sezioni: stanno tutte nella barra, senza "Altro"
-    const visibili = VOCI.filter((v) => orig(v.scheda) && !orig(v.scheda).hidden).map((v) => (ospite ? { ...v, principale: true } : v));
+    // Barra dell'ospite: le sezioni di esercizio; Biblioteca e Corsi e convegni sotto "Altro"
+    const visibili = VOCI.filter((v) => orig(v.scheda) && !orig(v.scheda).hidden).map((v) => (ospite ? { ...v, principale: ["home", "quiz", "casi", "allenamento"].includes(v.scheda) } : v));
     const attiva = document.querySelector(".schede button.attiva")?.dataset.scheda;
     const bollino = (s) => {
       const b = orig(s)?.querySelector(".bollino");

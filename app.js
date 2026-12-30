@@ -292,7 +292,7 @@ const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scadut
 const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore", ospite: "Ospite" };
 // Ospite: esterno al reparto. I permessi veri sono nel database (18_profilo_ospite.sql)
 const ospite = () => io?.ruolo === "ospite";
-const SCHEDE_OSPITE = ["home", "quiz", "casi", "allenamento", "biblioteca", "info"];
+const SCHEDE_OSPITE = ["home", "quiz", "casi", "allenamento", "biblioteca", "convegni", "info"];
 
 function stato(a) {
   if (!a.data_scadenza) return "nessuna";
@@ -398,7 +398,7 @@ async function instrada() {
     allenamentoHome = !!a.visibile; aggiornaHome();
   });
   // Corsi e convegni: bacheca per tutti (si nasconde solo se il database non e' ancora pronto)
-  if (!ospite()) statoConvegni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), archivio: api.archivio, profilo: io }).then((c) => {
+  statoConvegni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), archivio: api.archivio, profilo: io }).then((c) => {
     mostra($("#scheda-convegni"), c.visibile);
     convegniHome = c.visibile ? c.prossimi : null; aggiornaHome();
   });

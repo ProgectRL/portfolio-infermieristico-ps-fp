@@ -56,15 +56,16 @@ function motoreDemo(io) {
   const CH = "portfolio-demo-convegni-v1";
   const leggi = () => JSON.parse(localStorage.getItem(CH) || '{"voci":[],"seq":1}');
   const salva = (s) => localStorage.setItem(CH, JSON.stringify(s));
-  const coord = io.ruolo === "coordinatore";
+  const coord = io.ruolo === "coordinatore", ospite = io.ruolo === "ospite";
   return {
     async elenco() {
       const s = leggi(), oggi = oggiIso();
       s.voci = s.voci.filter((v) => (v.data_fine || v.data) >= oggi); salva(s);
       return s.voci.sort((a, b) => a.data.localeCompare(b.data) || a.titolo.localeCompare(b.titolo))
-        .map(({ dati, autore_id, ...v }) => ({ ...v, mio: autore_id === io.id, eliminabile: autore_id === io.id || coord }));
+        .map(({ dati, autore_id, ...v }) => ({ ...v, mio: autore_id === io.id, eliminabile: autore_id === io.id || coord, ...(ospite ? { avatar: null } : {}) }));
     },
     async aggiungi(v, file) {
+      if (ospite) throw new Error("Operazione non consentita.");
       const s = leggi();
       if (s.voci.filter((x) => x.autore_id === io.id).length >= 20) throw new Error("Hai già 20 eventi in programma: eliminane uno per aggiungerne un altro");
       const voce = { ...v, id: s.seq++, autore_id: io.id, avatar: io.avatar, creato: new Date().toISOString() };
@@ -114,9 +115,9 @@ function disegnaStruttura() {
       <div class="cv-testa">
         <div>
           <h2>Corsi e convegni</h2>
-          <p class="nota">Eventi formativi segnalati dai colleghi. Ogni voce sparisce da sola il giorno dopo l'evento.</p>
+          <p class="nota">Eventi formativi<span class="no-ospite"> segnalati dai colleghi</span>. Ogni voce sparisce da sola il giorno dopo l'evento.</p>
         </div>
-        <button type="button" id="cv-nuovo">${icona("nota", "➕", 16)} Segnala un evento</button>
+        <button type="button" id="cv-nuovo" class="no-ospite">${icona("nota", "➕", 16)} Segnala un evento</button>
       </div>
       <form id="cv-form" class="griglia cv-form" hidden>
         <label class="intera">Titolo
@@ -209,7 +210,7 @@ function disegnaStruttura() {
 function disegnaLista() {
   const lista = box.querySelector("#cv-lista");
   if (!voci.length) {
-    lista.innerHTML = `<p class="vuoto">Nessun evento in programma. Conosci un corso o un convegno interessante? Segnalalo ai colleghi.</p>`;
+    lista.innerHTML = `<p class="vuoto">Nessun evento in programma.<span class="no-ospite"> Conosci un corso o un convegno interessante? Segnalalo ai colleghi.</span></p>`;
     return;
   }
   lista.innerHTML = `<p class="errore" id="cv-errore-lista"></p><ul class="cv-voci">${voci.map((v) => {
@@ -230,7 +231,7 @@ function disegnaLista() {
           ${v.eliminabile ? `<button class="piccolo pericolo" data-cv-elimina="${v.id}">Elimina</button>` : ""}
         </div>
       </div>
-      <div class="cv-chi" title="${v.mio ? "Inserito da te" : "Inserito da un collega"}">${svgAvatar(v.avatar, 32)}${v.mio ? '<small class="nota">tu</small>' : ""}</div>
+      ${v.avatar ? `<div class="cv-chi" title="${v.mio ? "Inserito da te" : "Inserito da un collega"}">${svgAvatar(v.avatar, 32)}${v.mio ? '<small class="nota">tu</small>' : ""}</div>` : ""}
     </li>`;
   }).join("")}</ul>`;
 }
