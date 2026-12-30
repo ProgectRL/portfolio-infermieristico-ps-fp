@@ -35,7 +35,8 @@ function motoreDemo(io) {
   const salva = (s) => localStorage.setItem(CH, JSON.stringify(s));
   const coord = io.ruolo === "coordinatore";
   const resp = ["coordinatore", "referente"].includes(io.ruolo);
-  const visibile = (s) => coord || s.aperto_a.includes(io.ruolo);
+  const ospite = io.ruolo === "ospite";
+  const visibile = (s) => coord || s.aperto_a.includes(ospite ? "infermiere" : io.ruolo);
   async function carica() {
     if (!casi) casi = (await (await fetch("casi/casi.json", { cache: "no-cache" })).json()).map((c, i) => ({ ...c, id: i + 1 }));
     const s = leggi();
@@ -53,7 +54,7 @@ function motoreDemo(io) {
     const t = c.tappe[tappa];
     const gruppo = t.opzioni.map((_, i) => s.risposte.filter((r) => r.caso === c.id && r.tappa === tappa && r.scelta === i).length);
     return { tappa, scelta, corretta: t.opzioni.findIndex((o) => o.corretta), commenti: t.opzioni.map((o) => o.commento),
-      spiegazione: t.spiegazione, gruppo, risposte_gruppo: gruppo.reduce((a, b) => a + b, 0) };
+      spiegazione: t.spiegazione, ...(ospite ? {} : { gruppo, risposte_gruppo: gruppo.reduce((a, b) => a + b, 0) }) };
   };
   const mie = (s, c) => s.risposte.filter((r) => r.caso === c.id && r.utente === io.id).sort((a, b) => a.tappa - b.tappa);
   return {
@@ -148,7 +149,7 @@ async function mostraElenco() {
     <div class="card">
       <h2>Casi clinici</h2>
       <p class="nota">Scenari a tappe, come nei corsi ALS e ATLS: leggi la situazione, scegli cosa faresti, poi scopri cosa raccomandano le linee guida.
-        Le scelte del gruppo si vedono solo come numeri: nessuno sa cosa hai risposto tu.</p>
+        <span class="no-ospite">Le scelte del gruppo si vedono solo come numeri: nessuno sa cosa hai risposto tu.</span></p>
       ${lista.length ? lista.map(voceCaso).join("") : `<p class="vuoto">Nessun caso disponibile per ora.</p>`}
     </div>`;
 }
@@ -245,7 +246,7 @@ function mostraCaso() {
         <div class="qz-spiegazione"><h3>Cosa dicono le linee guida</h3><p>${esc(e.spiegazione)}</p></div>
         ${e.risposte_gruppo ? `<p class="nota">Scelte del gruppo: ${e.risposte_gruppo} ${e.risposte_gruppo === 1 ? "risposta" : "risposte"} (conta la prima risposta di ognuno). Dati anonimi.</p>` : ""}
         ${i === visibili - 1 && i < n - 1 ? `<div class="azioni"><button id="cc-avanti">Avanti: tappa ${i + 2} ${icona("freccia", "›", 16)}</button></div>` : ""}`
-      : `<p class="nota">Scegli con calma: dopo la risposta vedrai il commento a ogni opzione e cosa hanno scelto i colleghi.</p>`}
+      : `<p class="nota">Scegli con calma: dopo la risposta vedrai il commento a ogni opzione<span class="no-ospite"> e cosa hanno scelto i colleghi</span>.</p>`}
     </div>`;
   }
   const d = c.debriefing;
@@ -263,7 +264,7 @@ function mostraCaso() {
       }).join("")}</ul>` : ""}
       ${c.avvertenza ? `<p class="nota cc-avvertenza">${esc(c.avvertenza)}</p>` : ""}
       <div class="azioni"><button class="secondario" id="cc-rifai">Rifai il caso</button><button class="secondario" id="cc-torna">Torna ai casi</button></div>
-      <p class="nota">Rifacendolo vedi di nuovo tutte le spiegazioni; nelle scelte del gruppo resta la tua prima risposta.</p>
+      <p class="nota">Rifacendolo vedi di nuovo tutte le spiegazioni<span class="no-ospite">; nelle scelte del gruppo resta la tua prima risposta</span>.</p>
     </div>`;
   }
   box.innerHTML = html;

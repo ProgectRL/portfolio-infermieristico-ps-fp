@@ -70,7 +70,7 @@ export function applicaStilePro(io, cfg) {
   const si = ammesso && !(io.ruolo === "coordinatore" && localStorage.getItem(K_CLASSICO) === "1");
   localStorage.setItem(K_ULTIMO, si ? "1" : "0");
   accendi(si);
-  costruisciNav(si);
+  costruisciNav(si, io.ruolo === "ospite");
   costruisciMenu(si, io, ammesso);
 }
 
@@ -85,7 +85,7 @@ function costruisciMarchio() {
 }
 
 // --- Barra di navigazione ------------------------------------------------
-function costruisciNav(si) {
+function costruisciNav(si, ospite = false) {
   osservatore?.disconnect(); osservatore = null;
   $(".pro-nav")?.remove(); $(".pro-altro")?.remove();
   if (!si) return;
@@ -99,7 +99,8 @@ function costruisciNav(si) {
 
   const disegna = () => {
     const orig = (s) => document.querySelector(`.schede button[data-scheda="${s}"]`);
-    const visibili = VOCI.filter((v) => orig(v.scheda) && !orig(v.scheda).hidden);
+    // L'ospite ha poche sezioni: stanno tutte nella barra, senza "Altro"
+    const visibili = VOCI.filter((v) => orig(v.scheda) && !orig(v.scheda).hidden).map((v) => (ospite ? { ...v, principale: true } : v));
     const attiva = document.querySelector(".schede button.attiva")?.dataset.scheda;
     const bollino = (s) => {
       const b = orig(s)?.querySelector(".bollino");
@@ -141,7 +142,7 @@ function costruisciNav(si) {
 function costruisciMenu(si, io, ammesso) {
   $(".pro-menu-btn")?.remove(); $(".pro-menu")?.remove();
   if (!ammesso) return;
-  const RUOLI = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
+  const RUOLI = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore", ospite: "Ospite" };
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "pro-menu-btn"; btn.setAttribute("aria-haspopup", "menu");
   btn.setAttribute("aria-label", "Menu personale");

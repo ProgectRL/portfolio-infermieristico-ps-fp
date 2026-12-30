@@ -80,13 +80,13 @@ export async function apriInfo(box) {
         <p class="nota">L'app è uno strumento di formazione e ripasso: non sostituisce le linee guida originali, i protocolli aziendali né i corsi certificati.</p>
       </div>
 
-      <div class="card">
+      <div class="card no-ospite">
         <h2>Segnalazioni e proposte</h2>
         <p>Hai trovato un errore o hai un'idea per migliorare l'app? Scrivi dalla sezione <b>Segnalazioni</b>
         oppure parlane direttamente con il Coordinatore infermieristico.</p>
       </div>
 
-      <div class="card">
+      <div class="card no-ospite">
         <h2>Novità</h2>
         <ul class="info-novita">${NOVITA.map((n) => `<li><span class="nota">${esc(fmt(new Date(n.data + "T12:00:00")))}</span>${esc(n.testo)}</li>`).join("")}</ul>
       </div>

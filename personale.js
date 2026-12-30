@@ -9,7 +9,8 @@ import { motoreCambiTurno } from "./cambiturno.js";
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const mostra = (el, si) => { el.hidden = !si; };
-const ETICHETTE = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
+const ETICHETTE = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore", ospite: "Ospite" };
+const eOspite = (p) => p.ruolo === "ospite";
 
 let ctx = null, profili = [], foglio = null, erroreFoglio = "", inModificaEmail = null, eventiCollegati = false;
 
@@ -43,9 +44,12 @@ async function carica() {
 
 function preparaForm() {
   const f = $("#gp-form");
-  if (!f.codice.value) {
-    const numeri = profili.map((p) => Number(p.codice)).filter((n) => Number.isInteger(n));
-    if (numeri.length) f.codice.value = String(Math.max(...numeri) + 1);
+  // Codice proposto: OSP1, OSP2... per gli ospiti, il numero successivo per il personale
+  const osp = f.ruolo.value === "ospite";
+  mostra($("#gp-nota-ospite"), osp);
+  if (!f.codice.value || /^OSP/i.test(f.codice.value) !== osp) {
+    const numeri = profili.filter((p) => eOspite(p) === osp).map((p) => Number(osp ? p.codice.replace(/^OSP/i, "") : p.codice)).filter((n) => Number.isInteger(n));
+    f.codice.value = osp ? `OSP${Math.max(0, ...numeri) + 1}` : numeri.length ? String(Math.max(...numeri) + 1) : "";
   }
   if (!f.password.value) f.password.value = passwordProvvisoria();
 }
@@ -57,6 +61,7 @@ function statoPersona(p) {
 }
 
 function cellaEmail(p) {
+  if (eOspite(p)) return `<span class="nota">non richiesta</span>`;
   if (!usaFoglio()) return "";
   if (erroreFoglio) return `<span class="nota">?</span>`;
   const r = foglio?.[String(p.codice)];
@@ -76,8 +81,9 @@ function disegna() {
     .filter((p) => !testo || `${p.cognome} ${p.nome} ${p.codice}`.toLowerCase().includes(testo))
     .sort((a, b) => `${a.cognome} ${a.nome}`.localeCompare(`${b.cognome} ${b.nome}`));
   $("#gp-nota-foglio").textContent = erroreFoglio ? `Foglio cambi turno non raggiungibile: ${erroreFoglio}` : "";
-  const nAttivi = profili.filter((p) => p.attivo).length;
-  $("#gp-conteggio").textContent = `${nAttivi} attivi${profili.length > nAttivi ? `, ${profili.length - nAttivi} disattivati` : ""}`;
+  const personale = profili.filter((p) => !eOspite(p)), nOspiti = profili.filter((p) => eOspite(p) && p.attivo).length;
+  const nAttivi = personale.filter((p) => p.attivo).length;
+  $("#gp-conteggio").textContent = `${nAttivi} attivi${personale.length > nAttivi ? `, ${personale.length - nAttivi} disattivati` : ""}${nOspiti ? `, ${nOspiti} ${nOspiti === 1 ? "ospite" : "ospiti"}` : ""}`;
   $("#gp-lista").innerHTML = !righe.length ? `<p class="vuoto">Nessuna persona trovata.</p>` : `<table class="schede-mobile">
     <thead><tr><th>Persona</th><th>Codice</th><th>Ruolo</th>${usaFoglio() ? "<th>Email cambi turno</th>" : ""}<th>Stato</th><th></th></tr></thead>
     <tbody>${righe.map((p) => {
@@ -98,9 +104,10 @@ function disegna() {
 
 const linkApp = () => location.origin + location.pathname.replace(/index\.html$/, "");
 
-function messaggioCredenziali(codice, password) {
+function messaggioCredenziali(codice, password, ospite) {
   return `Portfolio infermieristico: ${linkApp()}\nCodice: ${codice}\nPassword provvisoria: ${password}\n` +
-    `Al primo accesso ti chiederà di scegliere una password tua e la tua email personale (serve per i cambi turno).`;
+    (ospite ? `Al primo accesso ti chiederà di scegliere una password tua.`
+      : `Al primo accesso ti chiederà di scegliere una password tua e la tua email personale (serve per i cambi turno).`);
 }
 
 function mostraEsito(el, html, testoDaCopiare) {
@@ -116,6 +123,7 @@ async function aggiungiAlFoglio(p) {
 
 function collegaEventi() {
   const f = $("#gp-form");
+  f.ruolo.addEventListener("change", preparaForm);
   $("#gp-nuova-password").addEventListener("click", () => { f.password.value = passwordProvvisoria(); });
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -126,14 +134,14 @@ function collegaEventi() {
     try {
       const p = await ctx.api.creaPersona(dati);
       let notaFoglio = "";
-      if (usaFoglio()) {
+      if (usaFoglio() && !eOspite(p)) {
         try { await aggiungiAlFoglio(p); notaFoglio = "Aggiunto anche al foglio dei cambi turno."; }
         catch (x) { notaFoglio = `<b>Attenzione:</b> non aggiunto al foglio dei cambi turno (${esc(x.message)}). Riprova dall'elenco qui sotto con "Aggiungi".`; }
       }
       mostraEsito($("#gp-esito"),
         `<p><b>Creato:</b> ${esc(p.cognome)} ${esc(p.nome)}, codice <b>${esc(p.codice)}</b>, password provvisoria <b>${esc(dati.password)}</b>.</p>
-         <p class="nota">Al primo accesso sceglierà la sua password e scriverà la sua email. ${notaFoglio}</p>`,
-        messaggioCredenziali(p.codice, dati.password));
+         <p class="nota">${eOspite(p) ? "Al primo accesso sceglierà solo la sua password: niente email e niente foglio dei cambi turno." : `Al primo accesso sceglierà la sua password e scriverà la sua email. ${notaFoglio}`}</p>`,
+        messaggioCredenziali(p.codice, dati.password, eOspite(p)));
       f.reset();
       await carica();
       preparaForm();
@@ -165,18 +173,18 @@ function collegaEventi() {
         const p = persona(b.dataset.password), pw = passwordProvvisoria();
         await ctx.api.reimpostaPassword(p.id, pw);
         mostraEsito(esito, `<p><b>Nuova password provvisoria</b> per ${esc(p.cognome)} ${esc(p.nome)} (codice ${esc(p.codice)}): <b>${esc(pw)}</b>. Al prossimo accesso dovrà sceglierne una sua.</p>`,
-          messaggioCredenziali(p.codice, pw));
+          messaggioCredenziali(p.codice, pw, eOspite(p)));
         await carica();
       } else if (b.dataset.attivo) {
         if (!conferma()) return;
         const p = persona(b.dataset.attivo), si = b.dataset.valore === "1";
         await ctx.api.impostaAttivo(p.id, si);
         let nota = "";
-        if (usaFoglio()) {
+        if (usaFoglio() && !eOspite(p)) {
           try { await motore().chiama("disattiva", { codice: p.codice, si: !si }); }
           catch (x) { nota = ` Il foglio dei cambi turno non è stato aggiornato (${esc(x.message)}).`; }
         }
-        mostraEsito(esito, `<p>${esc(p.cognome)} ${esc(p.nome)}: <b>${si ? "riattivato" : "disattivato"}</b>.${si ? "" : " Non può più entrare e non compare più tra i colleghi dei cambi turno; i suoi corsi restano registrati."}${nota}</p>`);
+        mostraEsito(esito, `<p>${esc(p.cognome)} ${esc(p.nome)}: <b>${si ? "riattivato" : "disattivato"}</b>.${si ? "" : eOspite(p) ? " Non può più entrare." : " Non può più entrare e non compare più tra i colleghi dei cambi turno; i suoi corsi restano registrati."}${nota}</p>`);
         await carica();
       } else if (b.dataset.email) {
         inModificaEmail = b.dataset.email; disegna(); $("#gp-email-input")?.focus();
