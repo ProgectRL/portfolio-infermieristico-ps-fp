@@ -304,7 +304,7 @@ function cardPremi() {
   const accOk = miei.has("accenti");
   return `<div class="card">
     <div class="intestazione"><h2>${icona("trofeo", "🏆", 20)} I miei premi</h2><span class="nota">${miei.size} di ${premiDati.definizioni.length}</span></div>
-    <p class="nota">Solo estetici e solo per te: i colleghi continuano a vedere la tua icona normale. Un premio sbloccato non si perde mai
+    <p class="nota">Solo estetici e solo per te<span class="no-ospite">: i colleghi continuano a vedere la tua icona normale</span>. Un premio sbloccato non si perde mai
       e lo puoi spegnere quando vuoi.</p>
 
     <h3 class="al-gruppo">Strumenti <small class="nota">come icona in alto</small></h3>

@@ -30,7 +30,7 @@
 
   <div id="avviso-demo" class="avviso" hidden>
     Modalità demo: i dati sono di prova e restano solo in questo browser.
-    Codici: <b>I001</b> (infermiere), <b>R001</b> (referente), <b>C001</b> (coordinatore), password <b>demo</b>.
+    Codici: <b>I001</b> (infermiere), <b>OSP1</b> (ospite), <b>R001</b> (referente), <b>C001</b> (coordinatore), password <b>demo</b>.
     <button id="btn-reset-demo" class="link">Azzera dati demo</button>
   </div>
 
@@ -63,9 +63,16 @@
     <!-- Consenso al primo accesso (una sola volta) -->
     <section id="vista-consenso" class="card stretta informativa" hidden>
       <h1>Benvenuto/a nel Portfolio del Pronto Soccorso</h1>
+      <div class="solo-ospite">
+        <p>Entri come <b>ospite</b>: puoi usare i contenuti formativi dell'app (quiz, casi clinici, allenamento, biblioteca, corsi e convegni). L'uso è <b>facoltativo</b>.</p>
+        <p>L'app conserva solo il nome con cui sei stato registrato/a, la tua icona e le risposte che dai a quiz, casi e allenamento. Le risposte servono a mostrarti i tuoi progressi. Non ti viene chiesta l'email.</p>
+        <p>Puoi smettere quando vuoi e chiedere al coordinatore di cancellare i tuoi dati.</p>
+      </div>
+      <div class="no-ospite">
       <p>Questa app è uno strumento <b>facoltativo</b> del Coordinamento infermieristico, utile a valutare e rispondere al fabbisogno formativo del personale e ad agevolare il processo di approvazione dei cambi turno.</p>
       <p>Contiene solo i dati che scegli di inserire tu (corsi, email per i cambi turno, messaggi) e li vede solo chi ne ha bisogno: tu, il coordinatore e, per i corsi, i referenti.</p>
       <p>Puoi smettere di usarla quando vuoi e chiedere al coordinatore di cancellare i tuoi dati. Quando l'app non verrà più utilizzata, tutti i dati saranno cancellati.</p>
+      </div>
       <p>Premendo <b>"Avanti"</b> accetti queste condizioni.</p>
       <div class="azioni"><button type="button" id="btn-consenso">Avanti</button></div>
       <p class="errore" id="errore-consenso"></p>
@@ -97,9 +104,9 @@
           <h2>Scegli la tua icona</h2>
           <button id="btn-chiudi-avatar" class="secondario piccolo">Chiudi</button>
         </div>
-        <label class="consenso"><input type="checkbox" id="mostra-avatar"> <span>Mostra la mia icona nella «Panoramica reparto»
+        <label class="consenso no-ospite"><input type="checkbox" id="mostra-avatar"> <span>Mostra la mia icona nella «Panoramica reparto»
           <small class="nota">Nel riepilogo dei corsi, chi tocca un riquadro vede le icone dei colleghi che hanno quel corso. Il tuo nome non compare mai.</small></span></label>
-        <p class="nota">Ci sono 240 icone, a tema emergenza e animali: quelle già usate da qualche collega sono segnalate, ma puoi sceglierle lo stesso.</p>
+        <p class="nota">Ci sono 240 icone, a tema emergenza e animali<span class="no-ospite">: quelle già usate da qualche collega sono segnalate, ma puoi sceglierle lo stesso</span>.</p>
         <div id="griglia-avatar" class="griglia-avatar"></div>
         <p class="errore" id="errore-avatar"></p>
       </div>
@@ -231,12 +238,12 @@
           <p class="nota">Documenti e link utili da consultare. I file si aprono in una nuova finestra.</p>
           <div class="filtri-biblioteca">
             <input id="cerca-biblioteca" type="search" placeholder="Cerca per titolo, categoria o descrizione">
-            <select id="ordina-biblioteca" aria-label="Ordina">
+            <select id="ordina-biblioteca" class="no-ospite" aria-label="Ordina">
               <option value="categorie">Per categoria</option>
               <option value="consigli">Più consigliati</option>
             </select>
           </div>
-          <p class="nota">Usa <span class="emo">👍 </span>Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
+          <p class="nota no-ospite">Usa <span class="emo">👍 </span>Consiglia per segnalare ai colleghi i documenti più utili: si vede solo il numero, non chi ha consigliato.</p>
           <div id="lista-biblioteca"></div>
         </div>
       </div>
@@ -251,12 +258,13 @@
             <label>Cognome <input name="cognome" required maxlength="80" autocomplete="off"></label>
             <label>Nome <input name="nome" required maxlength="80" autocomplete="off"></label>
             <label>Ruolo
-              <select name="ruolo"><option value="infermiere">Infermiere</option><option value="referente">Referente</option></select>
+              <select name="ruolo"><option value="infermiere">Infermiere</option><option value="referente">Referente</option><option value="ospite">Ospite</option></select>
             </label>
             <label>Password provvisoria
               <span class="riga-form"><input name="password" required minlength="4" maxlength="40" autocomplete="off">
               <button type="button" id="gp-nuova-password" class="secondario piccolo">Genera</button></span>
             </label>
+            <p class="nota intera" id="gp-nota-ospite" hidden>L'<b>ospite</b> è un esterno: vede solo quiz, casi clinici, allenamento, corsi e convegni (senza sapere chi li ha inseriti) e i link della Biblioteca. Nessuna email richiesta, nessuna riga nel foglio dei cambi turno, nessun dato del reparto o dei colleghi. Il codice inizia con OSP.</p>
             <div class="azioni intera">
               <button type="submit">Crea</button>
               <span class="errore" id="gp-errore"></span>
@@ -484,7 +492,7 @@
   <footer>
     <span class="footer-pro">Strumento del Coordinamento infermieristico del Pronto Soccorso</span>
     <span>Contenuti formativi basati su linee guida ERC/IRC 2025, ESC e trauma: le fonti sono nella pagina Informazioni.</span>
-    <span>Ognuno vede solo i propri dati; il riepilogo del reparto è anonimo. Referenti e coordinatore vedono i corsi per persona.</span>
+    <span class="no-ospite">Ognuno vede solo i propri dati; il riepilogo del reparto è anonimo. Referenti e coordinatore vedono i corsi per persona.</span>
     <span class="footer-copy" id="firma-pagine">Lodovico Rossetti</span>
     <span class="footer-copy" id="autore-login" hidden>Ideata e realizzata da <b>Lodovico Rossetti</b>, Coordinatore Infermieristico</span>
   </footer>

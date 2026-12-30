@@ -106,7 +106,7 @@ async function creaApiSupabase() {
 }
 
 function creaApiDemo() {
-  const CHIAVE = "portfolio-demo-v9";
+  const CHIAVE = "portfolio-demo-v10";
   const anno = new Date().getFullYear();
   const iniziale = () => ({
     sessione: null,
@@ -116,8 +116,9 @@ function creaApiDemo() {
       { id: "i001", codice: "I001", avatar: "gatto-rosso", cognome: "Rossi", nome: "Giulia", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
       { id: "i002", codice: "I002", avatar: "giraffa", mostra_avatar: true, cognome: "Esposito", nome: "Marco", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
       { id: "i003", codice: "I003", avatar: "panda--occhiali", mostra_avatar: true, cognome: "Romano", nome: "Sara", ruolo: "infermiere", attivo: true, deve_cambiare_password: false, consenso_il: null },
+      { id: "o001", codice: "OSP1", avatar: "panda", cognome: "Neri", nome: "Paolo", ruolo: "ospite", attivo: true, deve_cambiare_password: false, consenso_il: null },
     ],
-    password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo" },
+    password: { C001: "demo", R001: "demo", I001: "demo", I002: "demo", I003: "demo", OSP1: "demo" },
     corsi: [
       { id: 1, nome: "ALS", validita_anni: 2, ordine: 10, e_jolly: false },
       { id: 2, nome: "ILS", validita_anni: 2, ordine: 20, e_jolly: false },
@@ -174,7 +175,7 @@ function creaApiDemo() {
       if (!AVATAR.includes(id)) throw new Error("Avatar non valido");
       io().avatar = id; salva();
     },
-    async avatarOccupati() { return db.profili.filter((p) => p.id !== io().id).map((p) => p.avatar); },
+    async avatarOccupati() { return io().ruolo === "ospite" ? [] : db.profili.filter((p) => p.id !== io().id && p.ruolo !== "ospite").map((p) => p.avatar); },
     async impostaMostraAvatar(v) { io().mostra_avatar = !!v; salva(); },
     async corsi() { return copia(db.corsi); },
     async mieiAttestati(uid) { return copia(db.attestati.filter((a) => a.utente_id === uid)); },
@@ -195,7 +196,8 @@ function creaApiDemo() {
     async tuttiProfili() { if (!responsabile()) throw new Error("Non autorizzato."); return copia(db.profili); },
     async tuttiAttestati() { if (!responsabile()) throw new Error("Non autorizzato."); return copia(db.attestati); },
     async riepilogoAnonimo() {
-      const attivi = db.profili.filter((p) => p.attivo);
+      if (io().ruolo === "ospite") return null;
+      const attivi = db.profili.filter((p) => p.attivo && p.ruolo !== "ospite");
       const corsiOut = [];
       for (const c of db.corsi.filter((x) => !x.e_jolly)) {
         const ultimi = attivi.map((p) => ({ p, a: db.attestati.filter((a) => a.utente_id === p.id && a.corso_id === c.id).sort((x, y) => y.anno - x.anno)[0] })).filter((x) => x.a);
@@ -213,7 +215,8 @@ function creaApiDemo() {
       if (io()?.ruolo !== "coordinatore") throw new Error("Funzione riservata al coordinatore.");
       const codice = d.codice.trim().toUpperCase();
       if (!/^[A-Z0-9]{1,20}$/.test(codice)) throw new Error("Codice non valido: solo lettere e numeri, senza spazi.");
-      if (!["infermiere", "referente"].includes(d.ruolo)) throw new Error("Ruolo non valido.");
+      if (!["infermiere", "referente", "ospite"].includes(d.ruolo)) throw new Error("Ruolo non valido.");
+      if ((d.ruolo === "ospite") !== codice.startsWith("OSP")) throw new Error("I codici degli ospiti, e solo quelli, iniziano con OSP.");
       if ((d.password || "").length < 4) throw new Error("La password provvisoria deve avere almeno 4 caratteri.");
       const c = db.profili.find((p) => p.codice === codice);
       if (c) throw new Error(`Il codice ${codice} è già usato da ${c.cognome} ${c.nome}.`);
@@ -234,7 +237,7 @@ function creaApiDemo() {
       if (p.id === io().id || p.ruolo === "coordinatore") throw new Error("Operazione non consentita.");
       db.password[p.codice] = pw; p.primo_accesso = true; salva();
     },
-    async biblioteca() { return copia(db.biblioteca || []); },
+    async biblioteca() { return copia((db.biblioteca || []).filter((v) => io().ruolo !== "ospite" || v.tipo === "link")); },
     async aggiungiDocumento(v, file) {
       if (!responsabile()) throw new Error("Solo coordinatore e referenti possono aggiungere documenti.");
       const voce = { ...v, id: db.prossimoId++, creato_da: io().id, creato_il: new Date().toISOString() };
@@ -286,7 +289,10 @@ const fmtData = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
 const cella = (etichetta, valore) => `<td data-label="${etichetta}"${valore === "" || valore == null ? ' class="vuota"' : ""}>${valore ?? ""}</td>`;
 const persona = (p, dim = 26) => `<span class="persona">${svgAvatar(p.avatar, dim)}${esc(p.cognome)} ${esc(p.nome)}</span>`;
 const ETICHETTE_STATO = { valido: "Valido", "in-scadenza": "In scadenza", scaduto: "Scaduto", nessuna: "Senza scadenza", rinnovato: "Rinnovato" };
-const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore" };
+const ETICHETTE_RUOLO = { infermiere: "Infermiere", referente: "Referente", coordinatore: "Coordinatore", ospite: "Ospite" };
+// Ospite: esterno al reparto. I permessi veri sono nel database (18_profilo_ospite.sql)
+const ospite = () => io?.ruolo === "ospite";
+const SCHEDE_OSPITE = ["home", "quiz", "casi", "allenamento", "biblioteca", "convegni", "info"];
 
 function stato(a) {
   if (!a.data_scadenza) return "nessuna";
@@ -333,6 +339,7 @@ async function instrada() {
   ["#vista-login", "#vista-consenso", "#vista-password", "#vista-principale", "#avviso-uso", "#autore-login"].forEach((s) => mostra($(s), false));
   mostra($("#firma-pagine"), true); // fuori dalla pagina di accesso: solo il nome
   mostra($("#barra"), !!io);
+  document.documentElement.classList.toggle("ospite", ospite()); // nasconde i testi .no-ospite
   mostra($("#btn-password"), true); impostaVistaPassword(false);
   if (!io) { applicaStilePro(null, CFG); mostra($("#vista-login"), true); mostra($("#avviso-uso"), true); mostra($("#autore-login"), true); mostra($("#firma-pagine"), false); return; }
   mostra($("#avviso-uso"), false);
@@ -353,8 +360,9 @@ async function instrada() {
     corsi.filter((c) => !c.e_jolly).map((c) => `<option value="${c.id}">${esc(c.nome)}</option>`).join("") +
     `<option value="altro">Altro</option>`;
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
-  mostra($("#scheda-panoramica"), true); // il riepilogo (anonimo per gli infermieri) e' per tutti
-  mostra($("#scheda-cambi"), visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
+  mostra($('.schede [data-scheda="miei"]'), !ospite());
+  mostra($("#scheda-panoramica"), !ospite()); // il riepilogo (anonimo per gli infermieri) e' per tutti
+  mostra($("#scheda-cambi"), !ospite() && visibileA(io.ruolo, CFG)); // in prova: solo per chi e' in CAMBI_TURNO_VISIBILE_A
   mostra($("#scheda-personale"), io.ruolo === "coordinatore");
   mostra($("#scheda-quiz"), false);
   const conHome = homeVisibile();
@@ -374,7 +382,7 @@ async function instrada() {
     statoQuizHome = q; aggiornaHome();
   });
   // Segnalazioni e proposte: anche qui decide il database (in prova: coordinatore)
-  statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io,
+  if (!ospite()) statoSegnalazioni({ demo: DEMO, rpc: (n, a) => api.rpc(n, a), profilo: io,
     avvisaCoordinatore: (id) => motoreCambiTurno({ demo: false, url: CFG.CAMBI_TURNO_URL, token: () => api.token?.() }).chiama("segnalazione", { id }) }).then((s) => {
     mostra($("#scheda-segnalazioni"), s.visibile);
     segnalazioniHome = !!s.visibile; aggiornaHome();
@@ -395,7 +403,7 @@ async function instrada() {
     convegniHome = c.visibile ? c.prossimi : null; aggiornaHome();
   });
   avviaControlloBiblioteca();
-  await caricaMiei();
+  if (ospite()) miei = []; else await caricaMiei();
   aggiornaHome();
 }
 
@@ -420,7 +428,8 @@ function aggiornaHome() {
     quiz: statoQuizHome,
     casi: { visibile: !!casiHome.visibile, daFare: casiHome.visibile ? casiDaFare() : 0 },
     allenamento: allenamentoHome,
-    cambi: visibileA(io.ruolo, CFG),
+    cambi: !ospite() && visibileA(io.ruolo, CFG),
+    ospite: ospite(),
     segnalazioni: segnalazioniHome,
     biblioteca: nuoviBiblioteca,
     convegni: convegniHome,
@@ -429,6 +438,7 @@ function aggiornaHome() {
 }
 
 function cambiaScheda(nome) {
+  if (ospite() && !SCHEDE_OSPITE.includes(nome)) nome = "home";
   document.querySelectorAll(".schede button").forEach((b) => b.classList.toggle("attiva", b.dataset.scheda === nome));
   mostra($("#home-contenuto"), nome === "home");
   if (nome === "home") aggiornaHome();
@@ -546,7 +556,7 @@ async function caricaPanoramica() {
     : "Riepilogo anonimo del reparto. Tocca un riquadro: vedrai le icone dei colleghi che hanno scelto di mostrarla, mai i nomi.";
   if (!resp) { anonimo = await api.riepilogoAnonimo(); return disegnaRiepilogoAnonimo(); }
   [persone, tutti] = await Promise.all([api.tuttiProfili(), api.tuttiAttestati()]);
-  persone = persone.filter((p) => p.attivo);
+  persone = persone.filter((p) => p.attivo && p.ruolo !== "ospite"); // gli ospiti non sono del reparto
   disegnaRiepilogo(); disegnaMatrice(); disegnaLista();
 }
 
@@ -777,7 +787,7 @@ function impostaVistaPassword(primo) {
   mostra($("#intro-password"), !primo);
   mostra($("#intro-primo-accesso"), primo);
   mostra($("#btn-annulla-password"), !primo);
-  const conEmail = primo && usaCambiTurno();
+  const conEmail = primo && usaCambiTurno() && !ospite();
   mostra($("#campo-email-primo"), conEmail);
   mostra($("#nota-email-primo"), conEmail);
   $("#form-password").email.required = conEmail;
@@ -788,7 +798,7 @@ async function apriPrimoAccesso() {
   impostaVistaPassword(true);
   $("#errore-password").textContent = "";
   mostra($("#vista-password"), true);
-  if (!usaCambiTurno()) return;
+  if (!usaCambiTurno() || ospite()) return;
   // Chi ha gia' l'email nel foglio (es. password reimpostata) non deve riscriverla
   try {
     const me = await motorePrimoAccesso().chiama("io");
@@ -938,6 +948,7 @@ avvio();
 let biblioteca = [], consigli = { conteggi: {}, miei: new Set() };
 const nConsigli = (v) => Number(consigli.conteggi[v.id] || 0);
 const bottoneConsiglio = (v) => {
+  if (ospite()) return "";
   const mio = consigli.miei.has(v.id), n = nConsigli(v);
   return `<button class="piccolo consiglio ${mio ? "attivo" : ""}" data-consiglia="${v.id}" aria-pressed="${mio}" title="${mio ? "Togli il tuo consiglio" : "Consiglia ai colleghi"}">${icona("pollice", "👍", 15)} ${mio ? "Consigliato" : "Consiglia"}${n ? ` · ${n}` : ""}</button>`;
 };
@@ -982,7 +993,7 @@ async function caricaBiblioteca() {
   const resp = ["referente", "coordinatore"].includes(io.ruolo);
   mostra($("#card-aggiungi-doc"), resp);
   try {
-    const [voci, c] = await Promise.all([api.biblioteca(), api.consigli().catch(() => ({ conteggi: {}, miei: [] }))]);
+    const [voci, c] = await Promise.all([api.biblioteca(), (ospite() ? Promise.resolve({ conteggi: {}, miei: [] }) : api.consigli()).catch(() => ({ conteggi: {}, miei: [] }))]);
     biblioteca = voci; consigli = { conteggi: c.conteggi || {}, miei: new Set(c.miei || []) };
   }
   catch (x) { $("#lista-biblioteca").innerHTML = `<p class="errore">${esc(x.message)}</p>`; return; }
@@ -993,6 +1004,7 @@ async function caricaBiblioteca() {
   if (visto === null || recente > visto) localStorage.setItem(chiaveVisto(), recente);
   mostraNuoviBiblioteca(0);
   const categorie = [...new Set(biblioteca.map((v) => v.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  if (ospite()) $("#ordina-biblioteca").value = "categorie";
   $("#elenco-categorie").innerHTML = categorie.map((c) => `<option value="${esc(c)}">`).join("");
   disegnaBiblioteca();
 }

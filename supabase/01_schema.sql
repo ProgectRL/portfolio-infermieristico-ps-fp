@@ -8,6 +8,9 @@
 do $$ begin
   create type ruolo_utente as enum ('infermiere', 'referente', 'coordinatore');
 exception when duplicate_object then null; end $$;
+-- Ospite: esterno al reparto, vedi 18_profilo_ospite.sql. In questo script il valore si confronta
+-- sempre come testo (ruolo::text), perche' un valore appena aggiunto non e' usabile subito.
+alter type public.ruolo_utente add value if not exists 'ospite';
 
 -- ---------- Icone (avatar): animali e soggetti dell'emergenza ----------
 -- Elenco degli avatar disponibili (deve coincidere con avatars.js)
@@ -153,10 +156,17 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
--- Ruolo dell'utente collegato (null se non attivo)
+-- Ruolo dell'utente collegato nel reparto: null se non attivo e null anche per gli OSPITI.
+-- Cosi' ogni permesso che chiede un ruolo e' chiuso all'ospite se non viene aperto apposta con e_ospite().
 create or replace function public.mio_ruolo() returns ruolo_utente
 language sql stable security definer set search_path = public as $$
-  select ruolo from public.profili where id = auth.uid() and attivo;
+  select ruolo from public.profili where id = auth.uid() and attivo and ruolo::text <> 'ospite';
+$$;
+
+-- L'utente collegato e' un ospite attivo?
+create or replace function public.e_ospite() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profili where id = auth.uid() and attivo and ruolo::text = 'ospite');
 $$;
 
 -- Ruolo di una persona qualsiasi (usato dai permessi)
@@ -196,7 +206,7 @@ end $$;
 create or replace function public.avatar_occupati() returns text[]
 language sql stable security definer set search_path = public as $$
   select coalesce(array_agg(avatar), '{}') from public.profili
-  where id <> auth.uid() and public.mio_ruolo() is not null;
+  where id <> auth.uid() and ruolo::text <> 'ospite' and public.mio_ruolo() is not null;
 $$;
 
 -- Ognuno decide se mostrare la propria icona ai colleghi
@@ -250,7 +260,7 @@ create policy attestati_lettura on public.attestati for select to authenticated
 -- Attestati: ognuno inserisce, modifica e cancella solo i propri
 drop policy if exists attestati_inserimento on public.attestati;
 create policy attestati_inserimento on public.attestati for insert to authenticated
-  with check (utente_id = auth.uid());
+  with check (utente_id = auth.uid() and public.mio_ruolo() is not null);
 
 drop policy if exists attestati_modifica on public.attestati;
 create policy attestati_modifica on public.attestati for update to authenticated
@@ -282,7 +292,7 @@ create or replace function public.riepilogo_anonimo() returns json
 language sql stable security definer set search_path = public as $$
   -- Numeri aggregati per corso + le sole icone di chi ha acconsentito (mostra_avatar).
   -- Nessun nome, codice, data o descrizione.
-  with attivi as (select id, avatar, mostra_avatar from public.profili where attivo),
+  with attivi as (select id, avatar, mostra_avatar from public.profili where attivo and ruolo::text <> 'ospite'),
   ultimi as (
     select distinct on (a.utente_id, a.corso_id) a.utente_id, a.corso_id, a.data_scadenza
     from public.attestati a join public.corsi c on c.id = a.corso_id
@@ -316,7 +326,7 @@ revoke execute on function public.riepilogo_anonimo() from public, anon;
 grant execute on function public.riepilogo_anonimo() to authenticated;
 
 -- ---------- Biblioteca (documenti e link da consultare) ----------
--- Leggono tutti gli utenti attivi; aggiungono ed eliminano coordinatore e referenti.
+-- Leggono tutti gli utenti attivi (gli ospiti solo i link, non i file caricati); aggiungono ed eliminano coordinatore e referenti.
 create table if not exists public.biblioteca (
   id           bigserial primary key,
   titolo       text not null check (length(trim(titolo)) > 0),
@@ -333,7 +343,7 @@ create table if not exists public.biblioteca (
 alter table public.biblioteca enable row level security;
 drop policy if exists biblioteca_lettura on public.biblioteca;
 create policy biblioteca_lettura on public.biblioteca for select to authenticated
-  using (public.mio_ruolo() is not null);
+  using (public.mio_ruolo() is not null or (tipo = 'link' and public.e_ospite()));
 drop policy if exists biblioteca_gestione on public.biblioteca;
 create policy biblioteca_gestione on public.biblioteca for all to authenticated
   using (public.e_responsabile()) with check (public.e_responsabile());
@@ -406,7 +416,11 @@ declare
 begin
   if coalesce(trim(p_codice), '') = '' then return 'SCARTATO: codice mancante'; end if;
   if length(coalesce(p_password, '')) < 3 then return 'SCARTATO ' || p_codice || ': password sotto i 3 caratteri'; end if;
-  if v_ruolo not in ('infermiere', 'referente', 'coordinatore') then return 'SCARTATO ' || p_codice || ': ruolo non valido'; end if;
+  if v_ruolo not in ('infermiere', 'referente', 'coordinatore', 'ospite') then return 'SCARTATO ' || p_codice || ': ruolo non valido'; end if;
+  -- Codici separati: un ospite non puo' mai coincidere con una riga del foglio dei cambi turno
+  if (v_ruolo = 'ospite') <> (upper(trim(p_codice)) like 'OSP%') then
+    return 'SCARTATO ' || p_codice || ': i codici degli ospiti, e solo quelli, iniziano con OSP';
+  end if;
   if exists (select 1 from auth.users where email = v_email) then return 'GIA PRESENTE ' || p_codice; end if;
 
   insert into auth.users (
@@ -459,7 +473,7 @@ begin
   return v;
 end $$;
 
--- Nuova persona: codice, cognome, nome, ruolo (infermiere o referente), password provvisoria
+-- Nuova persona: codice, cognome, nome, ruolo (infermiere, referente o ospite), password provvisoria
 create or replace function public.gp_crea_persona(
   p_codice text, p_cognome text, p_nome text, p_ruolo text, p_password text
 ) returns public.profili
@@ -473,7 +487,7 @@ begin
   perform public.gp_solo_coordinatore();
   if v_codice !~ '^[A-Za-z0-9]{1,20}$' then raise exception 'Codice non valido: solo lettere e numeri, senza spazi.'; end if;
   if coalesce(trim(p_cognome), '') = '' or coalesce(trim(p_nome), '') = '' then raise exception 'Cognome e nome sono obbligatori.'; end if;
-  if v_ruolo not in ('infermiere', 'referente') then raise exception 'Ruolo non valido.'; end if;
+  if v_ruolo not in ('infermiere', 'referente', 'ospite') then raise exception 'Ruolo non valido.'; end if;
   if length(coalesce(p_password, '')) < 4 then raise exception 'La password provvisoria deve avere almeno 4 caratteri.'; end if;
   select * into v from public.profili where lower(codice) = lower(v_codice);
   if found then raise exception 'Il codice % e'' gia'' usato da % %.', v_codice, v.cognome, v.nome; end if;

@@ -133,7 +133,7 @@ function bannerAuguri(ctx, id, oggi) {
         <div class="home-data">${esc(dataTxt)}</div>
         <div class="home-saluto">${ctx.svgAvatar(io.avatar, 52)}<span>${saluto(oggi)}, ${esc(io.nome)}!</span></div>
         <div class="home-titolo">${esc(t.titolo)}</div>
-        <p class="home-messaggio">${esc(t.messaggio)}</p>
+        <p class="home-messaggio no-ospite">${esc(t.messaggio)}</p>
         <div class="home-ornamenti" aria-hidden="true">${t.ornamenti}</div>
       </div>
     </div>`;
@@ -165,11 +165,11 @@ export function disegnaHome(ctx) {
     { scheda: "biblioteca", icona: "📖", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti utili" },
     ctx.convegni != null && { scheda: "convegni", icona: "🎓", nome: "Corsi e convegni",
-      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento ai colleghi" },
-    { scheda: "miei", icona: "📚", nome: "I miei corsi",
+      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : ctx.ospite ? "Nessun evento in programma" : "Segnala un evento ai colleghi" },
+    !ctx.ospite && { scheda: "miei", icona: "📚", nome: "I miei corsi",
       testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}${avvisi.length ? " · " + avvisi.join(", ") : ""}` : "Aggiungi il tuo primo corso",
       allerta: !!(stati.scaduti || stati.inScadenza) },
-    { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
+    !ctx.ospite && { scheda: "panoramica", icona: "📊", nome: "Panoramica reparto", testo: "La formazione del gruppo" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "💬", nome: "Segnalazioni", testo: "Proposte e segnalazioni sull'app" },
   ].filter(Boolean);
 
@@ -206,7 +206,7 @@ function disegnaHomePro(ctx) {
   const { io, stati, quiz, cambi, casi } = ctx;
   const lista = stati.lista || [];
 
-  const situazione = lista.length
+  const situazione = ctx.ospite ? "" : lista.length
     ? `<div class="card pro-stato allerta">
         <div class="pro-stato-testa">${ic("attenzione", 20)}<h2>Da rinnovare</h2></div>
         <ul class="pro-scadenze">${lista.slice(0, 4).map((s) => `<li>
@@ -230,10 +230,10 @@ function disegnaHomePro(ctx) {
     { scheda: "biblioteca", icona: "biblioteca", nome: "Biblioteca", allerta: !!ctx.biblioteca,
       testo: ctx.biblioteca ? `${ctx.biblioteca} ${ctx.biblioteca === 1 ? "documento nuovo" : "documenti nuovi"}` : "Linee guida e documenti" },
     ctx.convegni != null && { scheda: "convegni", icona: "calendario", nome: "Corsi e convegni",
-      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : "Segnala un evento" },
-    { scheda: "miei", icona: "portfolio", nome: "Portfolio",
+      testo: ctx.convegni ? `${ctx.convegni} ${ctx.convegni === 1 ? "evento in programma" : "eventi in programma"}` : ctx.ospite ? "Nessun evento in programma" : "Segnala un evento" },
+    !ctx.ospite && { scheda: "miei", icona: "portfolio", nome: "Portfolio",
       testo: ctx.miei ? `${ctx.miei} ${ctx.miei === 1 ? "attestato" : "attestati"}` : "Registra il primo attestato" },
-    { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
+    !ctx.ospite && { scheda: "panoramica", icona: "panoramica", nome: "Reparto", testo: "Formazione del gruppo" },
     ctx.segnalazioni && { scheda: "segnalazioni", icona: "segnalazioni", nome: "Segnalazioni", testo: "Proposte al coordinatore" },
   ].filter(Boolean);
 
